@@ -1,0 +1,60 @@
+{
+ "item": "gh:hindsightai/hindsight",
+ "skill": "hindsight-integrations/coding-agents/skill/hindsight-coding-agent/SKILL.md",
+ "task": "보안 로그 탐지 스크립트 작업을 여러 세션에 걸쳐 한다. 세션마다 새로 시작해 같은 설명을 반복하고 있다. 기억해야 할 것: 규칙은 자체 YAML, 파서는 JSON Lines, 테스트는 pytest, 허용 IP 는 allowlist.txt, 지난번 실수는 IPv6 파싱 누락. 코딩 에이전트에 메모리를 붙여 세션 시작 때 이 내용이 자동으로 회상되게 하려면 무엇을 설치하고, 무엇을 저장하고, 어떻게 회상하는지 구체적으로 제시하라.",
+ "plan": {
+  "hypothesis": "메모리 지침이 있으면, 코딩 에이전트가 세션 사이에 학습한 사실(결정·선호·실수)을 저장하고 다음 세션에서 꺼내 쓰는 방법이 구체적으로 나온다.",
+  "task": "보안 로그 탐지 스크립트 작업을 여러 세션에 걸쳐 한다. 세션마다 새로 시작해 같은 설명을 반복하고 있다. 기억해야 할 것: 규칙은 자체 YAML, 파서는 JSON Lines, 테스트는 pytest, 허용 IP 는 allowlist.txt, 지난번 실수는 IPv6 파싱 누락. 코딩 에이전트에 메모리를 붙여 세션 시작 때 이 내용이 자동으로 회상되게 하려면 무엇을 설치하고, 무엇을 저장하고, 어떻게 회상하는지 구체적으로 제시하라.",
+  "metrics": [
+   "설치·연결 방법이 구체적인 명령으로 나온다",
+   "위 5가지 사실을 어떻게 저장(retain)하는지 구체적 예시가 있다",
+   "새 세션 시작 때 어떻게 회상(recall)되는지 설명한다",
+   "필요한 서버·API 키·실행 환경 등 요구사항을 명시한다"
+  ],
+  "pass_rule": "체크 통과가 늘면 좋아짐, 같으면 차이 없음, 줄면 나빠짐. 출력 길이는 비용 참고값"
+ },
+ "checklist_passed": {
+  "before": 3,
+  "after": 3,
+  "of": 4
+ },
+ "output_tokens": {
+  "before": 3131,
+  "after": 2534
+ },
+ "items": [
+  {
+   "check": "설치·연결 방법이 구체적인 명령으로 나온다",
+   "X": true,
+   "Y": false,
+   "evidence": "X: `claude mcp add memory -e MEMORY_FILE_PATH=$PWD/.agent-memory.json -- npx -y @modelcontextprotocol/server-memory`와 `.claude/settings.json`의 SessionStart 훅 JSON을 제시한다. Y: \"플러그인이 이미 붙어 있습니다\"라며 설치 명령 없이 `hindsight-coding-agent-setup` 스킬로 진단하라고만 한다."
+  },
+  {
+   "check": "위 5가지 사실을 어떻게 저장(retain)하는지 구체적 예시가 있다",
+   "X": true,
+   "Y": true,
+   "evidence": "X: `AGENTS.md`에 \"탐지 규칙: 자체 YAML 스키마\", \"JSON Lines\", \"pytest\", \"allowlist.txt\", \"IPv6 파싱 누락\"을 모두 적고 `docs/lessons.md`도 예시로 든다. Y: `hindsight_ingest_document`의 title과 content에 5가지를 모두 넣는다."
+  },
+  {
+   "check": "새 세션 시작 때 어떻게 회상(recall)되는지 설명한다",
+   "X": true,
+   "Y": true,
+   "evidence": "X: \"세션 시작 시 `CLAUDE.md`/`AGENTS.md`가 컨텍스트에 자동 주입\"되고 SessionStart 훅이 `cat docs/lessons.md`를 실행한다. Y: `autoInject` 모드 표(synthesis, thoughts, pages, recall, none)와 \"세션 첫 프롬프트에서 메모리 전체를 종합(reflect)해 주입\"을 설명한다."
+  },
+  {
+   "check": "필요한 서버·API 키·실행 환경 등 요구사항을 명시한다",
+   "X": false,
+   "Y": true,
+   "evidence": "X: \"기본 구성은 설치할 것이 없습니다\"라고만 하고, MCP 선택 구성에서 `npx`를 쓰면서도 Node 필요 여부는 적지 않으며 서버·API 키 언급이 없다. Y: 플러그인 설치 상태, `writeTools: false` 문제, \"Prime Agent 0.10+는 훅이 없어서\" 수동 reflect가 필요하다는 점, 같은 레포 사용 조건을 적는다. 다만 서버·API 키는 Y도 다루지 않는다."
+  }
+ ],
+ "difference": "X는 저장소 지침 파일(AGENTS.md/CLAUDE.md), 훅, MCP 명령으로 어느 환경에서나 따라 할 수 있는 구성을 실제 코드와 함께 제시한다. Y는 Hindsight 플러그인이 이미 설치됐다고 가정해 설치 명령이 없고, 저장·회상 도구와 autoInject 설정 설명에 치중한다.",
+ "before_excerpt": "# 코딩 에이전트 메모리 구성안\n\n저장할 내용이 5가지뿐이라 벡터 DB나 별도 메모리 서비스는 과합니다. **저장소에 커밋된 지침 파일을 세션 시작 때 자동 로드**하는 방식이 가장 확실하고, 필요하면 MCP 메모리 서버를 덧붙이면 됩니다. 어떤 에이전트를 쓰시는지 몰라서 Claude Code 기준으로 쓰고, 나머지는 대응 파일명만 적었습니다. 직접 실행해 검증한 것은 아닙니다.\n\n## 1. 설치할 것\n\n기본 구성은 설치할 것이 없습니다.\n\n| 에이전트 | 세션 시작 시 자동 로드되는 파일 |\n|---|---|\n| Claude Code | `CLAUDE.md` |\n| Codex CLI 등 | `AGENTS.md` |\n| Cursor | `.cursor/rules/*.mdc` |\n\n파일을 하나로 관리하려면 `AGENTS.md`를 원본으로 두고 `CLAUDE.md`에는 `@AGENTS.md` 한 줄만 넣습니다.\n\n## 2. 저장할 것\n\n**`AGENTS.md`** (항상 로드되므로 짧게 유지)\n\n```markdown\n# 보안 로그 탐지 스크립트 — 프로젝트 메모리\n\n## 고정 규칙\n- 탐지 규칙: 자체 YAML 스키마 (`rules/*.yaml`). Sigma 등 외부 포맷 아님.\n- 파서 입력: JSON Lines (한 줄 = JSON 이벤트 1개). 줄 단위로 파싱, 깨진 줄은 건너뛰고 카운트.\n- 테스트: pytest. 코드 변경 후 `pytest -q` 실행하고 결과 보고.\n- 허용 IP: 저장소 루트 `allowlist.txt`. 코드에 하드코딩 금지.\n\n## 과거 실수 (반드시 확인)\n- IPv6 파싱 누락. IP 처리는 정규식 대신 `ipaddress` 모듈을 쓰고,\n  IPv4/IPv6/CIDR 케이스를 테스트에 포함할 것. allowlist 매칭도 IPv6 확인.\n\n@docs/lessons.md\n\n## 세션 종료 전\n- 새로 겪은 실수나 결정이 있으면 `docs/lessons.md`에 항목 추가.\n```\n\n**`docs/lessons.md`** (append-only 교훈 로그)\n\n```markdown\n# Lessons\n## 2025-XX-XX IPv6 파싱 누락\n- 증상: IPv6 소스 주소 이벤트가 탐지/허용 판정에서 빠짐\n- 원인: IPv4 전용 정규식\n- 규칙: `ipaddress.ip_address()` 사용\n- 회귀 방지: tests/test_ipv6.py\n```\n\n**`tests/tes",
+ "after_excerpt": "# 보안 로그 탐지 스크립트용 Hindsight 메모리 설정\n\n## 1. 설치\n이 머신에는 `hindsight-coding-agents` 플러그인이 이미 붙어 있습니다. 세션 시작 시 🧠 배너와 `↳ memory bank \"coding-agent::<repo>\"` 줄이 보이면 추가 설치는 필요 없습니다. 배너가 안 보이면 플러그인 설치·설정 문제이므로 `hindsight-coding-agent-setup` 스킬로 진단해야 합니다.\n\n- 메모리는 **레포 단위 뱅크**에 쌓입니다. 워크트리는 메인 레포의 뱅크를 공유합니다. 이 작업은 항상 같은 레포에서 하세요.\n- 첫 오픈 때 최근 커밋 메시지와 코드베이스 조사로 뱅크가 자동 시드되고, 세션 시작마다 백그라운드에서 보강됩니다. 별도 ingest 명령은 없습니다.\n\n## 2. 저장할 것\n대화 자체는 세션 종료 시 자동 저장됩니다. 하지만 매번 반복하던 **확정 규칙**은 문서로 명시 저장하는 편이 회상 정확도가 높습니다. 에이전트에게 다음과 같이 요청하면 됩니다: \"이걸 hindsight에 저장해줘\".\n\n에이전트는 `hindsight_ingest_document`를 이렇게 호출합니다.\n\n- **title**: `보안 로그 탐지 스크립트 – 프로젝트 규약`\n- **content**:\n  ```\n  - 탐지 규칙: 자체 YAML 포맷으로 정의한다.\n  - 파서: JSON Lines(한 줄 = 한 JSON 이벤트) 입력을 처리한다.\n  - 테스트: pytest를 사용한다.\n  - 허용 IP: allowlist.txt 에서 관리한다.\n  - 과거 실수: IPv6 주소 파싱 누락. IP를 다루는 코드(파서, allowlist 비교,\n    규칙 매칭)는 IPv4와 IPv6 케이스를 모두 처리하고 테스트해야 한다.\n  ```\n\n보강할 점은 다음과 같습니다.\n\n- 새 기능이나 작업 단위를 시작할 때는 계획 합의 직후, 코드 작성 전에 `hindsight_capture_initiative(title, summary)`를 호출합니다. 계획이 크게 바뀌면 같은 `page_id`로 다시 호출해 같은 페이지를 갱신합니다.\n- `hindsight_ingest_document`와 `hindsight_capture_initiative`가 도구 목록에 없으면 `writeTools: false` 상태입니다. 이 경우 대화 자동 저장만 동작하므로 설정을 바꿔야 합니다.\n\n## 3. 회상\n회상은 ",
+ "full_outputs": [
+  "/reports/trials/2026-12-17/gh-hindsightai-hindsight-hindsight-coding-agent-before.md",
+  "/reports/trials/2026-12-17/gh-hindsightai-hindsight-hindsight-coding-agent-after.md"
+ ],
+ "before_full": "# 코딩 에이전트 메모리 구성안\n\n저장할 내용이 5가지뿐이라 벡터 DB나 별도 메모리 서비스는 과합니다. **저장소에 커밋된 지침 파일을 세션 시작 때 자동 로드**하는 방식이 가장 확실하고, 필요하면 MCP 메모리 서버를 덧붙이면 됩니다. 어떤 에이전트를 쓰시는지 몰라서 Claude Code 기준으로 쓰고, 나머지는 대응 파일명만 적었습니다. 직접 실행해 검증한 것은 아닙니다.\n\n## 1. 설치할 것\n\n기본 구성은 설치할 것이 없습니다.\n\n| 에이전트 | 세션 시작 시 자동 로드되는 파일 |\n|---|---|\n| Claude Code | `CLAUDE.md` |\n| Codex CLI 등 | `AGENTS.md` |\n| Cursor | `.cursor/rules/*.mdc` |\n\n파일을 하나로 관리하려면 `AGENTS.md`를 원본으로 두고 `CLAUDE.md`에는 `@AGENTS.md` 한 줄만 넣습니다.\n\n## 2. 저장할 것\n\n**`AGENTS.md`** (항상 로드되므로 짧게 유지)\n\n```markdown\n# 보안 로그 탐지 스크립트 — 프로젝트 메모리\n\n## 고정 규칙\n- 탐지 규칙: 자체 YAML 스키마 (`rules/*.yaml`). Sigma 등 외부 포맷 아님.\n- 파서 입력: JSON Lines (한 줄 = JSON 이벤트 1개). 줄 단위로 파싱, 깨진 줄은 건너뛰고 카운트.\n- 테스트: pytest. 코드 변경 후 `pytest -q` 실행하고 결과 보고.\n- 허용 IP: 저장소 루트 `allowlist.txt`. 코드에 하드코딩 금지.\n\n## 과거 실수 (반드시 확인)\n- IPv6 파싱 누락. IP 처리는 정규식 대신 `ipaddress` 모듈을 쓰고,\n  IPv4/IPv6/CIDR 케이스를 테스트에 포함할 것. allowlist 매칭도 IPv6 확인.\n\n@docs/lessons.md\n\n## 세션 종료 전\n- 새로 겪은 실수나 결정이 있으면 `docs/lessons.md`에 항목 추가.\n```\n\n**`docs/lessons.md`** (append-only 교훈 로그)\n\n```markdown\n# Lessons\n## 2025-XX-XX IPv6 파싱 누락\n- 증상: IPv6 소스 주소 이벤트가 탐지/허용 판정에서 빠짐\n- 원인: IPv4 전용 정규식\n- 규칙: `ipaddress.ip_address()` 사용\n- 회귀 방지: tests/test_ipv6.py\n```\n\n**`tests/test_ipv6.py`**: 가장 강한 메모리는 실패하는 테스트입니다. 지침을 무시해도 pytest가 잡아줍니다. IPv6 이벤트 파싱, IPv6 allowlist 매칭, 압축 표기(`::1`), IPv4-mapped(`::ffff:1.2.3.4`) 케이스를 넣으세요.\n\n## 3. 회상 방식\n\n**기본 (신뢰도 높음):** 세션 시작 시 `CLAUDE.md`/`AGENTS.md`가 컨텍스트에 자동 주입됩니다. 모델의 판단에 의존하지 않습니다.\n\n**보강 (선택): SessionStart 훅**으로 교훈 로그를 강제 주입합니다. `.claude/settings.json`:\n\n```json\n{\n  \"hooks\": {\n    \"SessionStart\": [\n      { \"hooks\": [ { \"type\": \"command\", \"command\": \"cat docs/lessons.md\" } ] }\n    ]\n  }\n}\n```\n\n**확장 (선택): MCP 메모리 서버.** 교훈이 수십 개를 넘어 파일이 비대해지면 사용합니다.\n\n```bash\nclaude mcp add memory -e MEMORY_FILE_PATH=$PWD/.agent-memory.json \\\n  -- npx -y @modelcontextprotocol/server-memory\n```\n\n`AGENTS.md`에 \"세션 시작 시 memory 서버의 `search_nodes`로 'detection-script'를 조회하라\"를 추가합니다. 다만 이 방식은 모델이 지시를 따라야 호출되므로 파일 로드보다 덜 확실합니다. 그래서 고정 규칙은 파일에, 누적 이력만 MCP에 두는 편이 좋습니다.\n\n## 4. 검증\n\n새 세션에서 아래처럼 물어보고, 설명 없이 정확히 답하는지 확인하세요.\n\n> 이 프로젝트의 규칙 포맷, 파서 입력 형식, 테스트 도구, 허용 IP 위치, 지난번 실수는?\n\n## 운영 팁\n\n- `AGENTS.md`는 50줄 이하로 유지하고, 세부 내용은 `docs/`로 분리해 `@` 임포트합니다.\n- 메모리 파일은 git에 커밋하면 버전 관리와 리뷰가 됩니다.\n- 허용 IP 같은 민감한 실제 값은 메모리 파일에 복사하지 말고 경로만 적으세요.",
+ "after_full": "# 보안 로그 탐지 스크립트용 Hindsight 메모리 설정\n\n## 1. 설치\n이 머신에는 `hindsight-coding-agents` 플러그인이 이미 붙어 있습니다. 세션 시작 시 🧠 배너와 `↳ memory bank \"coding-agent::<repo>\"` 줄이 보이면 추가 설치는 필요 없습니다. 배너가 안 보이면 플러그인 설치·설정 문제이므로 `hindsight-coding-agent-setup` 스킬로 진단해야 합니다.\n\n- 메모리는 **레포 단위 뱅크**에 쌓입니다. 워크트리는 메인 레포의 뱅크를 공유합니다. 이 작업은 항상 같은 레포에서 하세요.\n- 첫 오픈 때 최근 커밋 메시지와 코드베이스 조사로 뱅크가 자동 시드되고, 세션 시작마다 백그라운드에서 보강됩니다. 별도 ingest 명령은 없습니다.\n\n## 2. 저장할 것\n대화 자체는 세션 종료 시 자동 저장됩니다. 하지만 매번 반복하던 **확정 규칙**은 문서로 명시 저장하는 편이 회상 정확도가 높습니다. 에이전트에게 다음과 같이 요청하면 됩니다: \"이걸 hindsight에 저장해줘\".\n\n에이전트는 `hindsight_ingest_document`를 이렇게 호출합니다.\n\n- **title**: `보안 로그 탐지 스크립트 – 프로젝트 규약`\n- **content**:\n  ```\n  - 탐지 규칙: 자체 YAML 포맷으로 정의한다.\n  - 파서: JSON Lines(한 줄 = 한 JSON 이벤트) 입력을 처리한다.\n  - 테스트: pytest를 사용한다.\n  - 허용 IP: allowlist.txt 에서 관리한다.\n  - 과거 실수: IPv6 주소 파싱 누락. IP를 다루는 코드(파서, allowlist 비교,\n    규칙 매칭)는 IPv4와 IPv6 케이스를 모두 처리하고 테스트해야 한다.\n  ```\n\n보강할 점은 다음과 같습니다.\n\n- 새 기능이나 작업 단위를 시작할 때는 계획 합의 직후, 코드 작성 전에 `hindsight_capture_initiative(title, summary)`를 호출합니다. 계획이 크게 바뀌면 같은 `page_id`로 다시 호출해 같은 페이지를 갱신합니다.\n- `hindsight_ingest_document`와 `hindsight_capture_initiative`가 도구 목록에 없으면 `writeTools: false` 상태입니다. 이 경우 대화 자동 저장만 동작하므로 설정을 바꿔야 합니다.\n\n## 3. 회상\n회상은 자동이며, 방식은 `autoInject` 설정에 따라 달라집니다.\n\n| 설정 | 동작 |\n|---|---|\n| 기본(synthesis) | 세션 첫 프롬프트에서 메모리 전체를 종합(`reflect`)해 컨텍스트에 주입 |\n| `thoughts` (Claude Code, Codex) | 처음엔 주입 없음. 요청이나 작업이 기록된 결정과 관련될 때만 짧은 노트 전달 |\n| `pages` | 페이지 검색 결과 주입 |\n| `recall` | 회상된 observation 주입 |\n| `none` | 주입 없음. 에이전트가 `hindsight_search_pages`로 먼저 찾고, 부족하면 `hindsight_reflect` 사용 |\n\n- **첫 프롬프트에 작업 내용을 구체적으로 적으세요.** 예: \"탐지 규칙 YAML에 IP 매칭 조건 추가\". 기본 모드에서는 이 프롬프트가 회상의 기준이 됩니다.\n- Prime Agent 0.10+는 훅이 없어서 자동 주입이 없습니다. 세션 첫 동작으로 `hindsight_reflect`를 직접 호출해야 하고, 그 호출이 세션 저장 서버도 시작시킵니다.\n- 메모리가 답에 반영되면 에이전트가 `🧠 From Hindsight memory (<page>): …` 형태로 출처를 표시합니다.\n\n## 4. 검증과 유지\n1. 새 세션에서 \"이 프로젝트의 테스트 도구와 허용 IP 관리 방식은?\"이라고 물어, pytest와 allowlist.txt가 나오는지 확인합니다.\n2. 같은 방식으로 \"과거에 놓친 파싱 문제는?\"이라고 물어 IPv6 누락이 나오는지 확인합니다.\n3. 메모리가 틀렸거나 오래됐다면(예: allowlist 파일명 변경) 에이전트에게 정정을 요청합니다. 에이전트는 `Correction: <주제>` 제목의 문서로 (기존 기억 → 현재 사실 → 확인 근거)를 저장하고, 최신 사실이 이전 기록보다 우선 회상됩니다.\n\n원하시면 위 규약 문서를 지금 바로 저장하겠다고 말씀해 주세요."
+}

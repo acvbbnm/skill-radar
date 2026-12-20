@@ -1,0 +1,16 @@
+# 사용자 정의 (대회 최소 범위: 대상 · 목표 · 선호)
+user: 데모 사용자
+role: 보안(블루팀) 공부하는 개발자, Claude Code · Codex · Gemini CLI를 매일 씀
+goal: >
+  새로 나온 AI 스킬(SKILL.md, 플러그인, MCP)과 에이전트 하네스 구조 중
+  내 작업 환경에 바로 붙여볼 만한 것만 골라, 써보면 무엇이 달라지는지까지 알고 싶다.
+preference:
+  max_picks: 3              # 한 번에 최대 3개. 그 이상은 안 읽는다
+  trial_minutes: 15         # 15분 안에 시도 못 하면 추천하지 않는다
+  skip_if: "업무를 늘리는 것, 유료 SaaS 가입이 필요한 것, 설치만 30분 넘는 것"
+my_stack:
+  os: windows 11 (PowerShell, Git Bash 설치됨, Node 26)
+  notes: Claude Code 는 데스크톱 앱으로 씀. 터미널에 claude CLI 가 PATH 에 없으니 플러그인은 세션 안 /plugin 명령으로 설치
+  agents: [claude-code, codex, gemini-cli]
+  languages: [python, typescript, bash]
+  interests: [security, blue-team, log-analysis, automation, context-engineering]

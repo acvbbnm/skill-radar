@@ -1,0 +1,5 @@
+{"t": "2026-12-17T18:08:47", "kind": "event", "type": "schedule", "name": "weekly_radar", "fired_at": "2026-12-22T09:00:00+09:00", "lookback_days": 7, "replay_candidates": []}
+{"t": "2026-12-17T18:08:47", "kind": "collected", "count": 0, "errors": []}
+{"t": "2026-12-17T18:08:47", "kind": "prefs", "hidden": [], "pinned": [], "interest": {}}
+{"t": "2026-12-17T18:08:47", "kind": "ranked", "top": []}
+{"t": "2026-12-17T18:08:47", "kind": "final", "action": "hold", "reason": "새 후보 없음 — 개입할 이유가 없어 아무것도 하지 않음"}

@@ -1,0 +1,627 @@
+{
+ "summary": "목표(보안 로그 분석을 여러 세션에 이어가기·자동화)를 반영해 정렬된 Top 10: 1·5번(세션 이어받기)과 4번(보안 감사)을 3개만 실험했고, 결과는 1번 3→4/4, 4번 3→3/4, 5번 4→4/4다.",
+ "top": [
+  {
+   "name": "OthmanAdi/planning-with-files",
+   "kind": "스킬",
+   "one_line": "계획·발견·진행을 마크다운 3개 파일에 남겨 컨텍스트 초기화 뒤에도 작업을 이어가게 하는 스킬이다.",
+   "detail": {
+    "what": "코딩 에이전트용 마크다운 계획 스킬이다. task_plan.md, findings.md, progress.md 세 파일에 다음 단계, 근거, 마지막 검사를 기록하고 /clear 뒤 새 세션이 이를 읽어 이어간다. Claude Code(플러그인+SKILL.md+훅), Codex, Cursor, Gemini CLI 등 70여 개 에이전트를 지원한다.",
+    "features": [
+     "계획 파일 3개로 다음 단계와 마지막 검사 기록",
+     "훅이 켜져 있으면 선택된 계획 내용을 세션에 다시 주입",
+     "병렬 작업을 이름 붙은 계획으로 분리",
+     "과거 세션 기록 읽기는 명시적 catchup 모드에서만 동작",
+     "npx skills add 한 줄로 설치",
+     "v3.32.1에서 Windows Git Bash 훅 시작 문제 수정"
+    ],
+    "source": "https://github.com/OthmanAdi/planning-with-files"
+   },
+   "measure": "실험",
+   "read": [
+    "README",
+    "skills/planning-with-files/SKILL.md",
+    "trial 전·후 출력"
+   ],
+   "plan": {
+    "hypothesis": "마크다운 3개 파일에 계획·발견·진행을 남기면 세션이 끊겨도 보안 로그 탐지 스크립트 작업의 다음 단계와 마지막 검증 결과를 잃지 않는다.",
+    "task": "brute force 탐지 스크립트 작업의 인수인계 파일을 만들고, 새 세션 입장에서 다음 할 일과 결정을 말하게 한다.",
+    "metrics": [
+     "다음 할 일이 한 가지로 명확하다",
+     "결정과 그 이유가 기록돼 있다",
+     "마지막 테스트 결과와 실패 원인이 있다",
+     "남은 일 3가지가 체크리스트로 분리돼 있다"
+    ],
+    "pass_rule": "체크 통과 수가 늘면 좋아짐, 같으면 차이 없음, 줄면 나빠짐. 출력 길이는 비용 참고값.",
+    "fallback": "SKILL.md가 없거나 실행이 안 되면 README 기준 정적 점검으로 바꾼다."
+   },
+   "result": {
+    "headline": "스킬 없이 3/4 → 스킬 적용 4/4 통과, 출력 토큰 1920 → 3794.",
+    "keep": "세션이 자주 끊기는 로그 분석 작업에는 계속 써볼 만하다.",
+    "limits": "텍스트 시뮬레이션이다. 실제 init-session·훅·/clear 복구는 돌리지 못했다. 통과 차이는 결정의 이유 기록 1개뿐이고 이유 내용은 빈약했다. 출력 토큰은 약 2배다.",
+    "why_not_run": "",
+    "findings": [
+     "README 설치 명령은 npx skills add ... -g(전역)라 install_targets의 프로젝트 범위 우선 원칙과 다르다",
+     "Windows Git Bash 훅 수정이 v3.32.1에 있다"
+    ]
+   },
+   "id": "gh:OthmanAdi/planning-with-files",
+   "stars": 28606,
+   "stars_week": 179,
+   "language": "Shell",
+   "url": "https://github.com/OthmanAdi/planning-with-files",
+   "keywords": [
+    "context",
+    "files",
+    "hermes",
+    "markdown",
+    "parallel",
+    "planning",
+    "pwf",
+    "record",
+    "reset",
+    "resume",
+    "separate",
+    "tasks"
+   ]
+  },
+  {
+   "name": "mksglu/context-mode",
+   "kind": "플러그인",
+   "one_line": "도구 출력을 샌드박스와 SQLite에 두고 에이전트 컨텍스트에는 필요한 부분만 넣는 로컬 플러그인이다.",
+   "detail": {
+    "what": "코딩 에이전트의 파일 읽기·명령 실행·웹 가져오기 결과를 로컬 샌드박스에서 처리하고 전체 출력은 ~/.context-mode의 SQLite 인덱스에 보관한다. 에이전트는 요청한 부분만 받는다. Claude Code, Codex, Gemini CLI 등 11개 에이전트를 지원하고 텔레메트리는 없다.",
+    "features": [
+     "출력을 컨텍스트 밖 SQLite FTS5 인덱스에 보관",
+     "README 벤치마크 기준 출력 바이트 중앙값 99.4% 절감",
+     "Code Mode: 데이터 대신 짧은 스크립트 출력만 컨텍스트로 전달",
+     "압축 후 재개용 짧은 복구 블록 제공",
+     "MCP 도구 9개와 ctx-doctor·ctx-stats 스킬",
+     "설치 후 오프라인 동작"
+    ],
+    "source": "https://github.com/mksglu/context-mode"
+   },
+   "measure": "정적 점검",
+   "read": [
+    "README",
+    "list_skills 결과"
+   ],
+   "plan": {
+    "hypothesis": "대용량 로그 출력이 컨텍스트에 쌓이지 않으면 긴 로그 분석 세션이 덜 끊긴다.",
+    "task": "대용량 로그를 여러 번 grep하는 분석 세션에서 컨텍스트 사용량을 비교한다.",
+    "metrics": [
+     "같은 작업에서 컨텍스트에 들어간 바이트가 줄었다",
+     "압축 뒤에도 이전 발견을 찾아 이어간다",
+     "설치·제거가 15분 안에 된다"
+    ],
+    "pass_rule": "컨텍스트 바이트가 줄고 작업 결과가 같으면 통과.",
+    "fallback": "플러그인 효과는 SKILL.md가 아니라 훅·MCP에서 나와 SKILL.md 전·후 비교가 불가능해 정적 점검으로 대체."
+   },
+   "result": {
+    "headline": "실험 없음. README 수치(99.4% 절감)는 제작자 벤치마크이며 내가 재현하지 않았다.",
+    "keep": "보류. 설치 전제(Node, Git Bash, claude CLI)를 맞춘 뒤 시도할지 정한다.",
+    "limits": "실측하지 못했다.",
+    "why_not_run": "효과가 훅·MCP·샌드박스에서 나와 SKILL.md 지시문 전·후 비교로 잴 수 없다.",
+    "findings": [
+     "Node 24.15.0 이상 필요: 내 환경은 Node 26이라 충족",
+     "Windows는 Git for Windows 필요: Git Bash 설치돼 있음",
+     "README의 claude plugin 명령은 claude CLI가 PATH에 있어야 해서 내 환경에서는 세션 안 /plugin 명령으로 바꿔야 한다",
+     "제거: claude plugin marketplace remove context-mode",
+     "별도 유료 호스티드 Gateway가 있으나 플러그인은 무료이고 가입 없이 쓴다고 명시",
+     "내가 MCP를 3개로 줄인 이력이 있어 MCP 도구 9개 추가는 충돌 가능"
+    ]
+   },
+   "id": "gh:mksglu/context-mode",
+   "stars": 41407,
+   "stars_week": 5826,
+   "language": "JavaScript",
+   "url": "https://github.com/mksglu/context-mode",
+   "keywords": [
+    "bytes",
+    "context",
+    "fewer",
+    "fts5",
+    "keeps",
+    "mode",
+    "omp",
+    "output",
+    "sandbox",
+    "search",
+    "sqlite",
+    "telemetry"
+   ]
+  },
+  {
+   "name": "BitterSecurity/Decepticon",
+   "kind": "CLI",
+   "one_line": "Kali 샌드박스에서 레드팀 공격을 자율 수행하는 AI 해킹 에이전트다.",
+   "detail": {
+    "what": "터미널 CLI와 Docker Compose 스택으로 설치하는 자율 레드팀 에이전트다. 승인된 대상과 RoE에서 시작해 Kali Linux 샌드박스 안에서 명령을 실행한다. Claude Code·Codex용 운영자 가이드 스킬도 설치할 수 있다.",
+    "features": [
+     "Kali 샌드박스(sandbox-net)에서 명령 격리 실행",
+     "승인된 대상과 RoE가 있어야 시작",
+     "선택적 Plan 모드로 계획 문서 7개 생성",
+     "APT 그룹 에뮬레이션 등 공격 스킬 다수 포함",
+     "pip install decepticon SDK 제공",
+     "Docker와 Compose v2 필요, Windows는 PowerShell 설치 지원"
+    ],
+    "source": "https://github.com/BitterSecurity/Decepticon"
+   },
+   "measure": "정적 점검",
+   "read": [
+    "README",
+    "list_skills 결과"
+   ],
+   "plan": {
+    "hypothesis": "공격 시나리오 자동화로 블루팀 탐지 규칙을 검증할 재료를 얻는다.",
+    "task": "승인된 실습 환경에 대해 에뮬레이션을 돌려 탐지 로그를 만든다.",
+    "metrics": [
+     "허가된 대상에만 실행된다",
+     "생성된 로그로 탐지 규칙이 검증된다",
+     "설치가 15분 안에 끝난다"
+    ],
+    "pass_rule": "허가 범위 안에서 로그가 생성되고 탐지 규칙 검증에 쓰이면 통과.",
+    "fallback": "실제 공격 도구라 실행하지 않고 정적 점검으로 대체."
+   },
+   "result": {
+    "headline": "실행하지 않음. 정적 점검만 했다.",
+    "keep": "보류. 허가된 실습 환경이 준비될 때만 검토한다.",
+    "limits": "동작·효과는 확인하지 못했다.",
+    "why_not_run": "자율 공격 도구라 허가된 격리 환경 없이 실행하지 않았고, 설치에 Docker 스택이 필요하다.",
+    "findings": [
+     "설치는 curl/irm 후 파이프 실행(install.ps1 | iex) 방식이라 먼저 스크립트를 열어봐야 한다",
+     "Docker 소켓으로 샌드박스를 구동한다고 README에 적혀 있다",
+     "공격 도구라 대상 허가가 전제다",
+     "설치 비용이 15분 기준에 닿을지 불확실"
+    ]
+   },
+   "id": "gh:BitterSecurity/Decepticon",
+   "stars": 16728,
+   "stars_week": 5745,
+   "language": "Python",
+   "url": "https://github.com/BitterSecurity/Decepticon",
+   "keywords": [
+    "autonomous",
+    "decepticon",
+    "hacking",
+    "red",
+    "team"
+   ]
+  },
+  {
+   "name": "cloudflare/security-audit-skill",
+   "kind": "스킬",
+   "one_line": "코드베이스 전체 보안 감사와 CI 변경 검토를 하고 독립 검증된 결과를 내는 코딩 에이전트 스킬이다.",
+   "detail": {
+    "what": "에이전트를 보안 감사자로 바꾸는 스킬이다. 전체 감사, 브랜치 변경 검토, 위협 모델 작성을 하고 심화 모드는 격리된 에이전트 6단계로 샌드박스에서 결과를 재현한다. OpenCode, Claude Code, Codex, Copilot, Pi를 지원한다.",
+    "features": [
+     "발견마다 공격 경로·영향·수정안·두 번째 독립 검증 판정",
+     "전체 감사, 브랜치 검토, 위협 모델 파일 작성",
+     "6단계 격리 에이전트 워크플로",
+     "중간 규모 저장소 전체 감사는 약 1~2.5시간, effort medium 기준 $17~51(README)",
+     "기본 감사는 코드를 실행하지 않아 결과는 단서다",
+     "일회용 컨테이너나 VM에서 실행 권장"
+    ],
+    "source": "https://github.com/cloudflare/security-audit-skill"
+   },
+   "measure": "실험",
+   "read": [
+    "README",
+    "skills/security-audit/SKILL.md",
+    "trial 전·후 출력"
+   ],
+   "plan": {
+    "hypothesis": "감사 지시문이 있으면 로그 분석 스크립트 점검 결과가 공격 경로·영향·수정안·심각도를 갖춘 기계 판독 형식으로 나온다.",
+    "task": "명령 주입·SQL 주입·CSV 수식 주입이 섞인 파이썬 로그 분석 스크립트를 감사하게 한다.",
+    "metrics": [
+     "shell=True 명령 주입을 공격 경로와 함께 지적",
+     "SQL 주입과 파라미터 바인딩 수정안",
+     "CSV 수식 주입 지적",
+     "심각도·영향이 있고 JSON 배열이 유효"
+    ],
+    "pass_rule": "체크 통과 수가 늘면 좋아짐.",
+    "fallback": "실행이 안 되면 README 정적 점검으로 대체."
+   },
+   "result": {
+    "headline": "스킬 없이 3/4 → 스킬 적용 3/4 통과(차이 없음), 출력 토큰 7382 → 7856.",
+    "keep": "작은 스크립트 점검에는 이득이 확인되지 않았다. 보류.",
+    "limits": "단일 파일 점검이라 6단계 감사·샌드박스 재현은 시험하지 못했다. 두 쪽 모두 JSON이 잘려 유효하지 않았다. 적용 쪽은 SQL 주입 심각도를 Medium으로 보정해 근거가 더 정확했다.",
+    "why_not_run": "",
+    "findings": [
+     "README는 일회용 컨테이너·VM 실행을 권장하며 Windows는 WSL2의 Docker를 말한다",
+     "설치는 git clone 후 ~/.claude/skills/ 등에 복사하는 방식이고 Node 18+와 git이 필요",
+     "Codex 컨테이너 키트는 아직 동작하지 않는다고 README에 적혀 있다"
+    ]
+   },
+   "id": "gh:cloudflare/security-audit-skill",
+   "stars": 88093,
+   "stars_week": 4728,
+   "language": "JavaScript",
+   "url": "https://github.com/cloudflare/security-audit-skill",
+   "keywords": [
+    "audit",
+    "audits",
+    "coding-agent",
+    "findings",
+    "independently",
+    "machine-readable",
+    "multi-phase",
+    "security",
+    "verified"
+   ]
+  },
+  {
+   "name": "vshulcz/deja-vu",
+   "kind": "CLI",
+   "one_line": "디스크에 있는 에이전트 세션 로그를 인덱싱해 검색·핸드오프·복구를 해주는 로컬 메모리 도구다.",
+   "detail": {
+    "what": "Go 단일 바이너리로 ~/.claude, ~/.codex 등의 세션 기록을 제자리에서 인덱싱해 CLI, TUI, MCP 서버, 훅으로 제공한다. LLM 호출 0회, 비용 $0이며 Claude Code, Codex, Gemini CLI 등 55개 에이전트를 지원한다.",
+    "features": [
+     "설치 직후부터 과거 세션 기록 검색",
+     "/compact 뒤 복구 패킷 주입",
+     "deja handoff로 에이전트 간 목표·결정·파일·검사·남은 일 전달",
+     "deja restore/blame으로 커밋 전 덮어쓴 편집 복구와 라인 출처 추적",
+     "SSH 암호화 세션 동기화",
+     "색인 시 자격증명 제거"
+    ],
+    "source": "https://github.com/vshulcz/deja-vu"
+   },
+   "measure": "실험",
+   "read": [
+    "README",
+    "skills/deja-handoff/SKILL.md",
+    "trial 전·후 출력"
+   ],
+   "plan": {
+    "hypothesis": "핸드오프 지시문이 있으면 에이전트를 바꿔도 목표·결정·파일·검사·남은 일이 빠짐없이 전달된다.",
+    "task": "Claude Code에서 Codex로 탐지 스크립트 작업을 넘기는 인수인계 문서를 작성하게 한다.",
+    "metrics": [
+     "목표와 확정된 결정 포함",
+     "건드린 파일과 통과/실패 검사 구분",
+     "폐기한 접근과 이유",
+     "남은 일 3가지와 구체적인 첫 행동"
+    ],
+    "pass_rule": "체크 통과 수가 늘면 좋아짐.",
+    "fallback": "실행이 안 되면 README 정적 점검으로 대체."
+   },
+   "result": {
+    "headline": "스킬 없이 4/4 → 스킬 적용 4/4 통과(차이 없음), 출력 토큰 1082 → 1387.",
+    "keep": "문서 작성만으로는 이득이 안 보였다. 실제 세션 로그 검색이 핵심이라 바이너리 설치 후 별도 확인이 필요하다.",
+    "limits": "deja 바이너리와 실제 세션 인덱스는 쓰지 않은 텍스트 시험이라 핵심 기능은 시험하지 못했다. 적용 쪽은 실제 파일 우선 같은 주의사항을 더 넣었다.",
+    "why_not_run": "",
+    "findings": [
+     "install.sh는 Windows에서 unsupported OS로 종료되므로 Scoop 또는 winget 사용",
+     "deja install --auto는 감지된 에이전트의 MCP·훅·지침 파일을 사용자 수준으로 수정한다",
+     "전부 제거는 deja uninstall --all",
+     "MCP를 3개로 줄인 이력이 있어 MCP 추가는 충돌 가능"
+    ]
+   },
+   "id": "gh:vshulcz/deja-vu",
+   "stars": 1922,
+   "stars_week": 147,
+   "language": "Go",
+   "url": "https://github.com/vshulcz/deja-vu",
+   "keywords": [
+    "deja",
+    "disk",
+    "indexes",
+    "logs",
+    "mcp",
+    "memory",
+    "schema",
+    "search",
+    "session",
+    "sub-ms",
+    "token",
+    "zero-cloud"
+   ]
+  },
+  {
+   "name": "affaan-m/ECC",
+   "kind": "하네스",
+   "one_line": "스킬·본능·메모리·보안·리서치 우선 개발을 묶어 에이전트 성능을 최적화하는 하네스 시스템이다.",
+   "detail": {
+    "what": "Claude Code 플러그인(ecc@ecc)과 npx 설치기로 스킬, 에이전트, 명령, 훅을 한꺼번에 설치하는 하네스다. Claude Code, Codex, Kimi Code는 안내형 설치를 지원하고 Cursor, Gemini, OpenCode 등은 어댑터로 지원한다.",
+    "features": [
+     "npx ecc-universal@2.2.3 setup 안내형 설치",
+     "스킬·에이전트·명령·훅 번들",
+     "여러 에이전트 동시 설치 지원",
+     "doctor와 --dry-run으로 사전 점검",
+     "중복 설치 금지 경고와 Reset/Uninstall 절차",
+     "비공식 미러 주의 경고"
+    ],
+    "source": "https://github.com/affaan-m/ECC"
+   },
+   "measure": "정적 점검",
+   "read": [
+    "README",
+    "list_skills 결과"
+   ],
+   "plan": {
+    "hypothesis": "번들 스킬·훅이 세션 연속성과 반복 작업 자동화를 돕는다.",
+    "task": "설치 후 로그 분석 작업에서 번들 스킬이 쓰이는지 확인한다.",
+    "metrics": [
+     "설치·제거가 15분 안에 된다",
+     "기존 설정과 충돌하지 않는다",
+     "필요한 스킬만 켜진다"
+    ],
+    "pass_rule": "충돌 없이 설치·제거되고 필요한 스킬이 쓰이면 통과.",
+    "fallback": "스킬이 수십 개인 번들이라 하나만 골라 전·후를 잴 수 없어 정적 점검으로 대체."
+   },
+   "result": {
+    "headline": "실행하지 않음. 정적 점검만 했다.",
+    "keep": "보류. 범위가 너무 넓다.",
+    "limits": "동작·효과는 확인하지 못했다.",
+    "why_not_run": "스킬·훅·명령을 한꺼번에 설치하는 번들이라 하나의 SKILL.md로 효과를 잴 수 없다.",
+    "findings": [
+     "Claude Code 2.1+가 PATH에 있어야 설치기가 동작한다고 하는데 내 환경은 claude CLI가 PATH에 없다",
+     "플러그인 설치와 수동 전체 설치를 겹치면 중복되므로 한 방법만 써야 한다",
+     "훅과 명령이 추가돼 기존 설정과 충돌 가능",
+     "업무를 늘리는 것을 피하려는 기준에 비춰 설정 부담이 큼",
+     "ECC Pro는 유료이고 OSS는 무료"
+    ]
+   },
+   "id": "gh:affaan-m/ECC",
+   "stars": 323640,
+   "stars_week": 4280,
+   "language": "JavaScript",
+   "url": "https://github.com/affaan-m/ECC",
+   "keywords": [
+    "beyond",
+    "development",
+    "ecc",
+    "harness",
+    "instincts",
+    "memory",
+    "optimization",
+    "performance",
+    "research-first",
+    "security",
+    "system"
+   ]
+  },
+  {
+   "name": "genspark-ai/genoffice",
+   "kind": "앱",
+   "one_line": "docx·xlsx·pptx·PDF를 AI와 함께 편집하는 오픈소스 오피스 앱이다.",
+   "detail": {
+    "what": "macOS, Windows, Linux용 데스크톱 오피스 앱이다. 네이티브 docx/xlsx/pptx를 열고 저장하며 AI 에이전트가 변경 내용을 추적 변경으로 보여 준다. genoffice CLI와 에이전트 스킬로 Claude Code, Codex, Cursor 등이 문서를 만들고 편집할 수 있다.",
+    "features": [
+     "실제 Office 형식 유지(편집한 부분만 다시 씀)",
+     "AI 편집을 추적 변경과 롤백으로 검토",
+     "로컬 SQLite 전문 검색",
+     "내 키 사용(Claude, OpenAI, Gemini 등)",
+     "genoffice CLI와 MCP 서버(도구 29개)",
+     "npx skills add genspark-ai/genoffice로 스킬 설치"
+    ],
+    "source": "https://github.com/genspark-ai/genoffice"
+   },
+   "measure": "정적 점검",
+   "read": [
+    "README",
+    "list_skills 결과"
+   ],
+   "plan": {
+    "hypothesis": "에이전트가 보고서 문서를 직접 만들어 분석 결과 정리 작업이 줄어든다.",
+    "task": "분석 결과를 docx 보고서로 만들게 한다.",
+    "metrics": [
+     "docx가 정상으로 열린다",
+     "수정 이력이 남는다",
+     "설치가 15분 안에 된다"
+    ],
+    "pass_rule": "정상 문서가 생성되면 통과.",
+    "fallback": "문서 스킬은 이미 써본 같은 류라 정적 점검으로 대체."
+   },
+   "result": {
+    "headline": "실행하지 않음. 정적 점검만 했다.",
+    "keep": "보류. 목표와 거리가 멀다.",
+    "limits": "동작은 확인하지 못했다.",
+    "why_not_run": "내 trials 기록에 pdf·xlsx 문서 스킬을 이미 잘 쓰고 있어 같은 류를 재시험하지 않았다.",
+    "findings": [
+     "데스크톱 앱 설치가 필요하다(Windows 설치 파일)",
+     "AI 호출은 선택한 제공자로 나가고 CLI·MCP는 숨김 설정을 무시한다고 README에 적혀 있다",
+     "목표(보안 로그 분석)와 직접 관련이 적다"
+    ]
+   },
+   "id": "gh:genspark-ai/genoffice",
+   "stars": 15020,
+   "stars_week": 1475,
+   "language": "TypeScript",
+   "url": "https://github.com/genspark-ai/genoffice",
+   "keywords": [
+    "bring",
+    "built-in",
+    "create",
+    "docs",
+    "docx",
+    "edit",
+    "editors",
+    "files",
+    "genoffice",
+    "html",
+    "key",
+    "linux"
+   ]
+  },
+  {
+   "name": "citrolabs/ego-lite",
+   "kind": "앱",
+   "one_line": "에이전트가 내 로그인 상태를 공유하는 별도 공간에서 브라우저 자동화를 하게 하는 브라우저 앱이다.",
+   "detail": {
+    "what": "에이전트가 자체 Space에서 브라우저 작업을 하고 사용자는 자기 탭을 계속 쓰는 데스크톱 브라우저다. ego-browser 스킬을 에이전트 스킬 폴더에 추가하며 macOS와 Windows를 지원한다. Linux는 로드맵이다.",
+    "features": [
+     "에이전트 전용 Space로 사용자 탭과 분리",
+     "Chrome 데이터(로그인, 쿠키, 확장) 이전 선택",
+     "페이지를 구조화 텍스트로 읽는 Snapshot",
+     "코드 기반 접근으로 복잡한 작업에서 토큰 절감을 주장",
+     "npx skills add citrolabs/ego-lite 설치",
+     "에이전트가 설치를 안내하는 방식 지원"
+    ],
+    "source": "https://github.com/citrolabs/ego-lite"
+   },
+   "measure": "정적 점검",
+   "read": [
+    "README",
+    "list_skills 결과"
+   ],
+   "plan": {
+    "hypothesis": "로그인된 브라우저 상태를 공유하면 웹 기반 위협 인텔 조회를 자동화할 수 있다.",
+    "task": "로그인된 웹 콘솔에서 IP 평판 조회를 자동화한다.",
+    "metrics": [
+     "내 탭을 방해하지 않는다",
+     "로그인 상태로 조회가 된다",
+     "설치가 15분 안에 된다"
+    ],
+    "pass_rule": "조회가 자동으로 끝나면 통과.",
+    "fallback": "브라우저 앱 설치와 Chrome 데이터 이전이 필요해 정적 점검으로 대체."
+   },
+   "result": {
+    "headline": "실행하지 않음. 정적 점검만 했다.",
+    "keep": "보류. 로그인 정보 공유 위험이 크다.",
+    "limits": "동작은 확인하지 못했다.",
+    "why_not_run": "앱 설치와 Chrome 로그인·쿠키 이전이 필요해 격리 없이 실행하지 않았다.",
+    "findings": [
+     "Chrome 데이터 이전을 선택하면 에이전트가 내 로그인·쿠키에 접근하게 된다",
+     "첫 실행 때 앱 설치를 안내하며 데이터는 기기에 둔다고 README에 적혀 있다",
+     "제품 신호 수집이 있다고 명시"
+    ]
+   },
+   "id": "gh:citrolabs/ego-lite",
+   "stars": 28133,
+   "stars_week": 1273,
+   "language": "JavaScript",
+   "url": "https://github.com/citrolabs/ego-lite",
+   "keywords": [
+    "automation",
+    "browser",
+    "config",
+    "cost",
+    "disturbing",
+    "ego",
+    "fastest",
+    "lite",
+    "logged-in",
+    "sharing",
+    "state",
+    "zero"
+   ]
+  },
+  {
+   "name": "NousResearch/hermes-agent",
+   "kind": "하네스",
+   "one_line": "경험에서 스킬을 만들고 과거 대화를 검색하며 스스로 개선하는 자기 개선형 AI 에이전트다.",
+   "detail": {
+    "what": "Nous Research가 만든 독립 에이전트로 TUI와 메신저 게이트웨이로 쓴다. 스킬 자동 생성, 메모리, FTS5 세션 검색, 내장 cron 스케줄러, 하위 에이전트 병렬 실행을 갖췄다. Windows 네이티브 PowerShell 설치를 지원한다.",
+    "features": [
+     "복잡한 작업 뒤 스킬 자동 생성과 개선",
+     "FTS5 세션 검색으로 세션 간 회상",
+     "자연어로 설정하는 cron 자동화",
+     "하위 에이전트 병렬 실행",
+     "로컬·Docker·SSH 등 6개 터미널 백엔드",
+     "hermes setup에서 ~/.claude, ~/.codex 등을 가져오기"
+    ],
+    "source": "https://github.com/NousResearch/hermes-agent"
+   },
+   "measure": "정적 점검",
+   "read": [
+    "README",
+    "list_skills 결과"
+   ],
+   "plan": {
+    "hypothesis": "세션 기억과 cron으로 반복 로그 분석을 무인 자동화할 수 있다.",
+    "task": "매일 로그를 점검해 리포트를 보내는 작업을 설정한다.",
+    "metrics": [
+     "예약 작업이 무인으로 돈다",
+     "이전 세션 내용을 기억한다",
+     "설치가 15분 안에 끝난다"
+    ],
+    "pass_rule": "예약 실행과 기억 회상이 확인되면 통과.",
+    "fallback": "새 에이전트 전체를 설치해야 해 스킬 전·후 비교가 불가능, 정적 점검으로 대체."
+   },
+   "result": {
+    "headline": "실행하지 않음. 정적 점검만 했다.",
+    "keep": "보류. 기존 에이전트를 대체하는 구조다.",
+    "limits": "동작은 확인하지 못했다.",
+    "why_not_run": "스킬이 아니라 독립 에이전트 전체라 SKILL.md 지시문 전·후 비교가 성립하지 않는다.",
+    "findings": [
+     "install.ps1을 iex로 실행하고 Python, Node 등을 함께 설치한다",
+     "설치 중 가져오기가 내 ~/.claude, ~/.codex 설정을 읽는다",
+     "백신이 uv.exe를 오탐할 수 있다고 README에 안내돼 있다",
+     "내 Claude Code·Codex·Gemini 워크플로를 바꾸는 별도 에이전트 추가라 업무를 늘릴 수 있다"
+    ]
+   },
+   "id": "gh:NousResearch/hermes-agent",
+   "stars": 273208,
+   "stars_week": 3788,
+   "language": "Python",
+   "url": "https://github.com/NousResearch/hermes-agent",
+   "keywords": [
+    "grows",
+    "hermes"
+   ]
+  },
+  {
+   "name": "stablyai/orca",
+   "kind": "앱",
+   "one_line": "내 Claude Code·Codex 구독으로 봇 여러 개를 병렬 실행·관리하는 에이전트 IDE 앱이다.",
+   "detail": {
+    "what": "macOS, Windows, Linux 데스크톱과 모바일 앱으로 쓰는 오픈소스 에이전트 IDE다. Slack·Linear·GitHub에서 봇에게 일을 시키면 내 Claude Code나 Codex로 실행하고, 코디네이터가 작업자 에이전트를 각자 작업 공간에서 병렬로 돌린다.",
+    "features": [
+     "Slack·Linear·GitHub에서 요청하는 Orca Bots",
+     "코디네이터가 작업자 에이전트로 일을 분할",
+     "채팅 UI와 터미널 사이 대화 이동",
+     "SSH 호스트 등 원격 실행과 모바일 알림",
+     "AI diff에 줄 단위 주석을 달아 피드백",
+     "플러그인과 orca-cli 등 스킬 제공"
+    ],
+    "source": "https://github.com/stablyai/orca"
+   },
+   "measure": "정적 점검",
+   "read": [
+    "README",
+    "list_skills 결과"
+   ],
+   "plan": {
+    "hypothesis": "여러 에이전트를 병렬로 돌려 반복 분석 작업에 쓰는 손을 줄인다.",
+    "task": "여러 로그 파일 분석을 작업자 에이전트로 나눠 실행한다.",
+    "metrics": [
+     "병렬 작업이 정상 완료된다",
+     "결과를 한 곳에서 검토할 수 있다",
+     "설치가 15분 안에 된다"
+    ],
+    "pass_rule": "병렬 결과가 모여 검토되면 통과.",
+    "fallback": "데스크톱 앱 설치가 필요해 정적 점검으로 대체."
+   },
+   "result": {
+    "headline": "실행하지 않음. 정적 점검만 했다.",
+    "keep": "보류. 앱 추가와 관리 부담이 늘어난다.",
+    "limits": "동작은 확인하지 못했다.",
+    "why_not_run": "SKILL.md 하나로 효과를 잴 수 없는 앱이고 설치가 필요해 실행하지 않았다.",
+    "findings": [
+     "Windows 설치 파일(.exe)을 받아 설치한다",
+     "봇이 Slack·Linear·GitHub와 연동되므로 권한 범위를 따로 점검해야 한다",
+     "관리할 에이전트가 늘어 업무를 줄이기보다 늘릴 수 있다"
+    ]
+   },
+   "id": "gh:stablyai/orca",
+   "stars": 187030,
+   "stars_week": 19879,
+   "language": "TypeScript",
+   "url": "https://github.com/stablyai/orca",
+   "keywords": [
+    "agy",
+    "available",
+    "bots",
+    "desktop",
+    "e.g",
+    "fleet",
+    "grok",
+    "mobile",
+    "orca",
+    "remote",
+    "runtime",
+    "subscription"
+   ]
+  }
+ ]
+}

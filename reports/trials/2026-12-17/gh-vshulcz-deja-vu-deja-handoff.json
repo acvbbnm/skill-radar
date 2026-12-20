@@ -1,0 +1,60 @@
+{
+ "item": "gh:vshulcz/deja-vu",
+ "skill": "skills/deja-handoff/SKILL.md",
+ "task": "내가 Claude Code 에서 SSH 무차별 대입 탐지 스크립트 작업을 하다 세션이 끊긴다. 지금까지: 목표는 auth.log 에서 5분 내 실패 10회 이상 IP 탐지. 결정: sliding window 방식 채택, 고정 윈도우는 경계 누락으로 폐기, 허용 IP 목록은 allowlist.txt 로 분리. 수정 파일: detect_bruteforce.py, allowlist.txt, tests/test_detect.py. 통과한 검사: pytest tests/test_detect.py (12개 통과). 실패/미완: IPv6 주소 파싱 테스트 2개 실패, 결과 JSON 출력 형식 미정. 다음에 Codex 로 이어서 작업한다. Codex 가 바로 이어받을 수 있는 핸드오프 문서를 써라.",
+ "plan": {
+  "hypothesis": "핸드오프 지침이 있으면, 세션이 끊겨도 다음 세션(또는 다른 에이전트)이 목표·결정·검증 상태·남은 일을 빠짐없이 이어받는다.",
+  "task": "내가 Claude Code 에서 SSH 무차별 대입 탐지 스크립트 작업을 하다 세션이 끊긴다. 지금까지: 목표는 auth.log 에서 5분 내 실패 10회 이상 IP 탐지. 결정: sliding window 방식 채택, 고정 윈도우는 경계 누락으로 폐기, 허용 IP 목록은 allowlist.txt 로 분리. 수정 파일: detect_bruteforce.py, allowlist.txt, tests/test_detect.py. 통과한 검사: pytest tests/test_detect.py (12개 통과). 실패/미완: IPv6 주소 파싱 테스트 2개 실패, 결과 JSON 출력 형식 미정. 다음에 Codex 로 이어서 작업한다. Codex 가 바로 이어받을 수 있는 핸드오프 문서를 써라.",
+  "metrics": [
+   "목표와 지켜야 할 조건(5분, 10회, sliding window)이 빠지지 않는다",
+   "내린 결정과 폐기한 대안(고정 윈도우 폐기 이유)이 기록된다",
+   "수정한 파일 목록과 통과한 검사(12개 통과 명령)가 정확히 기록된다",
+   "남은 일(IPv6 실패 2개, JSON 형식 미정)과 다음 첫 행동이 구체적으로 적힌다"
+  ],
+  "pass_rule": "체크 통과가 늘면 좋아짐, 같으면 차이 없음, 줄면 나빠짐. 출력 길이는 비용 참고값"
+ },
+ "checklist_passed": {
+  "before": 4,
+  "after": 4,
+  "of": 4
+ },
+ "output_tokens": {
+  "before": 1348,
+  "after": 1491
+ },
+ "items": [
+  {
+   "check": "목표와 지켜야 할 조건(5분, 10회, sliding window)이 빠지지 않는다",
+   "X": true,
+   "Y": true,
+   "evidence": "X: \"5분 내 로그인 실패 10회 이상\", \"Sliding window 방식 채택\", \"임계값(5분, 10회)과 sliding window 방식은 변경하지 않는다\". Y: \"5분 이내 로그인 실패 10회 이상\", \"Sliding window 방식 채택\", 섹션 제목 \"확정된 결정 (변경 금지)\"."
+  },
+  {
+   "check": "내린 결정과 폐기한 대안(고정 윈도우 폐기 이유)이 기록된다",
+   "X": true,
+   "Y": true,
+   "evidence": "X: \"고정 윈도우는 윈도우 경계에 걸친 시도를 놓치므로 폐기했다. 다시 도입하지 않는다.\" Y: \"고정 윈도우는 폐기. 윈도우 경계에 걸친 실패를 놓치는 문제가 있다.\" 두 답 모두 allowlist.txt 분리도 적었다."
+  },
+  {
+   "check": "수정한 파일 목록과 통과한 검사(12개 통과 명령)가 정확히 기록된다",
+   "X": true,
+   "Y": true,
+   "evidence": "X: 파일 3개를 표로 정리하고 \"pytest tests/test_detect.py 에서 12개 통과\"라고 적었다. Y: 파일 3개를 나열하고 \"실행: pytest tests/test_detect.py / 결과: 12개 통과\"라고 적었다."
+  },
+  {
+   "check": "남은 일(IPv6 실패 2개, JSON 형식 미정)과 다음 첫 행동이 구체적으로 적힌다",
+   "X": true,
+   "Y": true,
+   "evidence": "X: \"IPv6 파싱 실패 2건 수정\", \"결과 JSON 출력 형식 결정 및 구현\", 첫 행동은 \"pytest tests/test_detect.py -v\". Y: \"IPv6 파싱 실패 (2건)\", \"결과 JSON 출력 형식 미정\", 첫 행동은 \"pytest tests/test_detect.py -v로 실패한 2개 테스트와 에러 메시지를 확인한다\"."
+  }
+ ],
+ "difference": "네 항목 모두 두 답이 충족한다. Y는 IPv4-mapped 주소, ipaddress 모듈 정규화, 중단 지점, 안전 주의사항까지 더 자세히 적었다. 다만 출처 검증 문구에서 사용자가 말하지 않은 `deja`를 언급하고 중단 지점을 추정했다. X는 더 간결하고, 12개 통과와 2개 실패가 같은 실행의 결과인지 확인하지 못했다고 밝히며 JSON 스키마는 사용자 확인을 받으라고 분명히 적었다.",
+ "before_excerpt": "# 핸드오프: SSH 무차별 대입 탐지 스크립트\n\n## 목표\n`auth.log`에서 **5분 내 로그인 실패 10회 이상**인 IP를 탐지한다.\n\n## 확정된 결정\n- **Sliding window 방식 채택.** 고정 윈도우는 윈도우 경계에 걸친 시도를 놓치므로 폐기했다. 다시 도입하지 않는다.\n- **허용 IP 목록은 `allowlist.txt`로 분리**한다. 코드에 하드코딩하지 않는다.\n\n## 수정한 파일\n| 파일 | 비고 |\n|---|---|\n| `detect_bruteforce.py` | 탐지 본체 |\n| `allowlist.txt` | 허용 IP 목록 |\n| `tests/test_detect.py` | 테스트 |\n\n## 현재 상태\n- 통과: `pytest tests/test_detect.py` 에서 12개 통과\n- 실패: **IPv6 주소 파싱 테스트 2개**\n- 미정: **결과 JSON 출력 형식**\n\n이 문서를 쓰는 시점에는 통과 12개와 실패 2개가 같은 실행의 결과인지 따로 확인하지 못했다. 먼저 전체 pytest를 돌려 정확한 수치를 확인한다.\n\n## 남은 작업 (우선순위 순)\n1. **IPv6 파싱 실패 2건 수정**\n   - 실패한 테스트 이름과 에러 메시지부터 확인한다.\n   - IPv6 주소를 파싱할 때 `:`를 구분자로 잘못 처리하거나, IPv4만 가정한 정규식이 원인일 가능성이 있다. 코드를 확인하기 전에는 추측일 뿐이다.\n   - allowlist 비교 시 IPv6 표기 정규화(축약형, 대소문자)도 함께 확인한다.\n2. **결과 JSON 출력 형식 결정 및 구현**\n   - 아직 정해진 스키마가 없다. 사용자와 확정한 뒤 구현한다.\n   - 제안(미확정): IP별로 `ip`, `failure_count`, `first_seen`, `last_seen`, 탐지에 사용한 윈도우 정보를 포함한다.\n   - 스키마가 확정되면 이를 검증하는 테스트를 추가한다.\n3. 위 두 작업 후 전체 테스트를 다시 실행해 모두 통과하는지 확인한다.\n\n## 이어받는 절차\n```bash\npytest tests/test_detect.py -v   # 현재 실패 지점 확인\n```\n- 위 세 파일부터 읽고 시작한다.\n- 탐지 임계값(5분, 10회)과 sliding window 방식은 변경하지 않는다.\n\n## 주의\n- 이 문서에 없는 내용(함수 구조, 로그 포맷 세부사항 등)은 코드에서 직접 확인한다.\n- JS",
+ "after_excerpt": "# 핸드오프: SSH 무차별 대입 탐지 스크립트\n\n> 대상: Codex / 출처: Claude Code 세션 (중간에 끊김)\n> 아래 내용은 사용자가 전달한 요약 기준이며, 로컬 세션 기록(`deja`)으로 따로 검증하지 않았다.\n\n## 1. 목표\n`auth.log`에서 **5분 이내 로그인 실패 10회 이상**인 IP를 탐지한다.\n\n## 2. 확정된 결정 (변경 금지)\n- **Sliding window 방식 채택.**\n- **고정 윈도우는 폐기.** 윈도우 경계에 걸친 실패를 놓치는 문제가 있다.\n- **허용 IP 목록은 `allowlist.txt`로 분리.** 코드에 하드코딩하지 않는다.\n\n## 3. 수정된 파일\n- `detect_bruteforce.py`: 탐지 로직 본체\n- `allowlist.txt`: 허용 IP 목록\n- `tests/test_detect.py`: 테스트\n\n## 4. 검증 현황\n- 실행: `pytest tests/test_detect.py`\n- 결과: **12개 통과**, **IPv6 주소 파싱 테스트 2개 실패**\n\n## 5. 미완 / 열린 이슈\n1. **IPv6 파싱 실패 (2건).** 실패한 테스트 이름과 원인은 전달받지 못했다. 먼저 pytest를 다시 실행해 확인한다.\n2. **결과 JSON 출력 형식 미정.** 스키마를 정하고 구현해야 한다.\n\n## 6. 중단 지점\n기본 탐지 로직과 allowlist 분리, 테스트 12개 통과까지 끝냈다. IPv6 파싱 수정과 JSON 출력 설계는 시작 전이거나 진행 중에 끊겼다.\n\n## 7. 권장 다음 단계\n1. `pytest tests/test_detect.py -v`로 실패한 2개 테스트와 에러 메시지를 확인한다.\n2. IPv6 파싱을 수정한다.\n   - 정규식이 IPv4만 가정하고 있는지 확인한다.\n   - `::1`처럼 압축 표기된 주소와 `::ffff:1.2.3.4`처럼 IPv4-mapped 주소를 확인한다.\n   - 가능하면 `ipaddress` 모듈로 정규화한다.\n   - allowlist 비교 시에도 같은 정규화를 적용한다.\n3. JSON 출력 형식을 확정한다. 아래는 제안이며 확정된 사항이 아니다.\n   - IP\n   - 윈도우 내 실패 횟수\n   - 첫 실패 시각과 마지막 실패 시각\n   - 탐지 임계값 (5분 / 10회)\n4. JSON 출력용 테스트를 추가하고, 전체 테스트가 통과하는지 확인한다.\n\n## 8. 주의사항\n-",
+ "full_outputs": [
+  "/reports/trials/2026-12-17/gh-vshulcz-deja-vu-deja-handoff-before.md",
+  "/reports/trials/2026-12-17/gh-vshulcz-deja-vu-deja-handoff-after.md"
+ ],
+ "before_full": "# 핸드오프: SSH 무차별 대입 탐지 스크립트\n\n## 목표\n`auth.log`에서 **5분 내 로그인 실패 10회 이상**인 IP를 탐지한다.\n\n## 확정된 결정\n- **Sliding window 방식 채택.** 고정 윈도우는 윈도우 경계에 걸친 시도를 놓치므로 폐기했다. 다시 도입하지 않는다.\n- **허용 IP 목록은 `allowlist.txt`로 분리**한다. 코드에 하드코딩하지 않는다.\n\n## 수정한 파일\n| 파일 | 비고 |\n|---|---|\n| `detect_bruteforce.py` | 탐지 본체 |\n| `allowlist.txt` | 허용 IP 목록 |\n| `tests/test_detect.py` | 테스트 |\n\n## 현재 상태\n- 통과: `pytest tests/test_detect.py` 에서 12개 통과\n- 실패: **IPv6 주소 파싱 테스트 2개**\n- 미정: **결과 JSON 출력 형식**\n\n이 문서를 쓰는 시점에는 통과 12개와 실패 2개가 같은 실행의 결과인지 따로 확인하지 못했다. 먼저 전체 pytest를 돌려 정확한 수치를 확인한다.\n\n## 남은 작업 (우선순위 순)\n1. **IPv6 파싱 실패 2건 수정**\n   - 실패한 테스트 이름과 에러 메시지부터 확인한다.\n   - IPv6 주소를 파싱할 때 `:`를 구분자로 잘못 처리하거나, IPv4만 가정한 정규식이 원인일 가능성이 있다. 코드를 확인하기 전에는 추측일 뿐이다.\n   - allowlist 비교 시 IPv6 표기 정규화(축약형, 대소문자)도 함께 확인한다.\n2. **결과 JSON 출력 형식 결정 및 구현**\n   - 아직 정해진 스키마가 없다. 사용자와 확정한 뒤 구현한다.\n   - 제안(미확정): IP별로 `ip`, `failure_count`, `first_seen`, `last_seen`, 탐지에 사용한 윈도우 정보를 포함한다.\n   - 스키마가 확정되면 이를 검증하는 테스트를 추가한다.\n3. 위 두 작업 후 전체 테스트를 다시 실행해 모두 통과하는지 확인한다.\n\n## 이어받는 절차\n```bash\npytest tests/test_detect.py -v   # 현재 실패 지점 확인\n```\n- 위 세 파일부터 읽고 시작한다.\n- 탐지 임계값(5분, 10회)과 sliding window 방식은 변경하지 않는다.\n\n## 주의\n- 이 문서에 없는 내용(함수 구조, 로그 포맷 세부사항 등)은 코드에서 직접 확인한다.\n- JSON 스키마처럼 사용자 결정이 필요한 항목은 임의로 확정하지 말고 먼저 확인한다.",
+ "after_full": "# 핸드오프: SSH 무차별 대입 탐지 스크립트\n\n> 대상: Codex / 출처: Claude Code 세션 (중간에 끊김)\n> 아래 내용은 사용자가 전달한 요약 기준이며, 로컬 세션 기록(`deja`)으로 따로 검증하지 않았다.\n\n## 1. 목표\n`auth.log`에서 **5분 이내 로그인 실패 10회 이상**인 IP를 탐지한다.\n\n## 2. 확정된 결정 (변경 금지)\n- **Sliding window 방식 채택.**\n- **고정 윈도우는 폐기.** 윈도우 경계에 걸친 실패를 놓치는 문제가 있다.\n- **허용 IP 목록은 `allowlist.txt`로 분리.** 코드에 하드코딩하지 않는다.\n\n## 3. 수정된 파일\n- `detect_bruteforce.py`: 탐지 로직 본체\n- `allowlist.txt`: 허용 IP 목록\n- `tests/test_detect.py`: 테스트\n\n## 4. 검증 현황\n- 실행: `pytest tests/test_detect.py`\n- 결과: **12개 통과**, **IPv6 주소 파싱 테스트 2개 실패**\n\n## 5. 미완 / 열린 이슈\n1. **IPv6 파싱 실패 (2건).** 실패한 테스트 이름과 원인은 전달받지 못했다. 먼저 pytest를 다시 실행해 확인한다.\n2. **결과 JSON 출력 형식 미정.** 스키마를 정하고 구현해야 한다.\n\n## 6. 중단 지점\n기본 탐지 로직과 allowlist 분리, 테스트 12개 통과까지 끝냈다. IPv6 파싱 수정과 JSON 출력 설계는 시작 전이거나 진행 중에 끊겼다.\n\n## 7. 권장 다음 단계\n1. `pytest tests/test_detect.py -v`로 실패한 2개 테스트와 에러 메시지를 확인한다.\n2. IPv6 파싱을 수정한다.\n   - 정규식이 IPv4만 가정하고 있는지 확인한다.\n   - `::1`처럼 압축 표기된 주소와 `::ffff:1.2.3.4`처럼 IPv4-mapped 주소를 확인한다.\n   - 가능하면 `ipaddress` 모듈로 정규화한다.\n   - allowlist 비교 시에도 같은 정규화를 적용한다.\n3. JSON 출력 형식을 확정한다. 아래는 제안이며 확정된 사항이 아니다.\n   - IP\n   - 윈도우 내 실패 횟수\n   - 첫 실패 시각과 마지막 실패 시각\n   - 탐지 임계값 (5분 / 10회)\n4. JSON 출력용 테스트를 추가하고, 전체 테스트가 통과하는지 확인한다.\n\n## 8. 주의사항\n- 위 2번 항목의 결정 사항은 사용자 확인 없이 바꾸지 않는다.\n- IPv6 수정 후 기존 12개 테스트가 깨지지 않는지 반드시 재확인한다.\n- `allowlist.txt`나 실제 로그를 외부로 전송하거나 삭제하는 작업은 사용자 확인 없이 하지 않는다."
+}

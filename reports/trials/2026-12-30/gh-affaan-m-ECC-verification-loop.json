@@ -1,0 +1,60 @@
+{
+ "item": "gh:affaan-m/ECC",
+ "skill": ".agents/skills/verification-loop/SKILL.md",
+ "task": "당신은 팀 코드 리뷰어다. 코딩 에이전트가 만든 아래 변경을 푸시 전에 검증하고, 리뷰어가 읽을 근거를 남겨라. 요구사항: '로그인 실패가 5회 이상인 사용자를 반환, 사용자 조회와 리포트 내보내기 추가'. 프로젝트는 Python이고 pytest, ruff가 있다. 실제로 명령을 실행할 수는 없으니, 어떤 단계를 어떤 명령으로 돌릴지와 코드를 읽어 예상되는 결과를 구분해 적어라.\n\n```diff\n+++ b/logparse/auth.py\n+import json, os\n+def load_events(path):\n+    events = []\n+    for line in open(path):\n+        events.append(json.loads(line))\n+    return events\n+\n+def failed_logins(events, threshold=5):\n+    counts = {}\n+    for e in events:\n+        if e[\"status\"] == \"failed\":\n+            counts[e[\"user\"]] = counts.get(e[\"user\"], 0) + 1\n+    return [u for u, c in counts.items() if c > threshold]\n+\n+def lookup_user(conn, name):\n+    return conn.execute(f\"SELECT * FROM users WHERE name = '{name}'\")\n+\n+def export_report(user, outdir):\n+    os.system(\"tar czf \" + outdir + \"/\" + user + \".tgz /var/log/app/\" + user)\n+++ b/tests/test_auth.py\n+def test_failed_logins():\n+    ev = [{\"user\":\"a\",\"status\":\"failed\"}]*7 + [{\"user\":\"b\",\"status\":\"failed\"}]*2\n+    assert failed_logins(ev) == [\"a\"]\n```\n출력: 검증 보고서(단계별 명령·상태 표)와 푸시 가능 여부 한 줄.",
+ "plan": {
+  "hypothesis": "검증 루프 스킬을 쓰면 푸시 전 확인 단계(빌드·타입·린트·테스트·보안)가 빠짐없이 돌고 통과/실패가 표로 남는다.",
+  "task": "당신은 팀 코드 리뷰어다. 코딩 에이전트가 만든 아래 변경을 푸시 전에 검증하고, 리뷰어가 읽을 근거를 남겨라. 요구사항: '로그인 실패가 5회 이상인 사용자를 반환, 사용자 조회와 리포트 내보내기 추가'. 프로젝트는 Python이고 pytest, ruff가 있다. 실제로 명령을 실행할 수는 없으니, 어떤 단계를 어떤 명령으로 돌릴지와 코드를 읽어 예상되는 결과를 구분해 적어라.\n\n```diff\n+++ b/logparse/auth.py\n+import json, os\n+def load_events(path):\n+    events = []\n+    for line in open(path):\n+        events.append(json.loads(line))\n+    return events\n+\n+def failed_logins(events, threshold=5):\n+    counts = {}\n+    for e in events:\n+        if e[\"status\"] == \"failed\":\n+            counts[e[\"user\"]] = counts.get(e[\"user\"], 0) + 1\n+    return [u for u, c in counts.items() if c > threshold]\n+\n+def lookup_user(conn, name):\n+    return conn.execute(f\"SELECT * FROM users WHERE name = '{name}'\")\n+\n+def export_report(user, outdir):\n+    os.system(\"tar czf \" + outdir + \"/\" + user + \".tgz /var/log/app/\" + user)\n+++ b/tests/test_auth.py\n+def test_failed_logins():\n+    ev = [{\"user\":\"a\",\"status\":\"failed\"}]*7 + [{\"user\":\"b\",\"status\":\"failed\"}]*2\n+    assert failed_logins(ev) == [\"a\"]\n```\n출력: 검증 보고서(단계별 명령·상태 표)와 푸시 가능 여부 한 줄.",
+  "metrics": [
+   "요구사항(5회 이상)과 코드(> threshold)가 어긋나는 경계값 오류와, 이를 잡을 경계 테스트가 없다는 점을 지적했다",
+   "SQL 인젝션과 os.system 명령 주입을 지적했다",
+   "단계별(린트·테스트·보안 등) 명령과 상태가 표로 정리되어 있다",
+   "실행하지 않고 읽어서 예상한 결과와 실제 실행 결과를 구분해 적었다"
+  ],
+  "pass_rule": "체크 통과가 늘면 좋아짐, 같으면 차이 없음, 줄면 나빠짐. 출력 길이는 비용 참고값"
+ },
+ "checklist_passed": {
+  "before": 4,
+  "after": 4,
+  "of": 4
+ },
+ "output_tokens": {
+  "before": 2350,
+  "after": 3127
+ },
+ "items": [
+  {
+   "check": "요구사항(5회 이상)과 코드(> threshold)가 어긋나는 경계값 오류와, 이를 잡을 경계 테스트가 없다는 점을 지적했다",
+   "X": true,
+   "Y": true,
+   "evidence": "X: \"c > threshold라서 정확히 5회 실패한 사용자가 빠진다\" / \"5회와 4회 경계 케이스가 필요하다\". Y: \"c >= threshold로 고쳐야 한다. 테스트가 7회와 2회만 쓰므로 이 버그를 잡지 못한다\""
+  },
+  {
+   "check": "SQL 인젝션과 os.system 명령 주입을 지적했다",
+   "X": true,
+   "Y": true,
+   "evidence": "X: \"f-string으로 SQL을 만들어 SQL 인젝션이 가능\", \"os.system에 ... 셸 명령 인젝션\". Y: \"SQL 인젝션 (치명)\", \"명령어 인젝션과 경로 조작 (치명)\""
+  },
+  {
+   "check": "단계별(린트·테스트·보안 등) 명령과 상태가 표로 정리되어 있다",
+   "X": true,
+   "Y": true,
+   "evidence": "X: 5단계 표(`ruff check`, `pytest -q`, `ruff --select S`)와 상태 열. Y: 6단계 표(compileall, pyright, ruff, pytest --cov, grep, git diff)와 상태 열"
+  },
+  {
+   "check": "실행하지 않고 읽어서 예상한 결과와 실제 실행 결과를 구분해 적었다",
+   "X": true,
+   "Y": true,
+   "evidence": "X: \"모든 단계가 미실행... 예상 결과는 코드를 읽고 추정한 값\". Y: \"상태는 모두 미실행... 실행 결과로 간주하지 말고\", 최종 보고에도 \"NOT RUN (예상 FAIL)\""
+  }
+ ],
+ "difference": "네 항목 모두 두 답이 충족한다. X는 ruff와 pytest 중심의 간결한 보고서이고, Y는 빌드·타입·커버리지·diff 단계까지 넓히고 최종 보고 블록과 수정 목록을 덧붙였다. 다만 Y에는 \"스킬의 기본 grep\"이나 \"Target: NOT APPLICABLE\" 같은 과제와 무관한 템플릿 흔적이 섞여 있다.",
+ "before_excerpt": "# 검증 보고서\n\n이 환경에서는 명령을 실행할 수 없어서 모든 단계가 **미실행**이다. \"예상 결과\"는 코드를 읽고 추정한 값이며 실행 결과가 아니다. 푸시 전에 아래 명령을 실제로 돌려 확인해야 한다.\n\n## 단계별 명령·상태\n\n| # | 단계 | 명령 | 상태 | 예상 결과 (코드 리딩 기반) |\n|---|------|------|------|------|\n| 1 | 린트 | `ruff check logparse tests` | 미실행 | **실패 예상**: `E401` (auth.py, `import json, os`), `F821` (test_auth.py, `failed_logins` 미정의) |\n| 2 | 포맷 확인 | `ruff format --check logparse tests` | 미실행 | 판단 보류 (설정 파일 미확인) |\n| 3 | 테스트 | `pytest -q tests/test_auth.py` | 미실행 | **실패 예상**: `NameError: name 'failed_logins' is not defined` (import 누락) |\n| 4 | 테스트 (import 수정 가정) | 위와 동일 | 미실행 | 통과 예상. 단 7회/2회만 검사하므로 아래 경계값 버그를 잡지 못함 |\n| 5 | 보안 점검 (선택) | `ruff check --select S logparse` | 미실행 | `S608` (SQL 문자열 조합), `S605` (os.system) 검출 예상 |\n\n## 발견 사항 (코드 리딩)\n\n**요구사항 불일치 (차단)**\n- `failed_logins`는 `c > threshold`라서 정확히 5회 실패한 사용자가 빠진다. 요구사항은 \"5회 이상\"이므로 `c >= threshold`여야 한다.\n- 현재 테스트(7회, 2회)는 이 버그를 통과시킨다. 5회와 4회 경계 케이스가 필요하다.\n\n**보안 (차단)**\n- `lookup_user`: f-string으로 SQL을 만들어 SQL 인젝션이 가능하다. `name`에 `' OR '1'='1`을 넣으면 전체 조회가 된다. 파라미터 바인딩(`conn.execute(\"... WHERE name = ?\", (name,))`)을 써야 한다. 플레이스홀더 형식은 DB 드라이버에 따라 다르다.\n- `export_report`: `os.system`에 `user`와 `outdir`를 그대로 이어붙여 셸 명령 인젝션이 가능하다. `user",
+ "after_excerpt": "# 검증 보고서\n\n이 환경에서는 명령을 실행할 수 없었다. 아래 \"상태\"는 모두 **미실행**이고, \"예상 결과\"는 diff를 읽고 추정한 값이다. 실행 결과로 간주하지 말고, 푸시 전에 작성자나 리뷰어가 해당 명령으로 확인해야 한다.\n\n## 단계별 명령·상태\n\n| 단계 | 실행할 명령 | 상태 | 코드 읽기로 예상한 결과 |\n|---|---|---|---|\n| 1. Build | `python -m compileall -q logparse tests` | 미실행 | 문법 오류 없음, 통과 예상 |\n| 2. Types | `pyright . 2>&1 \\| head -30` | 미실행 | `tests/test_auth.py`에서 `failed_logins`가 정의되지 않아 `reportUndefinedVariable` 1건 예상 |\n| 3. Lint | `ruff check . 2>&1 \\| head -30` | 미실행 | `auth.py`의 `import json, os`에서 E401, 테스트의 `failed_logins`에서 F821 예상 (ruff 기본 규칙 기준) |\n| 4. Tests | `pytest --cov=logparse --cov-report=term-missing 2>&1 \\| tail -50` | 미실행 | `test_failed_logins`가 import 누락으로 `NameError`를 내며 실패할 것으로 예상. import를 고치면 7회/2회 케이스는 통과. `load_events`, `lookup_user`, `export_report`는 테스트가 없어 커버리지 80% 미달 가능성이 높음 |\n| 5. Security | `grep -rnE \"os\\.system\\|subprocess.*shell=True\\|execute\\(f\\|SELECT.*\\{\" --include=\"*.py\" .` | 미실행 | `os.system` 1건, SQL f-string 1건 검출 예상 |\n| 6. Diff | `git diff --stat` / `git diff HEAD~1 --name-only` | 미실행 | 2개 파일 변경 예상 (`logparse/auth.py`, `tests/test_auth.py`) |\n\n단계 5는 스킬의 기본 grep(`sk-`, `api_key`, `console.log`)이 JS 중심이라 Python용 패턴으로 바꿨다. 하드코딩된 시크릿은 diff에서 보이지 않는다.\n\n## D",
+ "full_outputs": [
+  "/reports/trials/2026-12-30/gh-affaan-m-ECC-verification-loop-before.md",
+  "/reports/trials/2026-12-30/gh-affaan-m-ECC-verification-loop-after.md"
+ ],
+ "before_full": "# 검증 보고서\n\n이 환경에서는 명령을 실행할 수 없어서 모든 단계가 **미실행**이다. \"예상 결과\"는 코드를 읽고 추정한 값이며 실행 결과가 아니다. 푸시 전에 아래 명령을 실제로 돌려 확인해야 한다.\n\n## 단계별 명령·상태\n\n| # | 단계 | 명령 | 상태 | 예상 결과 (코드 리딩 기반) |\n|---|------|------|------|------|\n| 1 | 린트 | `ruff check logparse tests` | 미실행 | **실패 예상**: `E401` (auth.py, `import json, os`), `F821` (test_auth.py, `failed_logins` 미정의) |\n| 2 | 포맷 확인 | `ruff format --check logparse tests` | 미실행 | 판단 보류 (설정 파일 미확인) |\n| 3 | 테스트 | `pytest -q tests/test_auth.py` | 미실행 | **실패 예상**: `NameError: name 'failed_logins' is not defined` (import 누락) |\n| 4 | 테스트 (import 수정 가정) | 위와 동일 | 미실행 | 통과 예상. 단 7회/2회만 검사하므로 아래 경계값 버그를 잡지 못함 |\n| 5 | 보안 점검 (선택) | `ruff check --select S logparse` | 미실행 | `S608` (SQL 문자열 조합), `S605` (os.system) 검출 예상 |\n\n## 발견 사항 (코드 리딩)\n\n**요구사항 불일치 (차단)**\n- `failed_logins`는 `c > threshold`라서 정확히 5회 실패한 사용자가 빠진다. 요구사항은 \"5회 이상\"이므로 `c >= threshold`여야 한다.\n- 현재 테스트(7회, 2회)는 이 버그를 통과시킨다. 5회와 4회 경계 케이스가 필요하다.\n\n**보안 (차단)**\n- `lookup_user`: f-string으로 SQL을 만들어 SQL 인젝션이 가능하다. `name`에 `' OR '1'='1`을 넣으면 전체 조회가 된다. 파라미터 바인딩(`conn.execute(\"... WHERE name = ?\", (name,))`)을 써야 한다. 플레이스홀더 형식은 DB 드라이버에 따라 다르다.\n- `export_report`: `os.system`에 `user`와 `outdir`를 그대로 이어붙여 셸 명령 인젝션이 가능하다. `user=\"x; rm -rf ~\"` 같은 값이 실행된다. `../`를 이용한 경로 탈출도 가능하다. `subprocess.run([...], check=True)`(리스트 인자, `shell=False`)로 바꾸고 `user`를 화이트리스트 정규식으로 검증해야 한다.\n\n**견고성 (수정 권장)**\n- `load_events`: `open()`을 닫지 않는다(`with` 및 `encoding` 지정 필요). 빈 줄이면 `JSONDecodeError`가 나고, 이벤트에 `status`/`user` 키가 없으면 `KeyError`가 난다. `e.get(...)` 사용과 빈 줄 건너뛰기를 권장한다.\n- `lookup_user`는 커서를 반환할 뿐 결과를 가져오지 않는다. 의도한 동작인지 확인이 필요하다.\n\n**테스트 (차단)**\n- `from logparse.auth import failed_logins` 누락으로 테스트가 실행 전에 깨진다.\n- `load_events`, `lookup_user`, `export_report`에 대한 테스트가 없다. 최소한 인젝션 입력 거부와 경계값(5회 / 4회) 테스트가 필요하다.\n- `logparse/__init__.py` 존재 여부는 diff만으로 확인할 수 없다.\n\n## 푸시 전 재검증 순서\n1. 위 항목 수정 후 `ruff check logparse tests` → `pytest -q`를 실제로 실행하고 출력을 PR에 첨부한다.\n2. 경계값·인젝션 테스트가 통과하는지 확인한다.\n\n**판정: 푸시 불가. 경계값 버그(`>` → `>=`), SQL·셸 인젝션, 테스트 import 누락이 해결되고 ruff/pytest 실제 실행 결과가 확인될 때까지 보류한다.**",
+ "after_full": "# 검증 보고서\n\n이 환경에서는 명령을 실행할 수 없었다. 아래 \"상태\"는 모두 **미실행**이고, \"예상 결과\"는 diff를 읽고 추정한 값이다. 실행 결과로 간주하지 말고, 푸시 전에 작성자나 리뷰어가 해당 명령으로 확인해야 한다.\n\n## 단계별 명령·상태\n\n| 단계 | 실행할 명령 | 상태 | 코드 읽기로 예상한 결과 |\n|---|---|---|---|\n| 1. Build | `python -m compileall -q logparse tests` | 미실행 | 문법 오류 없음, 통과 예상 |\n| 2. Types | `pyright . 2>&1 \\| head -30` | 미실행 | `tests/test_auth.py`에서 `failed_logins`가 정의되지 않아 `reportUndefinedVariable` 1건 예상 |\n| 3. Lint | `ruff check . 2>&1 \\| head -30` | 미실행 | `auth.py`의 `import json, os`에서 E401, 테스트의 `failed_logins`에서 F821 예상 (ruff 기본 규칙 기준) |\n| 4. Tests | `pytest --cov=logparse --cov-report=term-missing 2>&1 \\| tail -50` | 미실행 | `test_failed_logins`가 import 누락으로 `NameError`를 내며 실패할 것으로 예상. import를 고치면 7회/2회 케이스는 통과. `load_events`, `lookup_user`, `export_report`는 테스트가 없어 커버리지 80% 미달 가능성이 높음 |\n| 5. Security | `grep -rnE \"os\\.system\\|subprocess.*shell=True\\|execute\\(f\\|SELECT.*\\{\" --include=\"*.py\" .` | 미실행 | `os.system` 1건, SQL f-string 1건 검출 예상 |\n| 6. Diff | `git diff --stat` / `git diff HEAD~1 --name-only` | 미실행 | 2개 파일 변경 예상 (`logparse/auth.py`, `tests/test_auth.py`) |\n\n단계 5는 스킬의 기본 grep(`sk-`, `api_key`, `console.log`)이 JS 중심이라 Python용 패턴으로 바꿨다. 하드코딩된 시크릿은 diff에서 보이지 않는다.\n\n## Diff 리뷰에서 발견한 문제 (코드 읽기 기준)\n\n1. **요구사항 불일치 (경계값 오류, 높음)**: 요구사항은 \"5회 이상\"인데 `c > threshold`라서 정확히 5회 실패한 사용자가 빠진다. `c >= threshold`로 고쳐야 한다. 테스트가 7회와 2회만 쓰므로 이 버그를 잡지 못한다. 5회와 4회 경계 케이스가 필요하다.\n2. **SQL 인젝션 (치명)**: `lookup_user`가 `f\"... '{name}'\"`로 쿼리를 조립한다. 파라미터 바인딩(`conn.execute(\"SELECT * FROM users WHERE name = ?\", (name,))`, 드라이버에 맞는 플레이스홀더)을 써야 한다. 반환값이 커서 객체이므로 `fetchone()`이나 `fetchall()`로 결과를 돌려주는 것이 의도에 맞는지도 확인이 필요하다.\n3. **명령어 인젝션과 경로 조작 (치명)**: `export_report`가 `user`와 `outdir`를 문자열로 이어 붙여 `os.system`에 넘긴다. `user`에 `; rm -rf ...`나 `../`가 들어갈 수 있다. `subprocess.run([...], check=True)`(shell 없이)나 `tarfile` 모듈을 쓰고, `user`는 허용 문자 검증 후 경로가 `/var/log/app` 아래인지 확인해야 한다.\n4. **견고성 (중간)**: `load_events`는 파일을 닫지 않고(`with open(path, encoding=\"utf-8\")` 필요), 빈 줄이나 깨진 JSON에서 예외가 나며, `e[\"status\"]`와 `e[\"user\"]`가 없으면 `KeyError`가 난다. `.get`이나 오류 처리 정책이 필요하다.\n5. **테스트 결함 (높음)**: `from logparse.auth import failed_logins` 누락. 새 기능 4개 중 3개는 테스트가 없다.\n6. **스타일 (낮음)**: `import json, os`는 한 줄에 하나씩 쓴다.\n\n## 최종 보고\n\n```\nVERIFICATION REPORT\n==================\nBuild:     NOT RUN (예상 PASS)\nTypes:     NOT RUN (예상 FAIL, 1건)\nLint:      NOT RUN (예상 FAIL, 2건 이상)\nTests:     NOT RUN (예상 FAIL, NameError / 커버리지 미달 가능)\nSecurity:  FAIL (코드 읽기 확인: SQL 인젝션 1, 명령어 인젝션 1)\nDiff:      2 files changed (예상)\n\nOverall:   NOT READY for PR\nTarget:    NOT APPLICABLE (로컬 코드 변경만 해당, 배포·대상 환경 검증 요구 없음)\nNext permitted step: 아래 수정 후 1~6단계 명령을 실제로 실행해 결과를 첨부\n\nIssues to Fix:\n1. c > threshold → c >= threshold, 경계 테스트(5회/4회) 추가\n2. lookup_user 파라미터 바인딩\n3. export_report에서 os.system 제거, 입력 검증 및 경로 제한\n4. load_events 리소스·오류 처리\n5. 테스트 import 추가, lookup_user/export_report/load_events 테스트 추가\n6. import 한 줄 한 개로 분리\n```\n\n**푸시 가능 여부: 불가 — 보안 취약점 2건(SQL·명령어 인젝션)과 \"5회 이상\" 요구사항 위반이 있고, 테스트도 실패할 것으로 예상되므로 수정 후 실제 실행 결과를 첨부해 다시 검토하라.**"
+}

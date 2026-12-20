@@ -1,0 +1,7 @@
+1. 행동: https://smith.langchain.com/public/5731c7f5-df75-4d7c-be05-277c28007bdb/r
+2. 중복: https://smith.langchain.com/public/acb86bc8-9c60-4900-968a-e0e0c3a0d848/r
+3. 침묵: https://smith.langchain.com/public/e50727d9-ae33-416d-bd4f-7cc17ffcc7f0/r
+4. 보류: https://smith.langchain.com/public/eedd4cf2-1ea8-42e1-b6bc-592d41452353/r
+5. 승인거절: https://smith.langchain.com/public/a4133706-9c86-45e0-86d1-178ee6eb2e66/r
+6. 개인화: https://smith.langchain.com/public/ecf9d04a-ae93-4c9b-83c3-59f1d4b96e7f/r
+7. 목표변경: https://smith.langchain.com/public/52ac2abd-cff8-44d4-80ee-abe4e1f215dd/r

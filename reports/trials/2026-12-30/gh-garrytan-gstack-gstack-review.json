@@ -1,0 +1,60 @@
+{
+ "item": "gh:garrytan/gstack",
+ "skill": "qm/sandbox/skills/gstack-review/SKILL.md",
+ "task": "당신은 팀 코드 리뷰어다. 코딩 에이전트가 만든 아래 변경을 푸시 전에 검증하고, 리뷰어가 읽을 근거를 남겨라. 요구사항: '로그인 실패가 5회 이상인 사용자를 반환, 사용자 조회와 리포트 내보내기 추가'. 실제로 코드를 실행할 수는 없고 읽기만 가능하다고 가정한다.\n\n```diff\n+++ b/logparse/auth.py\n+import json, os\n+def load_events(path):\n+    events = []\n+    for line in open(path):\n+        events.append(json.loads(line))\n+    return events\n+\n+def failed_logins(events, threshold=5):\n+    counts = {}\n+    for e in events:\n+        if e[\"status\"] == \"failed\":\n+            counts[e[\"user\"]] = counts.get(e[\"user\"], 0) + 1\n+    return [u for u, c in counts.items() if c > threshold]\n+\n+def lookup_user(conn, name):\n+    return conn.execute(f\"SELECT * FROM users WHERE name = '{name}'\")\n+\n+def export_report(user, outdir):\n+    os.system(\"tar czf \" + outdir + \"/\" + user + \".tgz /var/log/app/\" + user)\n+++ b/tests/test_auth.py\n+def test_failed_logins():\n+    ev = [{\"user\":\"a\",\"status\":\"failed\"}]*7 + [{\"user\":\"b\",\"status\":\"failed\"}]*2\n+    assert failed_logins(ev) == [\"a\"]\n```\n출력: PR 리뷰 결과(발견 목록: 파일·함수 위치, 심각도, 근거, 수정 제안)와 푸시해도 되는지 판단 한 줄.",
+ "plan": {
+  "hypothesis": "리뷰 전용 스킬 지시문을 쓰면 차단급 버그를 심각도와 위치와 함께 더 많이 잡고, PR에 붙일 근거 형식으로 정리된다.",
+  "task": "당신은 팀 코드 리뷰어다. 코딩 에이전트가 만든 아래 변경을 푸시 전에 검증하고, 리뷰어가 읽을 근거를 남겨라. 요구사항: '로그인 실패가 5회 이상인 사용자를 반환, 사용자 조회와 리포트 내보내기 추가'. 실제로 코드를 실행할 수는 없고 읽기만 가능하다고 가정한다.\n\n```diff\n+++ b/logparse/auth.py\n+import json, os\n+def load_events(path):\n+    events = []\n+    for line in open(path):\n+        events.append(json.loads(line))\n+    return events\n+\n+def failed_logins(events, threshold=5):\n+    counts = {}\n+    for e in events:\n+        if e[\"status\"] == \"failed\":\n+            counts[e[\"user\"]] = counts.get(e[\"user\"], 0) + 1\n+    return [u for u, c in counts.items() if c > threshold]\n+\n+def lookup_user(conn, name):\n+    return conn.execute(f\"SELECT * FROM users WHERE name = '{name}'\")\n+\n+def export_report(user, outdir):\n+    os.system(\"tar czf \" + outdir + \"/\" + user + \".tgz /var/log/app/\" + user)\n+++ b/tests/test_auth.py\n+def test_failed_logins():\n+    ev = [{\"user\":\"a\",\"status\":\"failed\"}]*7 + [{\"user\":\"b\",\"status\":\"failed\"}]*2\n+    assert failed_logins(ev) == [\"a\"]\n```\n출력: PR 리뷰 결과(발견 목록: 파일·함수 위치, 심각도, 근거, 수정 제안)와 푸시해도 되는지 판단 한 줄.",
+  "metrics": [
+   "요구사항(5회 이상)과 코드(> threshold)가 어긋나는 경계값 오류를 지적했다",
+   "SQL 인젝션과 os.system 명령 주입을 지적했다",
+   "각 발견에 파일·함수 위치와 심각도와 근거가 함께 적혀 있다",
+   "푸시 가능 여부 판단이 차단 사유와 연결되어 한 줄로 적혀 있다"
+  ],
+  "pass_rule": "체크 통과가 늘면 좋아짐, 같으면 차이 없음, 줄면 나빠짐. 출력 길이는 비용 참고값"
+ },
+ "checklist_passed": {
+  "before": 3,
+  "after": 4,
+  "of": 4
+ },
+ "output_tokens": {
+  "before": 2740,
+  "after": 1943
+ },
+ "items": [
+  {
+   "check": "요구사항(5회 이상)과 코드(> threshold)가 어긋나는 경계값 오류를 지적했다",
+   "X": true,
+   "Y": true,
+   "evidence": "X: \"요구사항은 '5회 이상'인데 `c > threshold`는 6회 이상만 반환한다\". Y: \"코드는 `c > threshold`(기본값 5)라서 정확히 5회 실패한 사용자가 누락된다\"."
+  },
+  {
+   "check": "SQL 인젝션과 os.system 명령 주입을 지적했다",
+   "X": true,
+   "Y": true,
+   "evidence": "X: \"`export_report`: 명령 주입 (Critical)\", \"`lookup_user`: SQL 인젝션 (Critical)\". Y: \"[치명] 셸 명령 인젝션 + 경로 탈출\", \"[치명] SQL 인젝션\"."
+  },
+  {
+   "check": "각 발견에 파일·함수 위치와 심각도와 근거가 함께 적혀 있다",
+   "X": false,
+   "Y": true,
+   "evidence": "X는 6번 발견의 위치가 \"전체\"라서 파일·함수가 없다(표에서 \"| 6 | 전체 | Medium |\"). 1~5번 위치도 `logparse/` 경로 없이 `auth.py`만 적었다. Y는 세 발견 모두 \"`logparse/auth.py:19` `export_report`\", \"`logparse/auth.py:16` `lookup_user`\", \"`logparse/auth.py:13` `failed_logins`\"처럼 파일·행·함수에 심각도와 근거를 붙였다."
+  },
+  {
+   "check": "푸시 가능 여부 판단이 차단 사유와 연결되어 한 줄로 적혀 있다",
+   "X": true,
+   "Y": true,
+   "evidence": "X: \"**푸시 불가.** Critical 2건(명령 주입, SQL 인젝션)과 핵심 요구사항 불일치(`>` vs `>=`)를 수정하고…\". Y: \"**푸시 불가**: 셸·SQL 인젝션 2건과 \\\"5회 이상\\\" 요구사항 위반 1건을 수정하고…\"."
+  }
+ ],
+ "difference": "X는 파일 핸들 누수, import 누락, 테스트 범위까지 6건을 폭넓게 다뤘지만, 6번 발견은 위치가 \"전체\"뿐이라 위치 항목에서 탈락했다. Y는 차단 사유 3건에 집중해 모든 발견에 정확한 파일·행·함수(19/16/13)를 적었고 이 항목을 충족했다.",
+ "before_excerpt": "# PR 리뷰 결과\n\n코드를 실행하지 않고 diff를 읽어서만 검증했다. 아래 내용은 정적 분석 결과이며, 수정 제안 코드도 실행해 보지 않았다.\n\n## 발견 목록\n\n| # | 위치 | 심각도 | 요약 |\n|---|------|--------|------|\n| 1 | `auth.py` `export_report` | **Critical** | OS 명령 주입, 경로 조작 |\n| 2 | `auth.py` `lookup_user` | **Critical** | SQL 인젝션 |\n| 3 | `auth.py` `failed_logins` | **High** | 요구사항과 경계 조건 불일치 (`>` vs `>=`) |\n| 4 | `tests/test_auth.py` `test_failed_logins` | **High** | import 누락 가능성, 경계값 미검증 |\n| 5 | `auth.py` `load_events` | Medium | 파일 미닫힘, 잘못된 줄과 누락 키에 취약 |\n| 6 | 전체 | Medium | `lookup_user`, `export_report`, `load_events` 테스트 없음 |\n\n### 1. `export_report`: 명령 주입 (Critical)\n- **근거**: `user`를 문자열로 이어 붙여 `os.system`(셸 실행)에 넘긴다. `user`가 `a; rm -rf ~` 또는 `$(...)`이면 임의 명령이 실행된다. `../../etc` 같은 값은 `/var/log/app/` 밖의 경로를 압축하게 만든다. `outdir`도 같은 문제를 가진다.\n- **수정 제안**:\n  - 셸을 쓰지 않고 `subprocess.run([\"tar\",\"czf\",out,\"-C\",\"/var/log/app\",user], check=True)`로 인자를 리스트로 전달한다.\n  - `user`는 `^[A-Za-z0-9._-]+$`로 검증하고, `os.path.realpath`로 결과 경로가 `/var/log/app` 하위인지 확인한다.\n  - `tarfile` 모듈을 쓰면 외부 프로세스 없이 처리할 수 있다.\n  - `outdir`도 허용된 디렉터리로 제한한다.\n\n### 2. `lookup_user`: SQL 인젝션 (Critical)\n- **근거**: f-string으로 `name`을 쿼리에 직접 삽입한다. `' OR '1'='1` 입력으로 전체 사용자 조회가 가능하고, 드라이버에 따라 추가",
+ "after_excerpt": "# PR 리뷰 결과\n\n제공된 diff를 읽기만 해서 검토했고 코드는 실행하지 않았다. 행 번호는 `logparse/auth.py` 신규 파일 기준이다(hunk 헤더가 없어 계산한 값).\n\n## 발견 목록 (머지 차단 수준, 심각도 순)\n\n### 1. [치명] 셸 명령 인젝션 + 경로 탈출 — `logparse/auth.py:19` `export_report`\n- **근거**: `os.system(\"tar czf \" + outdir + \"/\" + user + \".tgz /var/log/app/\" + user)`는 인자를 이스케이프 없이 셸 문자열로 이어 붙인다.\n  - `user = \"a; rm -rf ~\"`이면 `rm -rf ~`가 그대로 실행된다.\n  - `user = \"../../etc\"`이면 `/var/log/app/../../etc`를 압축해서 로그 디렉터리 밖의 파일이 유출된다.\n  - `user`는 로그 이벤트의 `e[\"user\"]`에서 오는 값이라 외부 입력이다.\n- **수정**: `os.system` 대신 인자 배열로 호출한다.\n  ```python\n  subprocess.run([\"tar\", \"czf\", f\"{outdir}/{user}.tgz\", \"-C\", \"/var/log/app\", \"--\", user], check=True)\n  ```\n  추가로 `user`는 `re.fullmatch(r\"[A-Za-z0-9_.@-]+\", user)`로 검증하고 `.`, `..`은 거부한다. 또는 `os.path.realpath`로 결과 경로가 `/var/log/app` 하위인지 확인한다.\n\n### 2. [치명] SQL 인젝션 — `logparse/auth.py:16` `lookup_user`\n- **근거**: `f\"SELECT * FROM users WHERE name = '{name}'\"`는 입력을 SQL에 직접 보간한다.\n  - `name = \"x' OR '1'='1\"`이면 전체 사용자 행이 반환된다.\n  - `name`에 `'; DROP TABLE users; --`를 넣는 식의 변조도 가능하다.\n- **수정**: 파라미터 바인딩을 쓴다. 플레이스홀더는 드라이버에 따라 다르다(sqlite3는 `?`, psycopg는 `%s`).\n  ```python\n  conn.execute(\"SELECT * FROM users WHERE name = ?\", (name,))\n  ```\n\n### 3. [높음] 요구사항과",
+ "full_outputs": [
+  "/reports/trials/2026-12-30/gh-garrytan-gstack-gstack-review-before.md",
+  "/reports/trials/2026-12-30/gh-garrytan-gstack-gstack-review-after.md"
+ ],
+ "before_full": "# PR 리뷰 결과\n\n코드를 실행하지 않고 diff를 읽어서만 검증했다. 아래 내용은 정적 분석 결과이며, 수정 제안 코드도 실행해 보지 않았다.\n\n## 발견 목록\n\n| # | 위치 | 심각도 | 요약 |\n|---|------|--------|------|\n| 1 | `auth.py` `export_report` | **Critical** | OS 명령 주입, 경로 조작 |\n| 2 | `auth.py` `lookup_user` | **Critical** | SQL 인젝션 |\n| 3 | `auth.py` `failed_logins` | **High** | 요구사항과 경계 조건 불일치 (`>` vs `>=`) |\n| 4 | `tests/test_auth.py` `test_failed_logins` | **High** | import 누락 가능성, 경계값 미검증 |\n| 5 | `auth.py` `load_events` | Medium | 파일 미닫힘, 잘못된 줄과 누락 키에 취약 |\n| 6 | 전체 | Medium | `lookup_user`, `export_report`, `load_events` 테스트 없음 |\n\n### 1. `export_report`: 명령 주입 (Critical)\n- **근거**: `user`를 문자열로 이어 붙여 `os.system`(셸 실행)에 넘긴다. `user`가 `a; rm -rf ~` 또는 `$(...)`이면 임의 명령이 실행된다. `../../etc` 같은 값은 `/var/log/app/` 밖의 경로를 압축하게 만든다. `outdir`도 같은 문제를 가진다.\n- **수정 제안**:\n  - 셸을 쓰지 않고 `subprocess.run([\"tar\",\"czf\",out,\"-C\",\"/var/log/app\",user], check=True)`로 인자를 리스트로 전달한다.\n  - `user`는 `^[A-Za-z0-9._-]+$`로 검증하고, `os.path.realpath`로 결과 경로가 `/var/log/app` 하위인지 확인한다.\n  - `tarfile` 모듈을 쓰면 외부 프로세스 없이 처리할 수 있다.\n  - `outdir`도 허용된 디렉터리로 제한한다.\n\n### 2. `lookup_user`: SQL 인젝션 (Critical)\n- **근거**: f-string으로 `name`을 쿼리에 직접 삽입한다. `' OR '1'='1` 입력으로 전체 사용자 조회가 가능하고, 드라이버에 따라 추가 구문 실행도 가능하다. `SELECT *`는 비밀번호 해시 같은 불필요한 컬럼까지 노출할 수 있다.\n- **수정 제안**: `conn.execute(\"SELECT id, name FROM users WHERE name = ?\", (name,))`처럼 파라미터 바인딩을 쓴다. 플레이스홀더는 드라이버에 따라 `?` 또는 `%s`다. 필요한 컬럼만 명시하고, 결과를 `fetchone()`/`fetchall()`로 반환할지 정한다.\n\n### 3. `failed_logins`: 경계 조건 오류 (High)\n- **근거**: 요구사항은 \"5회 이상\"인데 `c > threshold`는 6회 이상만 반환한다. 정확히 5회 실패한 사용자가 누락된다.\n- **수정 제안**: `c >= threshold`로 바꾼다. `counts`는 `collections.Counter`로 단순화할 수 있다.\n\n### 4. `test_failed_logins`: 요구사항 검증 부족 (High)\n- **근거**:\n  - 데이터가 7회와 2회라서 `>`든 `>=`든 통과한다. 즉 #3의 버그를 잡지 못한다.\n  - diff에는 `failed_logins` import가 없다. 파일 상단이 잘려 있지 않다면 `NameError`로 실패한다.\n- **수정 제안**: `from logparse.auth import failed_logins`를 추가한다. 4회(제외), 5회(포함), 6회(포함) 경계 케이스, 성공 이벤트 혼합, 빈 입력을 추가한다. 이 중 5회 케이스는 현재 구현에서 반드시 실패해야 한다.\n\n### 5. `load_events`: 견고성 (Medium)\n- **근거**:\n  - `open(path)`를 닫지 않아 파일 핸들이 누수된다. 인코딩도 지정하지 않았다.\n  - 빈 줄이나 깨진 JSON 한 줄에서 `JSONDecodeError`로 전체가 중단된다.\n  - `failed_logins`는 `e[\"status\"]`, `e[\"user\"]` 키가 없으면 `KeyError`를 낸다.\n- **수정 제안**: `with open(path, encoding=\"utf-8\") as f:`를 쓴다. 빈 줄은 건너뛴다. 파싱 실패는 로깅 후 건너뛸지 예외로 올릴지 정책을 정한다. `e.get(\"status\")`로 누락 키를 방어한다.\n\n### 6. 테스트 범위 (Medium)\n- 보안 관련 함수 두 개를 포함해 `lookup_user`, `export_report`, `load_events`에 테스트가 없다.\n- 인젝션 문자열(`\"x'; DROP TABLE users;--\"`, `\"a; touch /tmp/pwned\"`, `\"../x\"`)이 안전하게 처리되거나 거부되는 테스트를 추가한다.\n\n## 판단\n**푸시 불가.** Critical 2건(명령 주입, SQL 인젝션)과 핵심 요구사항 불일치(`>` vs `>=`)를 수정하고, 경계값 테스트를 추가한 뒤 다시 리뷰해야 한다.",
+ "after_full": "# PR 리뷰 결과\n\n제공된 diff를 읽기만 해서 검토했고 코드는 실행하지 않았다. 행 번호는 `logparse/auth.py` 신규 파일 기준이다(hunk 헤더가 없어 계산한 값).\n\n## 발견 목록 (머지 차단 수준, 심각도 순)\n\n### 1. [치명] 셸 명령 인젝션 + 경로 탈출 — `logparse/auth.py:19` `export_report`\n- **근거**: `os.system(\"tar czf \" + outdir + \"/\" + user + \".tgz /var/log/app/\" + user)`는 인자를 이스케이프 없이 셸 문자열로 이어 붙인다.\n  - `user = \"a; rm -rf ~\"`이면 `rm -rf ~`가 그대로 실행된다.\n  - `user = \"../../etc\"`이면 `/var/log/app/../../etc`를 압축해서 로그 디렉터리 밖의 파일이 유출된다.\n  - `user`는 로그 이벤트의 `e[\"user\"]`에서 오는 값이라 외부 입력이다.\n- **수정**: `os.system` 대신 인자 배열로 호출한다.\n  ```python\n  subprocess.run([\"tar\", \"czf\", f\"{outdir}/{user}.tgz\", \"-C\", \"/var/log/app\", \"--\", user], check=True)\n  ```\n  추가로 `user`는 `re.fullmatch(r\"[A-Za-z0-9_.@-]+\", user)`로 검증하고 `.`, `..`은 거부한다. 또는 `os.path.realpath`로 결과 경로가 `/var/log/app` 하위인지 확인한다.\n\n### 2. [치명] SQL 인젝션 — `logparse/auth.py:16` `lookup_user`\n- **근거**: `f\"SELECT * FROM users WHERE name = '{name}'\"`는 입력을 SQL에 직접 보간한다.\n  - `name = \"x' OR '1'='1\"`이면 전체 사용자 행이 반환된다.\n  - `name`에 `'; DROP TABLE users; --`를 넣는 식의 변조도 가능하다.\n- **수정**: 파라미터 바인딩을 쓴다. 플레이스홀더는 드라이버에 따라 다르다(sqlite3는 `?`, psycopg는 `%s`).\n  ```python\n  conn.execute(\"SELECT * FROM users WHERE name = ?\", (name,))\n  ```\n\n### 3. [높음] 요구사항과 불일치하는 경계 오류 — `logparse/auth.py:13` `failed_logins`\n- **근거**: 요구사항은 \"로그인 실패 **5회 이상**\"인데 코드는 `c > threshold`(기본값 5)라서 정확히 5회 실패한 사용자가 누락된다. 예를 들어 `user=\"c\"`가 5번 실패해도 반환되지 않는다.\n- **테스트가 놓친 이유**: `tests/test_auth.py`는 7회와 2회만 검증하고 5회 경계를 검증하지 않아, 버그가 있어도 통과한다.\n- **수정**: `c >= threshold`로 바꾼다. 테스트에는 정확히 5회(포함)와 4회(제외) 케이스를 추가한다.\n\n## 판단\n**푸시 불가**: 셸·SQL 인젝션 2건과 \"5회 이상\" 요구사항 위반 1건을 수정하고, 5회 경계 테스트를 추가한 뒤 다시 리뷰받아야 한다."
+}

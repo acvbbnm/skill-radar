@@ -1,0 +1,7 @@
+deepagents>=0.7.50
+langchain>=1.5
+langchain-anthropic   # 기본 모델
+# langchain-openai    # RADAR_MODEL=openai:gpt-... 로 바꿀 때
+requests
+langsmith
+markdown              # 보고서 HTML 렌더
