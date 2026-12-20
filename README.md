@@ -3,7 +3,7 @@
 > 매주 GitHub에서 별이 가장 빨리 늘어난 AI 스킬·에이전트 저장소 중 **내 관심사에 가까운 10개**를 골라,
 > 요약 → 상세 기능 → **적용 버튼 한 번** → **같은 과제를 스킬 없이 / 스킬을 넣고 돌려 본 전·후 비교**까지 건네주는 LangChain Deep Agent.
 
-> 해커톤 제출물(설명서 PDF, 시연 영상, 실행 기록 7건)은 [`submissions/langchain-deep-agents-2026/`](submissions/langchain-deep-agents-2026/)에 있습니다.
+> 해커톤 제출물(설명서 PDF, 시연 영상, 실행 기록 7건)은 [`submissions/langchain-personal-agent-2026/`](submissions/langchain-personal-agent-2026/)에 있습니다.
 
 AI 도구는 매일 쏟아지는데, 대부분은 "좋다던데" 하고 지나칩니다. 몰라서 못 쓰는 게 아니라
 **내 환경에서 뭐가 달라지는지 확인할 시간이 없어서** 안 씁니다. 스킬 레이더는 고르고, 깔고, 재 보는 일을 대신 하고,

@@ -1,4 +1,4 @@
-# LangChain KR Deep Agents 해커톤 제출물 (2026.12)
+# 2026 LangChain Personal Agent Hackathon 제출물 (2026.12)
 
 작품명: **스킬 레이더 (Skill Radar)**
 
